@@ -18,14 +18,6 @@
       }
     },
     {
-      "content": "<router-link :to=\"{name: '${1:name}'}\">${2:LinkTitle}</router-link>",
-      "doc": "Named routing link",
-      "label": "Vue Named Routing Link",
-      "matches": {
-        "vroutename": true
-      }
-    },
-    {
       "content": "<${1:div} :class=\"[${2:classNameA}, ${3:classNameB}]\"></${1:div}>",
       "doc": "vue class binding",
       "label": "Vue Class Binding Object",
@@ -74,19 +66,19 @@
       }
     },
     {
+      "content": "<router-link to=\"${1:path}\">${2:LinkTitle}</router-link>",
+      "doc": "Path routing link",
+      "label": "Vue Path Routing Link",
+      "matches": {
+        "vroutepath": true
+      }
+    },
+    {
       "content": "<${1:component} :${1:propName}=\"${0}\"></${1:component}>",
       "doc": "component element with props",
       "label": "Vue Component with Props Binding",
       "matches": {
         "vel-props": true
-      }
-    },
-    {
-      "content": "<template v-slot:${0:name}>${1:defaultcontent}</template>",
-      "doc": "named slot",
-      "label": "Vue Named Slot",
-      "matches": {
-        "vslot-named": true
       }
     },
     {
@@ -98,22 +90,6 @@
       }
     },
     {
-      "content": "<${1:div} :style=\"{ fontSize: ${2:data} + 'px' }\"></${1:div}>",
-      "doc": "vue inline style binding",
-      "label": "Vue Style Binding",
-      "matches": {
-        "vstyle": true
-      }
-    },
-    {
-      "content": "<router-link to=\"${1:path}\">${2:LinkTitle}</router-link>",
-      "doc": "Path routing link",
-      "label": "Vue Path Routing Link",
-      "matches": {
-        "vroutepath": true
-      }
-    },
-    {
       "content": "<router-link :to=\"{name: '${1:name}', params:{${2:id}: '${3:value}'} }\">${4:LinkTitle}</router-link>",
       "doc": "Named routing link w/ params",
       "label": "Vue Named Routing Link with Params",
@@ -122,19 +98,19 @@
       }
     },
     {
-      "content": "<${1:div} :style=\"[${2:styleObjectA}, ${3:styleObjectB]}\"></${1:div}>",
-      "doc": "vue inline style binding, objects",
-      "label": "Vue Style Binding Object",
+      "content": "<router-link :to=\"{name: '${1:name}'}\">${2:LinkTitle}</router-link>",
+      "doc": "Named routing link",
+      "label": "Vue Named Routing Link",
       "matches": {
-        "vstyle-obj": true
+        "vroutename": true
       }
     },
     {
-      "content": "@change=\"${1:foo} = $event\"",
-      "doc": "Vue Emit to Parent Component",
-      "label": "Vue Emit to Parent",
+      "content": "<template v-slot:${0:name}>${1:defaultcontent}</template>",
+      "doc": "named slot",
+      "label": "Vue Named Slot",
       "matches": {
-        "vemit-parent": true
+        "vslot-named": true
       }
     },
     {
@@ -146,11 +122,35 @@
       }
     },
     {
+      "content": "<${1:div} :style=\"[${2:styleObjectA}, ${3:styleObjectB]}\"></${1:div}>",
+      "doc": "vue inline style binding, objects",
+      "label": "Vue Style Binding Object",
+      "matches": {
+        "vstyle-obj": true
+      }
+    },
+    {
+      "content": "<${1:div} :style=\"{ fontSize: ${2:data} + 'px' }\"></${1:div}>",
+      "doc": "vue inline style binding",
+      "label": "Vue Style Binding",
+      "matches": {
+        "vstyle": true
+      }
+    },
+    {
       "content": "<img :src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\"/>",
       "doc": "image source binding",
       "label": "Vue Image Source Binding",
       "matches": {
         "vsrc": true
+      }
+    },
+    {
+      "content": "@change=\"${1:foo} = $event\"",
+      "doc": "Vue Emit to Parent Component",
+      "label": "Vue Emit to Parent",
+      "matches": {
+        "vemit-parent": true
       }
     }
   ]

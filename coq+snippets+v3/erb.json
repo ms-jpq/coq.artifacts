@@ -2,6 +2,14 @@
   "extends": [],
   "snippets": [
     {
+      "content": "<% ${1:items}.each do |${2:item}| %>\n  $3\n<% end %>",
+      "doc": "each do",
+      "label": "each",
+      "matches": {
+        "each": true
+      }
+    },
+    {
       "content": "<% if ${1:truevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
       "doc": "if .. else .. end",
       "label": "ife",
@@ -19,28 +27,11 @@
       }
     },
     {
-      "content": "<% $1 %>",
-      "doc": "erb exec block",
-      "label": "exec",
-      "matches": {
-        "%": true,
-        "er": true
-      }
-    },
-    {
       "content": "<% unless ${1:falsevalue} %>\n  $2\n<% end %>",
       "doc": "unless .. end",
       "label": "unless",
       "matches": {
         "unless": true
-      }
-    },
-    {
-      "content": "<% elsif ${1:truevalue} %>",
-      "doc": "elsif",
-      "label": "elsif",
-      "matches": {
-        "elsif": true
       }
     },
     {
@@ -52,11 +43,11 @@
       }
     },
     {
-      "content": "<% ${1:items}.each do |${2:item}| %>\n  $3\n<% end %>",
-      "doc": "each do",
-      "label": "each",
+      "content": "<%# $1 %>",
+      "doc": "erb print comment",
+      "label": "comment",
       "matches": {
-        "each": true
+        "pc": true
       }
     },
     {
@@ -68,11 +59,12 @@
       }
     },
     {
-      "content": "<%# $1 %>",
-      "doc": "erb print comment",
-      "label": "comment",
+      "content": "<% $1 %>",
+      "doc": "erb exec block",
+      "label": "exec",
       "matches": {
-        "pc": true
+        "%": true,
+        "er": true
       }
     },
     {
@@ -84,11 +76,11 @@
       }
     },
     {
-      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
-      "doc": "if .. end",
-      "label": "if",
+      "content": "<% elsif ${1:truevalue} %>",
+      "doc": "elsif",
+      "label": "elsif",
       "matches": {
-        "if": true
+        "elsif": true
       }
     },
     {
@@ -97,6 +89,14 @@
       "label": "unlesse",
       "matches": {
         "unlesse": true
+      }
+    },
+    {
+      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
+      "doc": "if .. end",
+      "label": "if",
+      "matches": {
+        "if": true
       }
     }
   ]

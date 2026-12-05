@@ -10,6 +10,14 @@
       }
     },
     {
+      "content": "Copyright (c) ${CURRENT_YEAR} ${0:Author}. All Rights Reserved.",
+      "doc": "Snippet to put copyright",
+      "label": "copyright",
+      "matches": {
+        "copyright": true
+      }
+    },
+    {
       "content": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}",
       "doc": "I give you back the time and date (Y-m-d H:M)",
       "label": "datetime",
@@ -18,19 +26,19 @@
       }
     },
     {
+      "content": "${UUID}",
+      "doc": "A Version 4 UUID",
+      "label": "uuid",
+      "matches": {
+        "uuid": true
+      }
+    },
+    {
       "content": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
       "doc": "Put the date in (Y-m-D) format",
       "label": "date",
       "matches": {
         "date": true
-      }
-    },
-    {
-      "content": "${CURRENT_HOUR}:${CURRENT_MINUTE}",
-      "doc": "I give you back the time (H:M)",
-      "label": "time",
-      "matches": {
-        "time": true
       }
     },
     {
@@ -50,19 +58,11 @@
       }
     },
     {
-      "content": "${UUID}",
-      "doc": "A Version 4 UUID",
-      "label": "uuid",
+      "content": "${CURRENT_HOUR}:${CURRENT_MINUTE}",
+      "doc": "I give you back the time (H:M)",
+      "label": "time",
       "matches": {
-        "uuid": true
-      }
-    },
-    {
-      "content": "Copyright (c) ${CURRENT_YEAR} ${0:Author}. All Rights Reserved.",
-      "doc": "Snippet to put copyright",
-      "label": "copyright",
-      "matches": {
-        "copyright": true
+        "time": true
       }
     },
     {

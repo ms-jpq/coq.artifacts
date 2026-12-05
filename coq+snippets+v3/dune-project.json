@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "(license $1)\n(authors \"$2\")\n(maintainers \"$3\")\n(source (${4|uri,github|} $5))\n(bug_reports \"$6\")\n(homepage \"$7\")\n(documentation \"$8\")",
-      "doc": "Snippet to add info related stanzas",
-      "label": "info",
+      "content": "(lang $1 $2)",
+      "doc": "Snippet for a lang stanza",
+      "label": "lang",
       "matches": {
-        "info": true
+        "lang": true
       }
     },
     {
@@ -18,11 +18,19 @@
       }
     },
     {
-      "content": "(lang $1 $2)",
-      "doc": "Snippet for a lang stanza",
-      "label": "lang",
+      "content": "(package\n (name $1)\n (synopsis \"$2\")\n (description \"$3\")\n (depends $4))",
+      "doc": "Snippet for a package stanza",
+      "label": "package",
       "matches": {
-        "lang": true
+        "package": true
+      }
+    },
+    {
+      "content": "(license $1)\n(authors \"$2\")\n(maintainers \"$3\")\n(source (${4|uri,github|} $5))\n(bug_reports \"$6\")\n(homepage \"$7\")\n(documentation \"$8\")",
+      "doc": "Snippet to add info related stanzas",
+      "label": "info",
+      "matches": {
+        "info": true
       }
     },
     {
@@ -31,14 +39,6 @@
       "label": "name",
       "matches": {
         "name": true
-      }
-    },
-    {
-      "content": "(package\n (name $1)\n (synopsis \"$2\")\n (description \"$3\")\n (depends $4))",
-      "doc": "Snippet for a package stanza",
-      "label": "package",
-      "matches": {
-        "package": true
       }
     }
   ]

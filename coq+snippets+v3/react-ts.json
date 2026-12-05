@@ -2,51 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "PropTypes.oneOf(['$0']),",
-      "doc": "Prop type limited to specific values by treating it as an enum",
-      "label": "propTypeEnum",
+      "content": "PropTypes.node.isRequired,",
+      "doc": "Anything that can be rendered: numbers, strings, elements or an array required",
+      "label": "propTypeNodeRequired",
       "matches": {
-        "pte": true
-      }
-    },
-    {
-      "content": "import { Component, PropTypes } from 'react'\n\nclass ${TM_FILENAME_BASE} extends Component {\n\tconstructor(props) {\n\t\tsuper(props)\n\n\t}\n\n\tcomponentWillMount () {\n\n\t}\n\n\tcomponentDidMount () {\n\n\t}\n\n\tcomponentWillReceiveProps (nextProps) {\n\n\t}\n\n\tshouldComponentUpdate (nextProps, nextState) {\n\n\t}\n\n\tcomponentWillUpdate (nextProps, nextState) {\n\n\t}\n\n\tcomponentDidUpdate (prevProps, prevState) {\n\n\t}\n\n\tcomponentWillUnmount () {\n\n\t}\n\n\trender () {\n\t\treturn (\n\t\t\t<div>\n\n\t\t\t</div>\n\t\t)\n\t}\n}\n\n${1}.propTypes = {\n\n}\n\nexport default ${1}",
-      "doc": "Creates a React component class with PropTypes and all lifecycle methods",
-      "label": "reactClassComponentWithMethods",
-      "matches": {
-        "rcfc": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOf(['$0']).isRequired,",
-      "doc": "Prop type limited to specific values by treating it as an enum required",
-      "label": "propTypeEnumRequired",
-      "matches": {
-        "pter": true
-      }
-    },
-    {
-      "content": "export const ${TM_FILENAME_BASE} = (props : {}) => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t)\n}",
-      "doc": "Creates a React functional component without PropTypes",
-      "label": "reactFunctionComponent",
-      "matches": {
-        "rfc": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOfType([\n\t$0\n]),",
-      "doc": "An object that could be one of many types",
-      "label": "propTypeOneOfType",
-      "matches": {
-        "ptet": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOfType([\n\t$0\n]).isRequired,",
-      "doc": "An object that could be one of many types required",
-      "label": "propTypeOneOfTypeRequired",
-      "matches": {
-        "ptetr": true
+        "ptndr": true
       }
     },
     {
@@ -58,35 +18,19 @@
       }
     },
     {
-      "content": "static getDerivedStateFromProps(nextProps, prevState) {\n\t$0\n}",
-      "doc": "Invoked after a component is instantiated as well as when it receives new props. It should return an object to update state, or null to indicate that the new props do not require any state updates.",
-      "label": "componentGetDerivedStateFromProps",
+      "content": "PropTypes.element.isRequired,",
+      "doc": "React element prop type required",
+      "label": "propTypeElementRequired",
       "matches": {
-        "cgd": true
+        "ptelr": true
       }
     },
     {
-      "content": "PropTypes.arrayOf($0),",
-      "doc": "An array of a certain type",
-      "label": "propTypeArrayOf",
+      "content": "useEffect(() => {\n\t$1\n\n\treturn () => {\n\t\t$2\n\t}\n}, [${3:dependencies}])$0",
+      "doc": "React useEffect() hook with a cleanup function",
+      "label": "useEffect with cleanup",
       "matches": {
-        "ptao": true
-      }
-    },
-    {
-      "content": "shouldComponentUpdate (nextProps, nextState) {\n\t$0\n}",
-      "doc": "Invoked before rendering when new props or state are being received.",
-      "label": "shouldComponentUpdate",
-      "matches": {
-        "scu": true
-      }
-    },
-    {
-      "content": "PropTypes.arrayOf($0).isRequired,",
-      "doc": "An array of a certain type required",
-      "label": "propTypeArrayOfRequired",
-      "matches": {
-        "ptaor": true
+        "uec": true
       }
     },
     {
@@ -98,19 +42,11 @@
       }
     },
     {
-      "content": "componentWillUpdate (nextProps, nextState) {\n\t$0\n}",
-      "doc": "Invoked immediately before rendering when new props or state are being received.",
-      "label": "componentWillUpdate",
+      "content": "export const $1 = createContext<$2>(\n\t(null as any) as $2\n)",
+      "doc": "creates a react context",
+      "label": "createContext",
       "matches": {
-        "cwup": true
-      }
-    },
-    {
-      "content": "PropTypes.objectOf($0),",
-      "doc": "An object with property values of a certain type",
-      "label": "propTypeObjectOf",
-      "matches": {
-        "ptoo": true
+        "cc": true
       }
     },
     {
@@ -122,19 +58,19 @@
       }
     },
     {
-      "content": "componentDidUpdate (prevProps, prevState) {\n\t$0\n}",
-      "doc": "Invoked immediately after the component's updates are flushed to the DOM.",
-      "label": "componentDidUpdate",
+      "content": "PropTypes.instanceOf($0).isRequired,",
+      "doc": "Is an instance of a class prop type required",
+      "label": "propTypeInstanceOfRequired",
       "matches": {
-        "cdup": true
+        "ptir": true
       }
     },
     {
-      "content": "PropTypes.objectOf($0).isRequired,",
-      "doc": "An object with property values of a certain type required",
-      "label": "propTypeObjectOfRequired",
+      "content": "export const use$0 = () => {\n\n}",
+      "doc": "Create React Hook",
+      "label": "createReactHook",
       "matches": {
-        "ptoor": true
+        "crh": true
       }
     },
     {
@@ -146,19 +82,19 @@
       }
     },
     {
-      "content": "componentWillUnmount () {\n\t$0\n}",
-      "doc": "Invoked immediately before a component is unmounted from the DOM.",
-      "label": "componentWillUnmount",
+      "content": "PropTypes.oneOf(['$0']),",
+      "doc": "Prop type limited to specific values by treating it as an enum",
+      "label": "propTypeEnum",
       "matches": {
-        "cwun": true
+        "pte": true
       }
     },
     {
-      "content": "PropTypes.shape({\n\t$0\n}),",
-      "doc": "An object taking on a particular shape",
-      "label": "propTypeShape",
+      "content": "export const ${TM_FILENAME_BASE} = () => {\n\t$0\n}",
+      "doc": "Create React Hook using File name",
+      "label": "createReactHookWithName",
       "matches": {
-        "ptsh": true
+        "crhn": true
       }
     },
     {
@@ -170,19 +106,11 @@
       }
     },
     {
-      "content": "render () {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t)\n}",
-      "doc": "When called, it should examine this.props and this.state and return a single child element.",
-      "label": "componentRender",
+      "content": "PropTypes.oneOf(['$0']).isRequired,",
+      "doc": "Prop type limited to specific values by treating it as an enum required",
+      "label": "propTypeEnumRequired",
       "matches": {
-        "ren": true
-      }
-    },
-    {
-      "content": "PropTypes.shape({\n\t$0\n}).isRequired,",
-      "doc": "An object taking on a particular shape required",
-      "label": "propTypeShapeRequired",
-      "matches": {
-        "ptshr": true
+        "pter": true
       }
     },
     {
@@ -194,11 +122,123 @@
       }
     },
     {
+      "content": "PropTypes.oneOfType([\n\t$0\n]),",
+      "doc": "An object that could be one of many types",
+      "label": "propTypeOneOfType",
+      "matches": {
+        "ptet": true
+      }
+    },
+    {
+      "content": "static getDerivedStateFromProps(nextProps, prevState) {\n\t$0\n}",
+      "doc": "Invoked after a component is instantiated as well as when it receives new props. It should return an object to update state, or null to indicate that the new props do not require any state updates.",
+      "label": "componentGetDerivedStateFromProps",
+      "matches": {
+        "cgd": true
+      }
+    },
+    {
+      "content": "PropTypes.oneOfType([\n\t$0\n]).isRequired,",
+      "doc": "An object that could be one of many types required",
+      "label": "propTypeOneOfTypeRequired",
+      "matches": {
+        "ptetr": true
+      }
+    },
+    {
+      "content": "shouldComponentUpdate (nextProps, nextState) {\n\t$0\n}",
+      "doc": "Invoked before rendering when new props or state are being received.",
+      "label": "shouldComponentUpdate",
+      "matches": {
+        "scu": true
+      }
+    },
+    {
+      "content": "PropTypes.arrayOf($0),",
+      "doc": "An array of a certain type",
+      "label": "propTypeArrayOf",
+      "matches": {
+        "ptao": true
+      }
+    },
+    {
+      "content": "componentWillUpdate (nextProps, nextState) {\n\t$0\n}",
+      "doc": "Invoked immediately before rendering when new props or state are being received.",
+      "label": "componentWillUpdate",
+      "matches": {
+        "cwup": true
+      }
+    },
+    {
+      "content": "PropTypes.arrayOf($0).isRequired,",
+      "doc": "An array of a certain type required",
+      "label": "propTypeArrayOfRequired",
+      "matches": {
+        "ptaor": true
+      }
+    },
+    {
+      "content": "componentDidUpdate (prevProps, prevState) {\n\t$0\n}",
+      "doc": "Invoked immediately after the component's updates are flushed to the DOM.",
+      "label": "componentDidUpdate",
+      "matches": {
+        "cdup": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf($0),",
+      "doc": "An object with property values of a certain type",
+      "label": "propTypeObjectOf",
+      "matches": {
+        "ptoo": true
+      }
+    },
+    {
+      "content": "componentWillUnmount () {\n\t$0\n}",
+      "doc": "Invoked immediately before a component is unmounted from the DOM.",
+      "label": "componentWillUnmount",
+      "matches": {
+        "cwun": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf($0).isRequired,",
+      "doc": "An object with property values of a certain type required",
+      "label": "propTypeObjectOfRequired",
+      "matches": {
+        "ptoor": true
+      }
+    },
+    {
+      "content": "render () {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t)\n}",
+      "doc": "When called, it should examine this.props and this.state and return a single child element.",
+      "label": "componentRender",
+      "matches": {
+        "ren": true
+      }
+    },
+    {
+      "content": "PropTypes.shape({\n\t$0\n}),",
+      "doc": "An object taking on a particular shape",
+      "label": "propTypeShape",
+      "matches": {
+        "ptsh": true
+      }
+    },
+    {
       "content": "this.setState($0)",
       "doc": "Performs a shallow merge of nextState into current state",
       "label": "componentSetStateObject",
       "matches": {
         "sst": true
+      }
+    },
+    {
+      "content": "PropTypes.shape({\n\t$0\n}).isRequired,",
+      "doc": "An object taking on a particular shape required",
+      "label": "propTypeShapeRequired",
+      "matches": {
+        "ptshr": true
       }
     },
     {
@@ -210,14 +250,6 @@
       }
     },
     {
-      "content": "this.props.$0",
-      "doc": "Access component's props",
-      "label": "componentProps",
-      "matches": {
-        "tp": true
-      }
-    },
-    {
       "content": "<${1:elementName}>\n\t$0\n</${1}>",
       "doc": "an element",
       "label": "jsx element",
@@ -226,11 +258,11 @@
       }
     },
     {
-      "content": "this.state.$0",
-      "doc": "Access component's state",
-      "label": "componentState",
+      "content": "this.props.$0",
+      "doc": "Access component's props",
+      "label": "componentProps",
       "matches": {
-        "ts": true
+        "tp": true
       }
     },
     {
@@ -242,11 +274,11 @@
       }
     },
     {
-      "content": "$1.propTypes = {\n\t$2\n}",
-      "doc": "Creates empty propTypes declaration",
-      "label": "propTypes",
+      "content": "this.state.$0",
+      "doc": "Access component's state",
+      "label": "componentState",
       "matches": {
-        "rpt": true
+        "ts": true
       }
     },
     {
@@ -258,11 +290,11 @@
       }
     },
     {
-      "content": "PropTypes.array,",
-      "doc": "Array prop type",
-      "label": "propTypeArray",
+      "content": "$1.propTypes = {\n\t$2\n}",
+      "doc": "Creates empty propTypes declaration",
+      "label": "propTypes",
       "matches": {
-        "pta": true
+        "rpt": true
       }
     },
     {
@@ -274,6 +306,14 @@
       }
     },
     {
+      "content": "PropTypes.array,",
+      "doc": "Array prop type",
+      "label": "propTypeArray",
+      "matches": {
+        "pta": true
+      }
+    },
+    {
       "content": "<${1:elementName}>\n\t{$TM_SELECTED_TEXT}\n</${1}>",
       "doc": "an element",
       "label": "jsx element wrap selection",
@@ -282,11 +322,11 @@
       }
     },
     {
-      "content": "PropTypes.bool,",
-      "doc": "Bool prop type",
-      "label": "propTypeBool",
+      "content": "PropTypes.array.isRequired,",
+      "doc": "Array prop type required",
+      "label": "propTypeArrayRequired",
       "matches": {
-        "ptb": true
+        "ptar": true
       }
     },
     {
@@ -298,35 +338,19 @@
       }
     },
     {
+      "content": "PropTypes.bool,",
+      "doc": "Bool prop type",
+      "label": "propTypeBool",
+      "matches": {
+        "ptb": true
+      }
+    },
+    {
       "content": "PropTypes.bool.isRequired,",
       "doc": "Bool prop type required",
       "label": "propTypeBoolRequired",
       "matches": {
         "ptbr": true
-      }
-    },
-    {
-      "content": "PropTypes.func,",
-      "doc": "Func prop type",
-      "label": "propTypeFunc",
-      "matches": {
-        "ptf": true
-      }
-    },
-    {
-      "content": "export const $1 = createContext<$2>(\n\t(null as any) as $2\n)",
-      "doc": "creates a react context",
-      "label": "createContext",
-      "matches": {
-        "cc": true
-      }
-    },
-    {
-      "content": "PropTypes.func.isRequired,",
-      "doc": "Func prop type required",
-      "label": "propTypeFuncRequired",
-      "matches": {
-        "ptfr": true
       }
     },
     {
@@ -346,179 +370,19 @@
       }
     },
     {
+      "content": "PropTypes.func.isRequired,",
+      "doc": "Func prop type required",
+      "label": "propTypeFuncRequired",
+      "matches": {
+        "ptfr": true
+      }
+    },
+    {
       "content": "const ${1:memoizedCallback} = useCallback(\n\t() => {\n\t\t${2:doSomething}(${3:a}, ${4:b})\n\t},\n\t[${5:a}, ${6:b}],\n)$0",
       "doc": "React useCallback() hook",
       "label": "useCallback",
       "matches": {
         "ucb": true
-      }
-    },
-    {
-      "content": "PropTypes.number.isRequired,",
-      "doc": "Number prop type required",
-      "label": "propTypeNumberRequired",
-      "matches": {
-        "ptnr": true
-      }
-    },
-    {
-      "content": "PropTypes.object,",
-      "doc": "Object prop type",
-      "label": "propTypeObject",
-      "matches": {
-        "pto": true
-      }
-    },
-    {
-      "content": "PropTypes.object.isRequired,",
-      "doc": "Object prop type required",
-      "label": "propTypeObjectRequired",
-      "matches": {
-        "ptor": true
-      }
-    },
-    {
-      "content": "PropTypes.string,",
-      "doc": "String prop type",
-      "label": "propTypeString",
-      "matches": {
-        "pts": true
-      }
-    },
-    {
-      "content": "useEffect(() => {\n\t$1\n\n\treturn () => {\n\t\t$2\n\t}\n}, [${3:dependencies}])$0",
-      "doc": "React useEffect() hook with a cleanup function",
-      "label": "useEffect with cleanup",
-      "matches": {
-        "uec": true
-      }
-    },
-    {
-      "content": "PropTypes.string.isRequired,",
-      "doc": "String prop type required",
-      "label": "propTypeStringRequired",
-      "matches": {
-        "ptsr": true
-      }
-    },
-    {
-      "content": "PropTypes.node,",
-      "doc": "Anything that can be rendered: numbers, strings, elements or an array",
-      "label": "propTypeNode",
-      "matches": {
-        "ptnd": true
-      }
-    },
-    {
-      "content": "PropTypes.node.isRequired,",
-      "doc": "Anything that can be rendered: numbers, strings, elements or an array required",
-      "label": "propTypeNodeRequired",
-      "matches": {
-        "ptndr": true
-      }
-    },
-    {
-      "content": "it('should $1', async () => {\n  $0\n})",
-      "doc": "Testing async `it` block",
-      "label": "itAsyncBlock",
-      "matches": {
-        "tita": true
-      }
-    },
-    {
-      "content": "it('should $1', () => {\n  $0\n})",
-      "doc": "Testing `it` block",
-      "label": "itBlock",
-      "matches": {
-        "tit": true
-      }
-    },
-    {
-      "content": "const { ${1:name} } = this.props",
-      "doc": "",
-      "label": "destructuring of props",
-      "matches": {
-        "dp": true
-      }
-    },
-    {
-      "content": "PropTypes.element,",
-      "doc": "React element prop type",
-      "label": "propTypeElement",
-      "matches": {
-        "ptel": true
-      }
-    },
-    {
-      "content": "export const use$0 = () => {\n\n}",
-      "doc": "Create React Hook",
-      "label": "createReactHook",
-      "matches": {
-        "crh": true
-      }
-    },
-    {
-      "content": "const { ${1:name} } = this.state",
-      "doc": "",
-      "label": "destructuring of state",
-      "matches": {
-        "ds": true
-      }
-    },
-    {
-      "content": "test('should $1', () => {\n  $0\n})",
-      "doc": "Testing `test` block",
-      "label": "testBlock",
-      "matches": {
-        "test": true
-      }
-    },
-    {
-      "content": "PropTypes.element.isRequired,",
-      "doc": "React element prop type required",
-      "label": "propTypeElementRequired",
-      "matches": {
-        "ptelr": true
-      }
-    },
-    {
-      "content": "export const ${TM_FILENAME_BASE} = () => {\n\t$0\n}",
-      "doc": "Create React Hook using File name",
-      "label": "createReactHookWithName",
-      "matches": {
-        "crhn": true
-      }
-    },
-    {
-      "content": "describe('$1', () => {\n  $0\n})",
-      "doc": "Testing `describe` block",
-      "label": "describeBlock",
-      "matches": {
-        "desc": true
-      }
-    },
-    {
-      "content": "import { Component } from 'react'\n\nclass ${TM_FILENAME_BASE} extends Component {\n\trender () {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t)\n\t}\n}\n\nexport default ${1}",
-      "doc": "Creates a React component class",
-      "label": "reactClassComponent",
-      "matches": {
-        "rcc": true
-      }
-    },
-    {
-      "content": "PropTypes.instanceOf($0),",
-      "doc": "Is an instance of a class prop type",
-      "label": "propTypeInstanceOf",
-      "matches": {
-        "pti": true
-      }
-    },
-    {
-      "content": "const ${1:memoizedValue} = useMemo(() => ${2:computeExpensiveValue}(${3:a}, ${4:b}), [${5:a}, ${6:b}])$0",
-      "doc": "React useMemo() hook",
-      "label": "useMemo",
-      "matches": {
-        "ume": true
       }
     },
     {
@@ -530,6 +394,54 @@
       }
     },
     {
+      "content": "const { ${1:name} } = this.props",
+      "doc": "",
+      "label": "destructuring of props",
+      "matches": {
+        "dp": true
+      }
+    },
+    {
+      "content": "PropTypes.number.isRequired,",
+      "doc": "Number prop type required",
+      "label": "propTypeNumberRequired",
+      "matches": {
+        "ptnr": true
+      }
+    },
+    {
+      "content": "const { ${1:name} } = this.state",
+      "doc": "",
+      "label": "destructuring of state",
+      "matches": {
+        "ds": true
+      }
+    },
+    {
+      "content": "PropTypes.object,",
+      "doc": "Object prop type",
+      "label": "propTypeObject",
+      "matches": {
+        "pto": true
+      }
+    },
+    {
+      "content": "import { Component } from 'react'\n\nclass ${TM_FILENAME_BASE} extends Component {\n\trender () {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t)\n\t}\n}\n\nexport default ${1}",
+      "doc": "Creates a React component class",
+      "label": "reactClassComponent",
+      "matches": {
+        "rcc": true
+      }
+    },
+    {
+      "content": "PropTypes.object.isRequired,",
+      "doc": "Object prop type required",
+      "label": "propTypeObjectRequired",
+      "matches": {
+        "ptor": true
+      }
+    },
+    {
       "content": "class ${TM_FILENAME_BASE} extends Component {\n\trender () {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t)\n\t}\n}",
       "doc": "Creates a React component class",
       "label": "reactJustClassComponent",
@@ -538,19 +450,11 @@
       }
     },
     {
-      "content": "PropTypes.instanceOf($0).isRequired,",
-      "doc": "Is an instance of a class prop type required",
-      "label": "propTypeInstanceOfRequired",
+      "content": "PropTypes.string,",
+      "doc": "String prop type",
+      "label": "propTypeString",
       "matches": {
-        "ptir": true
-      }
-    },
-    {
-      "content": "PropTypes.array.isRequired,",
-      "doc": "Array prop type required",
-      "label": "propTypeArrayRequired",
-      "matches": {
-        "ptar": true
+        "pts": true
       }
     },
     {
@@ -559,6 +463,102 @@
       "label": "reactClassComponentPropTypes",
       "matches": {
         "rccp": true
+      }
+    },
+    {
+      "content": "PropTypes.string.isRequired,",
+      "doc": "String prop type required",
+      "label": "propTypeStringRequired",
+      "matches": {
+        "ptsr": true
+      }
+    },
+    {
+      "content": "it('should $1', async () => {\n  $0\n})",
+      "doc": "Testing async `it` block",
+      "label": "itAsyncBlock",
+      "matches": {
+        "tita": true
+      }
+    },
+    {
+      "content": "import { Component, PropTypes } from 'react'\n\nclass ${TM_FILENAME_BASE} extends Component {\n\tconstructor(props) {\n\t\tsuper(props)\n\n\t}\n\n\tcomponentWillMount () {\n\n\t}\n\n\tcomponentDidMount () {\n\n\t}\n\n\tcomponentWillReceiveProps (nextProps) {\n\n\t}\n\n\tshouldComponentUpdate (nextProps, nextState) {\n\n\t}\n\n\tcomponentWillUpdate (nextProps, nextState) {\n\n\t}\n\n\tcomponentDidUpdate (prevProps, prevState) {\n\n\t}\n\n\tcomponentWillUnmount () {\n\n\t}\n\n\trender () {\n\t\treturn (\n\t\t\t<div>\n\n\t\t\t</div>\n\t\t)\n\t}\n}\n\n${1}.propTypes = {\n\n}\n\nexport default ${1}",
+      "doc": "Creates a React component class with PropTypes and all lifecycle methods",
+      "label": "reactClassComponentWithMethods",
+      "matches": {
+        "rcfc": true
+      }
+    },
+    {
+      "content": "it('should $1', () => {\n  $0\n})",
+      "doc": "Testing `it` block",
+      "label": "itBlock",
+      "matches": {
+        "tit": true
+      }
+    },
+    {
+      "content": "PropTypes.node,",
+      "doc": "Anything that can be rendered: numbers, strings, elements or an array",
+      "label": "propTypeNode",
+      "matches": {
+        "ptnd": true
+      }
+    },
+    {
+      "content": "test('should $1', () => {\n  $0\n})",
+      "doc": "Testing `test` block",
+      "label": "testBlock",
+      "matches": {
+        "test": true
+      }
+    },
+    {
+      "content": "describe('$1', () => {\n  $0\n})",
+      "doc": "Testing `describe` block",
+      "label": "describeBlock",
+      "matches": {
+        "desc": true
+      }
+    },
+    {
+      "content": "const ${1:memoizedValue} = useMemo(() => ${2:computeExpensiveValue}(${3:a}, ${4:b}), [${5:a}, ${6:b}])$0",
+      "doc": "React useMemo() hook",
+      "label": "useMemo",
+      "matches": {
+        "ume": true
+      }
+    },
+    {
+      "content": "PropTypes.instanceOf($0),",
+      "doc": "Is an instance of a class prop type",
+      "label": "propTypeInstanceOf",
+      "matches": {
+        "pti": true
+      }
+    },
+    {
+      "content": "export const ${TM_FILENAME_BASE} = (props : {}) => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t)\n}",
+      "doc": "Creates a React functional component without PropTypes",
+      "label": "reactFunctionComponent",
+      "matches": {
+        "rfc": true
+      }
+    },
+    {
+      "content": "PropTypes.element,",
+      "doc": "React element prop type",
+      "label": "propTypeElement",
+      "matches": {
+        "ptel": true
+      }
+    },
+    {
+      "content": "PropTypes.func,",
+      "doc": "Func prop type",
+      "label": "propTypeFunc",
+      "matches": {
+        "ptf": true
       }
     }
   ]

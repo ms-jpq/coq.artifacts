@@ -2,59 +2,43 @@
   "extends": [],
   "snippets": [
     {
-      "content": "ALTER DATABASE ${1:dbName}\n\tCHARACTER SET ${2:charset}\n\tCOLLATE ${3:utf8_unicode_ci};",
-      "doc": "Alter database",
-      "label": "alterdb",
+      "content": "UPDATE ${1:tableName}\n\tSET ${2:attribute(s)}\n\tWHERE ${3:condition};",
+      "doc": "Update table",
+      "label": "updatet",
       "matches": {
-        "alterdb": true
+        "updatet": true
       }
     },
     {
-      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tINNER JOIN ${3:tableName2}\n\tON ${4:match};",
-      "doc": "Inner Join",
-      "label": "ijoin",
+      "content": "ALTER TABLE ${1:tableName}\n\t ${2:intructions};",
+      "doc": "Alter table",
+      "label": "altert",
       "matches": {
-        "ijoin": true
+        "altert": true
       }
     },
     {
-      "content": "SELECT ${1:attribute(s)} FROM ${2:tableName};",
-      "doc": "Regular select",
-      "label": "select",
+      "content": "INSERT INTO ${1:tableName} (\n\t${2:attribute(s)}\n) VALUES ( ${3:values} )",
+      "doc": "Insert value(s)",
+      "label": "insert",
       "matches": {
-        "select": true
+        "insert": true
       }
     },
     {
-      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tRIGHT JOIN ${3:tableName2}\n\tON ${4:match};",
-      "doc": "Right Join",
-      "label": "rjoin",
+      "content": "ALTER TABLE ${1:tableName}\n\tADD COLUMN ${2:col_name};",
+      "doc": "Alter table - Add column",
+      "label": "alterad",
       "matches": {
-        "rjoin": true
+        "alterad": true
       }
     },
     {
-      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tLEFT JOIN ${3:tableName2}\n\tON ${4:match};",
-      "doc": "Left Join",
-      "label": "ljoin",
+      "content": "ALTER TABLE ${1:tableName}\n\tADD COLUMN ${2:col_name}\n\tAFTER ${5:col_name};",
+      "doc": "Alter table - Add column after",
+      "label": "alteraf",
       "matches": {
-        "ljoin": true
-      }
-    },
-    {
-      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tFULL JOIN OUTER ${3:tableName2}\n\tON ${4:match}\n\tWHERE ${5:condition};",
-      "doc": "Full Join",
-      "label": "fjoin",
-      "matches": {
-        "fjoin": true
-      }
-    },
-    {
-      "content": "CHECK ( ${1:condition} )",
-      "doc": "Check",
-      "label": "check",
-      "matches": {
-        "check": true
+        "alteraf": true
       }
     },
     {
@@ -66,11 +50,107 @@
       }
     },
     {
+      "content": "DELETE FROM mysql.user WHERE user = '${1:userName}';",
+      "doc": "Delete user",
+      "label": "deleteuser",
+      "matches": {
+        "deleteuser": true
+      }
+    },
+    {
+      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tINNER JOIN ${3:tableName2}\n\tON ${4:match};",
+      "doc": "Inner Join",
+      "label": "ijoin",
+      "matches": {
+        "ijoin": true
+      }
+    },
+    {
+      "content": "GRANT ALL PRIVILEGES ON ${1:db}.${2:tb} TO '${3:user_name}'@'${4:localhost}';",
+      "doc": "Grant privileges",
+      "label": "grantuser",
+      "matches": {
+        "grantuser": true
+      }
+    },
+    {
+      "content": "CREATE DATABASE ${1:name};",
+      "doc": "Create regular table",
+      "label": "created",
+      "matches": {
+        "created": true
+      }
+    },
+    {
+      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tRIGHT JOIN ${3:tableName2}\n\tON ${4:match};",
+      "doc": "Right Join",
+      "label": "rjoin",
+      "matches": {
+        "rjoin": true
+      }
+    },
+    {
+      "content": "SELECT ${1:attribute(s)} FROM ${2:tableName};",
+      "doc": "Regular select",
+      "label": "select",
+      "matches": {
+        "select": true
+      }
+    },
+    {
+      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tLEFT JOIN ${3:tableName2}\n\tON ${4:match};",
+      "doc": "Left Join",
+      "label": "ljoin",
+      "matches": {
+        "ljoin": true
+      }
+    },
+    {
+      "content": "DROP TABLE ${1:tableName};",
+      "doc": "Drop table",
+      "label": "dropt",
+      "matches": {
+        "dropt": true
+      }
+    },
+    {
+      "content": "CHECK ( ${1:condition} )",
+      "doc": "Check",
+      "label": "check",
+      "matches": {
+        "check": true
+      }
+    },
+    {
+      "content": "DROP DATABASE ${1:dbName};",
+      "doc": "Drop database",
+      "label": "dropd",
+      "matches": {
+        "dropd": true
+      }
+    },
+    {
+      "content": "DROP TABLE IF EXISTS ${1:tableName};",
+      "doc": "Drop table with conditional",
+      "label": "dropti",
+      "matches": {
+        "dropti": true
+      }
+    },
+    {
       "content": "SELECT ${1:attribute(s)} FROM ${2:tableName}\nUNION ALL\nSELECT ${3:attribute(s)} FROM ${4:tableName2};",
       "doc": "All union",
       "label": "uniona",
       "matches": {
         "uniona": true
+      }
+    },
+    {
+      "content": "CREATE USER '${1:username}'@'${2:localhost}' IDENTIFIED BY '${3:password}';",
+      "doc": "Create User",
+      "label": "creteuser",
+      "matches": {
+        "createuser": true
       }
     },
     {
@@ -82,6 +162,22 @@
       }
     },
     {
+      "content": "CONSTRAINT ${1:attribute} FOREIGN KEY (${2:attribute(s)})\n\tREFERENCES ${3:tableName}(${4:attribute})",
+      "doc": "Constraint foreign Key",
+      "label": "foreignkc",
+      "matches": {
+        "foreignkc": true
+      }
+    },
+    {
+      "content": "FOREIGN KEY(${1:attribute}) REFERENCES ${2:tableName}(${3:attribute})",
+      "doc": "Foreign Key",
+      "label": "foreignk",
+      "matches": {
+        "foreignk": true
+      }
+    },
+    {
       "content": "BACKUP DATABASE ${1:dbName}\n\tTO DISK ${2:filepath};",
       "doc": "Backup database",
       "label": "bakupd",
@@ -90,11 +186,27 @@
       }
     },
     {
+      "content": "SELECT ${1:attribute(s)} FROM ${2:tableName}\nUNION\nSELECT ${3:attribute(s)} FROM ${4:tableName2};",
+      "doc": "Regular union",
+      "label": "union",
+      "matches": {
+        "union": true
+      }
+    },
+    {
       "content": "CREATE DATABASE IF NOT EXISTS ${1:name};",
       "doc": "Create table with conditional",
       "label": "createdi",
       "matches": {
         "createdi": true
+      }
+    },
+    {
+      "content": "DELETE FROM ${1:tableName}\n\tWHERE ${3:condition};",
+      "doc": "Delete records",
+      "label": "delete",
+      "matches": {
+        "delete": true
       }
     },
     {
@@ -114,11 +226,19 @@
       }
     },
     {
-      "content": "DROP TABLE ${1:tableName};",
-      "doc": "Drop table",
-      "label": "dropt",
+      "content": "ALTER DATABASE ${1:dbName}\n\tCHARACTER SET ${2:charset}\n\tCOLLATE ${3:utf8_unicode_ci};",
+      "doc": "Alter database",
+      "label": "alterdb",
       "matches": {
-        "dropt": true
+        "alterdb": true
+      }
+    },
+    {
+      "content": "CREATE TABLE IF NOT EXISTS ${1:tableName} (\n\t${2:attribute(s)}\n);",
+      "doc": "Create table with conditional",
+      "label": "createti",
+      "matches": {
+        "createti": true
       }
     },
     {
@@ -138,11 +258,11 @@
       }
     },
     {
-      "content": "DROP DATABASE ${1:dbName};",
-      "doc": "Drop database",
-      "label": "dropd",
+      "content": "SHOW DATABASES;",
+      "doc": "Show databases",
+      "label": "showd",
       "matches": {
-        "dropd": true
+        "showd": true
       }
     },
     {
@@ -154,11 +274,19 @@
       }
     },
     {
-      "content": "DROP TABLE IF EXISTS ${1:tableName};",
-      "doc": "Drop table with conditional",
-      "label": "dropti",
+      "content": "SELECT ${1:attribute(s)}\n\tFROM ${2:tableName}\n\tFULL JOIN OUTER ${3:tableName2}\n\tON ${4:match}\n\tWHERE ${5:condition};",
+      "doc": "Full Join",
+      "label": "fjoin",
       "matches": {
-        "dropti": true
+        "fjoin": true
+      }
+    },
+    {
+      "content": "SHOW TABLES;",
+      "doc": "Show tables",
+      "label": "showt",
+      "matches": {
+        "showt": true
       }
     },
     {
@@ -175,134 +303,6 @@
       "label": "dropdi",
       "matches": {
         "dropdi": true
-      }
-    },
-    {
-      "content": "UPDATE ${1:tableName}\n\tSET ${2:attribute(s)}\n\tWHERE ${3:condition};",
-      "doc": "Update table",
-      "label": "updatet",
-      "matches": {
-        "updatet": true
-      }
-    },
-    {
-      "content": "GRANT ALL PRIVILEGES ON ${1:db}.${2:tb} TO '${3:user_name}'@'${4:localhost}';",
-      "doc": "Grant privileges",
-      "label": "grantuser",
-      "matches": {
-        "grantuser": true
-      }
-    },
-    {
-      "content": "SHOW TABLES;",
-      "doc": "Show tables",
-      "label": "showt",
-      "matches": {
-        "showt": true
-      }
-    },
-    {
-      "content": "DELETE FROM mysql.user WHERE user = '${1:userName}';",
-      "doc": "Delete user",
-      "label": "deleteuser",
-      "matches": {
-        "deleteuser": true
-      }
-    },
-    {
-      "content": "CREATE USER '${1:username}'@'${2:localhost}' IDENTIFIED BY '${3:password}';",
-      "doc": "Create User",
-      "label": "creteuser",
-      "matches": {
-        "createuser": true
-      }
-    },
-    {
-      "content": "CONSTRAINT ${1:attribute} FOREIGN KEY (${2:attribute(s)})\n\tREFERENCES ${3:tableName}(${4:attribute})",
-      "doc": "Constraint foreign Key",
-      "label": "foreignkc",
-      "matches": {
-        "foreignkc": true
-      }
-    },
-    {
-      "content": "ALTER TABLE ${1:tableName}\n\t ${2:intructions};",
-      "doc": "Alter table",
-      "label": "altert",
-      "matches": {
-        "altert": true
-      }
-    },
-    {
-      "content": "FOREIGN KEY(${1:attribute}) REFERENCES ${2:tableName}(${3:attribute})",
-      "doc": "Foreign Key",
-      "label": "foreignk",
-      "matches": {
-        "foreignk": true
-      }
-    },
-    {
-      "content": "SHOW DATABASES;",
-      "doc": "Show databases",
-      "label": "showd",
-      "matches": {
-        "showd": true
-      }
-    },
-    {
-      "content": "SELECT ${1:attribute(s)} FROM ${2:tableName}\nUNION\nSELECT ${3:attribute(s)} FROM ${4:tableName2};",
-      "doc": "Regular union",
-      "label": "union",
-      "matches": {
-        "union": true
-      }
-    },
-    {
-      "content": "ALTER TABLE ${1:tableName}\n\tADD COLUMN ${2:col_name};",
-      "doc": "Alter table - Add column",
-      "label": "alterad",
-      "matches": {
-        "alterad": true
-      }
-    },
-    {
-      "content": "CREATE TABLE IF NOT EXISTS ${1:tableName} (\n\t${2:attribute(s)}\n);",
-      "doc": "Create table with conditional",
-      "label": "createti",
-      "matches": {
-        "createti": true
-      }
-    },
-    {
-      "content": "DELETE FROM ${1:tableName}\n\tWHERE ${3:condition};",
-      "doc": "Delete records",
-      "label": "delete",
-      "matches": {
-        "delete": true
-      }
-    },
-    {
-      "content": "ALTER TABLE ${1:tableName}\n\tADD COLUMN ${2:col_name}\n\tAFTER ${5:col_name};",
-      "doc": "Alter table - Add column after",
-      "label": "alteraf",
-      "matches": {
-        "alteraf": true
-      }
-    },
-    {
-      "content": "CREATE DATABASE ${1:name};",
-      "doc": "Create regular table",
-      "label": "created",
-      "matches": {
-        "created": true
-      }
-    },
-    {
-      "content": "INSERT INTO ${1:tableName} (\n\t${2:attribute(s)}\n) VALUES ( ${3:values} )",
-      "doc": "Insert value(s)",
-      "label": "insert",
-      "matches": {
-        "insert": true
       }
     },
     {

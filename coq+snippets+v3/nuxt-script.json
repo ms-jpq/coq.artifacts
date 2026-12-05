@@ -2,11 +2,19 @@
   "extends": [],
   "snippets": [
     {
-      "content": "const ${1:route} = useRoute()\n\t$0",
-      "doc": "The useRoute composable returns the current route and must be called in a setup function, plugin, or route middleware.",
-      "label": "useState",
+      "content": "useHead({\n\t$0\n})",
+      "doc": "The useHead composable function allows you to manage your head tags in a programmatic and reactive way, powered by Unhead. If the data comes from a user or other untrusted source, we recommend you check out useHeadSafe",
+      "label": "useHead",
       "matches": {
-        "useState": true
+        "useHead": true
+      }
+    },
+    {
+      "content": "definePageMeta({\n$0\n})",
+      "doc": "definePageMeta is a compiler macro that you can use to set metadata for your page components located in the pages/ directory (unless set otherwise). This way you can set custom metadata for each static or dynamic route of your Nuxt application.",
+      "label": "definePageMeta",
+      "matches": {
+        "definePageMeta": true
       }
     },
     {
@@ -18,6 +26,14 @@
       }
     },
     {
+      "content": "navigateTo($0)",
+      "doc": "navigateTo is a router helper function that allows programmatically navigating users through your Nuxt application.",
+      "label": "navigateTo",
+      "matches": {
+        "navigateTo": true
+      }
+    },
+    {
       "content": "const {${1:data},${2:pending},${3:error},${4:refresh}} = await useFetch('$5', {\n$0\n})",
       "doc": "This composable provides a convenient wrapper around useAsyncData and $fetch. It automatically generates a key based on URL and fetch options, provides type hints for request url based on server routes, and infers API response type.",
       "label": "useFetch",
@@ -26,11 +42,11 @@
       }
     },
     {
-      "content": "useHead({\n\t$0\n})",
-      "doc": "The useHead composable function allows you to manage your head tags in a programmatic and reactive way, powered by Unhead. If the data comes from a user or other untrusted source, we recommend you check out useHeadSafe",
-      "label": "useHead",
+      "content": "addRouteMiddleware((to, from) => {\n\tif(to.path === '$1') {\n\t\treturn false\n\t})",
+      "doc": "Anonymous route middleware does not have a name. It takes a function as the first argument, making the second middleware argument redundant",
+      "label": "Anonymouse Route Middleware",
       "matches": {
-        "useHead": true
+        "addRouteMiddlewareAnonym": true
       }
     },
     {
@@ -42,19 +58,27 @@
       }
     },
     {
-      "content": "navigateTo($0)",
-      "doc": "navigateTo is a router helper function that allows programmatically navigating users through your Nuxt application.",
-      "label": "navigateTo",
+      "content": "addRouteMiddleware('${1:global-middleware}', (to, from) => {\n\t$0\n},\n\t{global: true}\n)",
+      "doc": "Set an optional, third argument { global: true } to indicate whether the route middleware is global",
+      "label": "Global Route Middleware",
       "matches": {
-        "navigateTo": true
+        "addRouteMiddlewareGlobal": true
       }
     },
     {
-      "content": "addRouteMiddleware((to, from) => {\n\tif(to.path === '$1') {\n\t\treturn false\n\t})",
-      "doc": "Anonymous route middleware does not have a name. It takes a function as the first argument, making the second middleware argument redundant",
-      "label": "Anonymouse Route Middleware",
+      "content": "const ${1:route} = useRoute()\n\t$0",
+      "doc": "The useRoute composable returns the current route and must be called in a setup function, plugin, or route middleware.",
+      "label": "useState",
       "matches": {
-        "addRouteMiddlewareAnonym": true
+        "useState": true
+      }
+    },
+    {
+      "content": "const ${1:route} = useRoute()\n\t$0",
+      "doc": "The useRoute composable returns the current route and must be called in a setup function, plugin, or route middleware.",
+      "label": "useRoute",
+      "matches": {
+        "useRoute": true
       }
     },
     {
@@ -74,14 +98,6 @@
       }
     },
     {
-      "content": "definePageMeta({\n$0\n})",
-      "doc": "definePageMeta is a compiler macro that you can use to set metadata for your page components located in the pages/ directory (unless set otherwise). This way you can set custom metadata for each static or dynamic route of your Nuxt application.",
-      "label": "definePageMeta",
-      "matches": {
-        "definePageMeta": true
-      }
-    },
-    {
       "content": "const ${1:router} = useRouter()\n\t$0",
       "doc": "The useRouter composable returns the router instance and must be called in a setup function, plugin, or route middleware. Within the template of a Vue component, you can access the router using $router instead. If you have a pages/ folder, useRouter is identical in behavior to the one provided by vue-router. Feel free to read the router documentation for more information on what each method does.",
       "label": "useRouter",
@@ -90,27 +106,11 @@
       }
     },
     {
-      "content": "const ${1:route} = useRoute()\n\t$0",
-      "doc": "The useRoute composable returns the current route and must be called in a setup function, plugin, or route middleware.",
-      "label": "useRoute",
+      "content": "this.$route.params.${1:id}",
+      "doc": "Nuxt Route Params",
+      "label": "Nuxt Route Params",
       "matches": {
-        "useRoute": true
-      }
-    },
-    {
-      "content": "addRouteMiddleware('${1:global-middleware}', (to, from) => {\n\t$0\n},\n\t{global: true}\n)",
-      "doc": "Set an optional, third argument { global: true } to indicate whether the route middleware is global",
-      "label": "Global Route Middleware",
-      "matches": {
-        "addRouteMiddlewareGlobal": true
-      }
-    },
-    {
-      "content": "async fetch ({ store, ${1:params} }) {\n\tlet { data } = await fetch('${2:endpoint}').then(res => res.json())\n\tstore.commit('${3:MUTATION_TYPE}', data)\n},",
-      "doc": "Nuxt Fetch",
-      "label": "Nuxt Fetch",
-      "matches": {
-        "nfetch": true
+        "nparam": true
       }
     },
     {
@@ -122,11 +122,11 @@
       }
     },
     {
-      "content": "this.$route.params.${1:id}",
-      "doc": "Nuxt Route Params",
-      "label": "Nuxt Route Params",
+      "content": "async fetch ({ store, ${1:params} }) {\n\tlet { data } = await fetch('${2:endpoint}').then(res => res.json())\n\tstore.commit('${3:MUTATION_TYPE}', data)\n},",
+      "doc": "Nuxt Fetch",
+      "label": "Nuxt Fetch",
       "matches": {
-        "nparam": true
+        "nfetch": true
       }
     }
   ]

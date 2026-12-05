@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "(local ${1:name} ${2:value})",
-      "doc": "Create a variable with local",
-      "label": "local",
+      "content": "(global $0)",
+      "doc": "Create a global",
+      "label": "global",
       "matches": {
-        "local": true
+        "global": true
       }
     },
     {
@@ -18,35 +18,11 @@
       }
     },
     {
-      "content": "(let [${1:tbl} {}\n\t${2:key1} ${3:key1_value}])",
-      "doc": "Declaring a table",
-      "label": "create a table",
+      "content": "(local ${1:name} ${2:value})",
+      "doc": "Create a variable with local",
+      "label": "local",
       "matches": {
-        "tbl": true
-      }
-    },
-    {
-      "content": "(while (${1:condition})\n($0))",
-      "doc": "Create a while loop",
-      "label": "while",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "(tset ${1:tbl} ${2:value})",
-      "doc": "Set a value in a table",
-      "label": "set table value",
-      "matches": {
-        "tset": true
-      }
-    },
-    {
-      "content": "(for [i 1 10]\n($0))",
-      "doc": "Create a for loop",
-      "label": "for",
-      "matches": {
-        "for": true
+        "local": true
       }
     },
     {
@@ -58,19 +34,43 @@
       }
     },
     {
-      "content": "(global $0)",
-      "doc": "Create a global",
-      "label": "global",
-      "matches": {
-        "global": true
-      }
-    },
-    {
       "content": "(var ${1:name} ${2:value})",
       "doc": "Create a variable with var",
       "label": "var",
       "matches": {
         "var": true
+      }
+    },
+    {
+      "content": "(tset ${1:tbl} ${2:value})",
+      "doc": "Set a value in a table",
+      "label": "set table value",
+      "matches": {
+        "tset": true
+      }
+    },
+    {
+      "content": "(while (${1:condition})\n($0))",
+      "doc": "Create a while loop",
+      "label": "while",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "(let [${1:tbl} {}\n\t${2:key1} ${3:key1_value}])",
+      "doc": "Declaring a table",
+      "label": "create a table",
+      "matches": {
+        "tbl": true
+      }
+    },
+    {
+      "content": "(for [i 1 10]\n($0))",
+      "doc": "Create a for loop",
+      "label": "for",
+      "matches": {
+        "for": true
       }
     },
     {

@@ -5,27 +5,19 @@
   ],
   "snippets": [
     {
-      "content": "for (var ${1:item} in ${2:items}) {\n  $0\n}",
-      "doc": "Insert a for-in loop.",
-      "label": "for in",
+      "content": "class ${1:Name} {\n  $0\n}",
+      "doc": "Insert a class definition.",
+      "label": "class",
       "matches": {
-        "fori": true
+        "class": true
       }
     },
     {
-      "content": "if ($1) {\n  $0\n} else {\n}",
-      "doc": "Insert an if statement with an else block.",
-      "label": "if else",
+      "content": "if ($1) {\n  $0\n}",
+      "doc": "Insert an if statement.",
+      "label": "if",
       "matches": {
-        "ife": true
-      }
-    },
-    {
-      "content": "try {\n  $0\n} catch (${1:e}) {\n}",
-      "doc": "Insert a try/catch block.",
-      "label": "try",
-      "matches": {
-        "try": true
+        "if": true
       }
     },
     {
@@ -37,6 +29,30 @@
       }
     },
     {
+      "content": "try {\n  $0\n} catch (${1:e}) {\n}",
+      "doc": "Insert a try/catch block.",
+      "label": "try",
+      "matches": {
+        "try": true
+      }
+    },
+    {
+      "content": "for (var ${1:item} in ${2:items}) {\n  $0\n}",
+      "doc": "Insert a for-in loop.",
+      "label": "for in",
+      "matches": {
+        "fori": true
+      }
+    },
+    {
+      "content": "void main(List<String> args) {\n  $0\n}",
+      "doc": "Insert a main function, used as an entry point.",
+      "label": "main",
+      "matches": {
+        "main": true
+      }
+    },
+    {
       "content": "group('$1', () {\n  $0\n});",
       "doc": "Insert a test group block.",
       "label": "group",
@@ -45,11 +61,27 @@
       }
     },
     {
-      "content": "class ${1:Name} {\n  $0\n}",
-      "doc": "Insert a class definition.",
-      "label": "class",
+      "content": "if ($1) {\n  $0\n} else {\n}",
+      "doc": "Insert an if statement with an else block.",
+      "label": "if else",
       "matches": {
-        "class": true
+        "ife": true
+      }
+    },
+    {
+      "content": "do {\n  $0\n} while ($1);",
+      "doc": "Insert a do-while loop.",
+      "label": "do while",
+      "matches": {
+        "do": true
+      }
+    },
+    {
+      "content": "test('$1', () {\n  $0\n});",
+      "doc": "Insert a test block.",
+      "label": "test",
+      "matches": {
+        "test": true
       }
     },
     {
@@ -61,14 +93,6 @@
       }
     },
     {
-      "content": "typedef ${1:Type} ${2:Name}(${3:params});",
-      "doc": "Insert a typedef.",
-      "label": "typedef",
-      "matches": {
-        "typedef": true
-      }
-    },
-    {
       "content": "while ($1) {\n  $0\n}",
       "doc": "Insert a while loop.",
       "label": "while",
@@ -77,11 +101,11 @@
       }
     },
     {
-      "content": "void main(List<String> args) {\n  $0\n}",
-      "doc": "Insert a main function, used as an entry point.",
-      "label": "main",
+      "content": "typedef ${1:Type} ${2:Name}(${3:params});",
+      "doc": "Insert a typedef.",
+      "label": "typedef",
       "matches": {
-        "main": true
+        "typedef": true
       }
     },
     {
@@ -98,30 +122,6 @@
       "label": "fun",
       "matches": {
         "fun": true
-      }
-    },
-    {
-      "content": "test('$1', () {\n  $0\n});",
-      "doc": "Insert a test block.",
-      "label": "test",
-      "matches": {
-        "test": true
-      }
-    },
-    {
-      "content": "if ($1) {\n  $0\n}",
-      "doc": "Insert an if statement.",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "do {\n  $0\n} while ($1);",
-      "doc": "Insert a do-while loop.",
-      "label": "do while",
-      "matches": {
-        "do": true
       }
     },
     {

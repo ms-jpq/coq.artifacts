@@ -2,6 +2,54 @@
   "extends": [],
   "snippets": [
     {
+      "content": "props: {\n\t${1:propName}: {\n\t\ttype: ${2:Number},\n\t\tdefault: ${0}\n\t},\n},",
+      "doc": "Vue Props with Default",
+      "label": "Vue Props with Default",
+      "matches": {
+        "vprops": true
+      }
+    },
+    {
+      "content": "watch(() => ${1:foo}, (newValue, oldValue) => {\n\t${2}\n})",
+      "doc": "Vue Composition api - watcher single source",
+      "label": "Vue Composition API - watch - single source",
+      "matches": {
+        "v3watch": true
+      }
+    },
+    {
+      "content": "import { mapActions } from 'vuex';\n\nexport default {\n\tmethods: {\n\t\t...mapActions([\n\t\t\t${1:'nameOfAction'}, //also supports payload `this.nameOfAction(amount)` \n\t\t])\n\t},\n};",
+      "doc": "mapactions inside a vue component",
+      "label": "Vue MapActions",
+      "matches": {
+        "vmapactions": true
+      }
+    },
+    {
+      "content": "watch([${1:foo}, ${2:bar}], ([new${1}, new${2}], [prev${1}, prev${2}]) => {\n\t${3}\n})",
+      "doc": "Vue Composition api - watch as array",
+      "label": "Vue Composition API - watch - array",
+      "matches": {
+        "v3watch-array": true
+      }
+    },
+    {
+      "content": "filters: {\n\t${1:fnName}: function(${2:value}) {\n\t\treturn ${2:value}${0};\n\t}\n}",
+      "doc": "vue filter",
+      "label": "Vue Filter",
+      "matches": {
+        "vfilter": true
+      }
+    },
+    {
+      "content": "mounted () {\n\t${0};\n},",
+      "doc": "mounted lifecycle method",
+      "label": "Vue Lifecycle mounted",
+      "matches": {
+        "vmounted": true
+      }
+    },
+    {
       "content": "beforeUpdate () {\n\t${0};\n},",
       "doc": "beforeUpdate lifecycle method",
       "label": "Vue Lifecycle beforeUpdate",
@@ -18,19 +66,19 @@
       }
     },
     {
-      "content": "watchEffect(() => {\n\t${1}\n})",
-      "doc": "Vue Composition api - watchEffect",
-      "label": "Vue Composition API - watchEffect",
-      "matches": {
-        "v3watcheffect": true
-      }
-    },
-    {
       "content": "beforeDestroy () {\n\t${0};\n},",
       "doc": "beforeDestroy lifecycle method",
       "label": "Vue Lifecycle beforeDestroy",
       "matches": {
         "vbeforedestroy": true
+      }
+    },
+    {
+      "content": "Vue.directive('${1:directiveName}', {\n\tbind(el, binding, vnode) {\n\t\tel.style.${2:arg} = binding.value.${2:arg};\n\t}\n});",
+      "doc": "vue custom directive",
+      "label": "Vue Custom Directive",
+      "matches": {
+        "vc-direct": true
       }
     },
     {
@@ -42,11 +90,11 @@
       }
     },
     {
-      "content": "props: {\n\t${1:propName}: {\n\t\ttype: ${2:Number},\n\t\tdefault: ${0}\n\t},\n},",
-      "doc": "Vue Props with Default",
-      "label": "Vue Props with Default",
+      "content": "onMounted(() => {${1}})",
+      "doc": "Vue Mounted Lifecycle hook",
+      "label": "Vue Lifecycle Hooks - onMounted",
       "matches": {
-        "vprops": true
+        "v3onmounted": true
       }
     },
     {
@@ -55,14 +103,6 @@
       "label": "Vue Watchers",
       "matches": {
         "vwatcher": true
-      }
-    },
-    {
-      "content": "watch: {\n\t${1:data}: {\n\t\timmediate: ${2:true},\n\t\tdeep: ${3:true},\n\t\thandler(${4:newValue}, ${5:oldValue}) {\n\t\t\t${0}\n\t\t}\n\t}\n},",
-      "doc": "vue watcher with options",
-      "label": "Vue Watchers with Options",
-      "matches": {
-        "vwatcher-options": true
       }
     },
     {
@@ -82,14 +122,6 @@
       }
     },
     {
-      "content": "onBeforeMount(() => {${1}})",
-      "doc": "Vue onBeforeMount Lifecycle hook",
-      "label": "Vue Lifecycle Hooks - onBeforeMount",
-      "matches": {
-        "v3onbeforemount": true
-      }
-    },
-    {
       "content": "beforeEnter(el) {\n\tconsole.log('beforeEnter');\n},\nenter(el, done) {\n\tconsole.log('enter');\n\tdone();\n},\nbeforeLeave(el) {\n\tconsole.log('beforeLeave');\n},\nleave(el, done) {\n\tconsole.log('leave');\n\tdone();\n},",
       "doc": "transition component js hooks",
       "label": "Vue Transition Methods with JavaScript Hooks",
@@ -106,19 +138,11 @@
       }
     },
     {
-      "content": "import ${1:New} from '@/components/${1:New}.vue';",
-      "doc": "Import one component into another",
-      "label": "Vue Import File",
+      "content": "beforeCreate () {\n\t${0};\n},",
+      "doc": "beforeCreate lifecycle method",
+      "label": "Vue Lifecycle beforeCreate",
       "matches": {
-        "vimport": true
-      }
-    },
-    {
-      "content": "components: {\n\t${1:New},\n},",
-      "doc": "Import one component into another, within export statement",
-      "label": "Vue Import into the Component",
-      "matches": {
-        "vcomponents": true
+        "vbeforecreate": true
       }
     },
     {
@@ -130,11 +154,35 @@
       }
     },
     {
-      "content": "import ${1:Name} from '@/components/${1:Name}.vue';\n\nexport default {\n\tcomponents: {\n\t\t${1:Name}\n\t},\n};",
-      "doc": "import a component and include it in export default",
-      "label": "Vue Import Export",
+      "content": "import { ${0:component} } from '@/composables/${0:component}.js'\n\nexport default {\n\tsetup () {\n\t\tconst { ${1:name} } = ${0:component}()\n\t\n\t\treturn {\n\t\t\t${1:name}\n\t\t}\n\t}\n}",
+      "doc": "Use Composition API within Options API",
+      "label": "Use Composition API within Options API",
       "matches": {
-        "vimport-export": true
+        "v3useinoptions": true
+      }
+    },
+    {
+      "content": "created () {\n\t${0};\n},",
+      "doc": "created lifecycle method",
+      "label": "Vue Lifecycle created",
+      "matches": {
+        "vcreated": true
+      }
+    },
+    {
+      "content": "components: {\n\t${1:New},\n},",
+      "doc": "Import one component into another, within export statement",
+      "label": "Vue Import into the Component",
+      "matches": {
+        "vcomponents": true
+      }
+    },
+    {
+      "content": "beforeMount () {\n\t${0};\n},",
+      "doc": "beforeMount lifecycle method",
+      "label": "Vue Lifecycle beforeMount",
+      "matches": {
+        "vbeforemount": true
       }
     },
     {
@@ -146,11 +194,19 @@
       }
     },
     {
-      "content": "${1:New} = () => import('@/components/${1:New}.vue')",
-      "doc": "Import component that should be lazy loaded",
-      "label": "Vue Import Component Dynamically",
+      "content": "import ${1:Name} from '@/components/${1:Name}.vue';\n\nexport default {\n\tcomponents: {\n\t\t${1:Name}\n\t},\n};",
+      "doc": "import a component and include it in export default",
+      "label": "Vue Import Export",
       "matches": {
-        "vimport-dynamic": true
+        "vimport-export": true
+      }
+    },
+    {
+      "content": "import { reactive, toRefs } from 'vue'\n\nexport default {\n\tsetup () {\n\t\tconst state = reactive({\n\t\t\t${0:count}: ${1:0},\n\t\t})\n\t\n\t\treturn {\n\t\t\t...toRefs(state),\n\t\t}\n\t}\n}",
+      "doc": "Vue Composition API Script with Reactive",
+      "label": "Vue Composition API Reactive Script",
+      "matches": {
+        "v3reactive-setup": true
       }
     },
     {
@@ -159,6 +215,14 @@
       "label": "Vue Dispatch Vuex Store in Methods",
       "matches": {
         "vdispatch": true
+      }
+    },
+    {
+      "content": "const ${1:name} = ref(${2:initialValue})",
+      "doc": "Vue Ref",
+      "label": "Vue Composition API - Vue ref",
+      "matches": {
+        "v3ref": true
       }
     },
     {
@@ -186,46 +250,6 @@
       }
     },
     {
-      "content": "import { ${0:component} } from '@/composables/${0:component}.js'\n\nexport default {\n\tsetup () {\n\t\tconst { ${1:name} } = ${0:component}()\n\t\n\t\treturn {\n\t\t\t${1:name}\n\t\t}\n\t}\n}",
-      "doc": "Use Composition API within Options API",
-      "label": "Use Composition API within Options API",
-      "matches": {
-        "v3useinoptions": true
-      }
-    },
-    {
-      "content": "const ${1:name} = ref(${2:initialValue})",
-      "doc": "Vue Ref",
-      "label": "Vue Composition API - Vue ref",
-      "matches": {
-        "v3ref": true
-      }
-    },
-    {
-      "content": "import { mapGetters } from 'vuex';\n\nexport default {\n\tcomputed: {\n\t\t...mapGetters([\n\t\t\t${1:'nameOfGetter'},\n\t\t])\n\t},\n};",
-      "doc": "mapgetters inside a vue component",
-      "label": "Vue MapGetters",
-      "matches": {
-        "vmapgetters": true
-      }
-    },
-    {
-      "content": "import Vue from 'vue'\nimport ${1:VueCompositionApi} from '${2:@vue/composition-api}'\n\nVue.use(${1:VueCompositionApi})",
-      "doc": "Import a plugin to main.js or plugins file",
-      "label": "Plugin import",
-      "matches": {
-        "vplugin": true
-      }
-    },
-    {
-      "content": "module.exports = {\n\tcss: {\n\t\tloaderOptions: {\n\t\t\t${1:sass}: {\n\t\t\t\tdata: `${2:@import '@/styles/_variables.scss';}`\n\t\t\t}\n\t\t}\n\t}\n}",
-      "doc": "vue.config.js",
-      "label": "Vue.config.js Import",
-      "matches": {
-        "vconfig": true
-      }
-    },
-    {
       "content": "onErrorCaptured(() => {${1}})",
       "doc": "Vue onErrorCaptured Lifecycle hook",
       "label": "Vue Lifecycle Hooks - onErrorCaptured",
@@ -234,59 +258,11 @@
       }
     },
     {
-      "content": "import { mapMutations } from 'vuex';\n\nexport default {\n\tmethods: {\n\t\t...mapMutations([\n\t\t\t${1:'nameOfMutation'}, //also supports payload `this.nameOfMutation(amount)` \n\t\t])\n\t},\n};",
-      "doc": "mapmutations inside a vue component",
-      "label": "Vue MapMutations",
+      "content": "onBeforeMount(() => {${1}})",
+      "doc": "Vue onBeforeMount Lifecycle hook",
+      "label": "Vue Lifecycle Hooks - onBeforeMount",
       "matches": {
-        "vmapmutations": true
-      }
-    },
-    {
-      "content": "onMounted(() => {${1}})",
-      "doc": "Vue Mounted Lifecycle hook",
-      "label": "Vue Lifecycle Hooks - onMounted",
-      "matches": {
-        "v3onmounted": true
-      }
-    },
-    {
-      "content": "import { reactive, toRefs } from 'vue'\n\nexport default {\n\tsetup () {\n\t\tconst state = reactive({\n\t\t\t${0:count}: ${1:0},\n\t\t})\n\t\n\t\treturn {\n\t\t\t...toRefs(state),\n\t\t}\n\t}\n}",
-      "doc": "Vue Composition API Script with Reactive",
-      "label": "Vue Composition API Reactive Script",
-      "matches": {
-        "v3reactive-setup": true
-      }
-    },
-    {
-      "content": "data() {\n\treturn {\n\t\t${1:key}: ${2:value}\n\t}\n},",
-      "doc": "Vue Component Data",
-      "label": "Vue Data",
-      "matches": {
-        "vdata": true
-      }
-    },
-    {
-      "content": "const ${1:name} = reactive({\n\t${2:count}: ${3:0}\n})",
-      "doc": "Vue Composition api - reactive",
-      "label": "Vue Composition API - Reactive",
-      "matches": {
-        "v3reactive": true
-      }
-    },
-    {
-      "content": "methods: {\n\t${1:name}() {\n\t\t${0}\n\t}\n},",
-      "doc": "vue method",
-      "label": "Vue Methods",
-      "matches": {
-        "vmethod": true
-      }
-    },
-    {
-      "content": "watch([${1:foo}, ${2:bar}], ([new${1}, new${2}], [prev${1}, prev${2}]) => {\n\t${3}\n})",
-      "doc": "Vue Composition api - watch as array",
-      "label": "Vue Composition API - watch - array",
-      "matches": {
-        "v3watch-array": true
+        "v3onbeforemount": true
       }
     },
     {
@@ -298,19 +274,51 @@
       }
     },
     {
-      "content": "const ${1:name} = computed(() => {\n\treturn ${2}\n})",
-      "doc": "Vue Composition api - computed",
-      "label": "Vue Composition API - Computed",
+      "content": "import Vue from 'vue'\nimport ${1:VueCompositionApi} from '${2:@vue/composition-api}'\n\nVue.use(${1:VueCompositionApi})",
+      "doc": "Import a plugin to main.js or plugins file",
+      "label": "Plugin import",
       "matches": {
-        "v3computed": true
+        "vplugin": true
       }
     },
     {
-      "content": "filters: {\n\t${1:fnName}: function(${2:value}) {\n\t\treturn ${2:value}${0};\n\t}\n}",
-      "doc": "vue filter",
-      "label": "Vue Filter",
+      "content": "watchEffect(() => {\n\t${1}\n})",
+      "doc": "Vue Composition api - watchEffect",
+      "label": "Vue Composition API - watchEffect",
       "matches": {
-        "vfilter": true
+        "v3watcheffect": true
+      }
+    },
+    {
+      "content": "${1:New} = () => import('@/components/${1:New}.vue')",
+      "doc": "Import component that should be lazy loaded",
+      "label": "Vue Import Component Dynamically",
+      "matches": {
+        "vimport-dynamic": true
+      }
+    },
+    {
+      "content": "module.exports = {\n\tcss: {\n\t\tloaderOptions: {\n\t\t\t${1:sass}: {\n\t\t\t\tdata: `${2:@import '@/styles/_variables.scss';}`\n\t\t\t}\n\t\t}\n\t}\n}",
+      "doc": "vue.config.js",
+      "label": "Vue.config.js Import",
+      "matches": {
+        "vconfig": true
+      }
+    },
+    {
+      "content": "data() {\n\treturn {\n\t\t${1:key}: ${2:value}\n\t}\n},",
+      "doc": "Vue Component Data",
+      "label": "Vue Data",
+      "matches": {
+        "vdata": true
+      }
+    },
+    {
+      "content": "import { mapMutations } from 'vuex';\n\nexport default {\n\tmethods: {\n\t\t...mapMutations([\n\t\t\t${1:'nameOfMutation'}, //also supports payload `this.nameOfMutation(amount)` \n\t\t])\n\t},\n};",
+      "doc": "mapmutations inside a vue component",
+      "label": "Vue MapMutations",
+      "matches": {
+        "vmapmutations": true
       }
     },
     {
@@ -322,6 +330,14 @@
       }
     },
     {
+      "content": "import ${1:New} from '@/components/${1:New}.vue';",
+      "doc": "Import one component into another",
+      "label": "Vue Import File",
+      "matches": {
+        "vimport": true
+      }
+    },
+    {
       "content": "mixins: [${1:mixinName}],",
       "doc": "vue use mixin",
       "label": "Vue Use Mixin",
@@ -330,11 +346,11 @@
       }
     },
     {
-      "content": "beforeCreate () {\n\t${0};\n},",
-      "doc": "beforeCreate lifecycle method",
-      "label": "Vue Lifecycle beforeCreate",
+      "content": "const ${1:name} = reactive({\n\t${2:count}: ${3:0}\n})",
+      "doc": "Vue Composition api - reactive",
+      "label": "Vue Composition API - Reactive",
       "matches": {
-        "vbeforecreate": true
+        "v3reactive": true
       }
     },
     {
@@ -346,51 +362,35 @@
       }
     },
     {
-      "content": "watch(() => ${1:foo}, (newValue, oldValue) => {\n\t${2}\n})",
-      "doc": "Vue Composition api - watcher single source",
-      "label": "Vue Composition API - watch - single source",
+      "content": "watch: {\n\t${1:data}: {\n\t\timmediate: ${2:true},\n\t\tdeep: ${3:true},\n\t\thandler(${4:newValue}, ${5:oldValue}) {\n\t\t\t${0}\n\t\t}\n\t}\n},",
+      "doc": "vue watcher with options",
+      "label": "Vue Watchers with Options",
       "matches": {
-        "v3watch": true
+        "vwatcher-options": true
       }
     },
     {
-      "content": "created () {\n\t${0};\n},",
-      "doc": "created lifecycle method",
-      "label": "Vue Lifecycle created",
+      "content": "import { mapGetters } from 'vuex';\n\nexport default {\n\tcomputed: {\n\t\t...mapGetters([\n\t\t\t${1:'nameOfGetter'},\n\t\t])\n\t},\n};",
+      "doc": "mapgetters inside a vue component",
+      "label": "Vue MapGetters",
       "matches": {
-        "vcreated": true
+        "vmapgetters": true
       }
     },
     {
-      "content": "import { mapActions } from 'vuex';\n\nexport default {\n\tmethods: {\n\t\t...mapActions([\n\t\t\t${1:'nameOfAction'}, //also supports payload `this.nameOfAction(amount)` \n\t\t])\n\t},\n};",
-      "doc": "mapactions inside a vue component",
-      "label": "Vue MapActions",
+      "content": "methods: {\n\t${1:name}() {\n\t\t${0}\n\t}\n},",
+      "doc": "vue method",
+      "label": "Vue Methods",
       "matches": {
-        "vmapactions": true
+        "vmethod": true
       }
     },
     {
-      "content": "beforeMount () {\n\t${0};\n},",
-      "doc": "beforeMount lifecycle method",
-      "label": "Vue Lifecycle beforeMount",
+      "content": "const ${1:name} = computed(() => {\n\treturn ${2}\n})",
+      "doc": "Vue Composition api - computed",
+      "label": "Vue Composition API - Computed",
       "matches": {
-        "vbeforemount": true
-      }
-    },
-    {
-      "content": "Vue.directive('${1:directiveName}', {\n\tbind(el, binding, vnode) {\n\t\tel.style.${2:arg} = binding.value.${2:arg};\n\t}\n});",
-      "doc": "vue custom directive",
-      "label": "Vue Custom Directive",
-      "matches": {
-        "vc-direct": true
-      }
-    },
-    {
-      "content": "mounted () {\n\t${0};\n},",
-      "doc": "mounted lifecycle method",
-      "label": "Vue Lifecycle mounted",
-      "matches": {
-        "vmounted": true
+        "v3computed": true
       }
     }
   ]

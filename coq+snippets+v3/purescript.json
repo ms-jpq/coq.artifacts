@@ -2,38 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "ado\n  ${1:binder} ← ${2:expression}\n\n  in ${3:experssion}",
-      "doc": "Ado-block",
-      "label": "ado",
+      "content": "case ${1:expression} of\n  ${2:case1} → ${3:result}\n  ${4:case2} → ${5:result}$0",
+      "doc": "Case statement",
+      "label": "case",
       "matches": {
-        "ado": true
-      }
-    },
-    {
-      "content": "foreign import data ${1:name} ∷ ${2:kind}",
-      "doc": "Foreign import data",
-      "label": "foreign-import-data",
-      "matches": {
-        "foreign-data": true,
-        "frd": true
-      }
-    },
-    {
-      "content": "derive instance ${1:type}",
-      "doc": "Derive instance",
-      "label": "derive-instance",
-      "matches": {
-        "derive": true,
-        "drv": true
-      }
-    },
-    {
-      "content": "foreign import ${1:name} ∷ ${2:type}",
-      "doc": "Foreign import",
-      "label": "foreign-import",
-      "matches": {
-        "foreign": true,
-        "fri": true
+        "case": true
       }
     },
     {
@@ -42,14 +15,6 @@
       "label": "do",
       "matches": {
         "do": true
-      }
-    },
-    {
-      "content": "case ${1:expression} of\n  ${2:case1} → ${3:result}\n  ${4:case2} → ${5:result}$0",
-      "doc": "Case statement",
-      "label": "case",
-      "matches": {
-        "case": true
       }
     },
     {
@@ -70,6 +35,41 @@
         "open-row-type-alias": true,
         "row": true,
         "rta": true
+      }
+    },
+    {
+      "content": "foreign import ${1:name} ∷ ${2:type}",
+      "doc": "Foreign import",
+      "label": "foreign-import",
+      "matches": {
+        "foreign": true,
+        "fri": true
+      }
+    },
+    {
+      "content": "derive instance ${1:type}",
+      "doc": "Derive instance",
+      "label": "derive-instance",
+      "matches": {
+        "derive": true,
+        "drv": true
+      }
+    },
+    {
+      "content": "foreign import data ${1:name} ∷ ${2:kind}",
+      "doc": "Foreign import data",
+      "label": "foreign-import-data",
+      "matches": {
+        "foreign-data": true,
+        "frd": true
+      }
+    },
+    {
+      "content": "ado\n  ${1:binder} ← ${2:expression}\n\n  in ${3:experssion}",
+      "doc": "Ado-block",
+      "label": "ado",
+      "matches": {
+        "ado": true
       }
     },
     {

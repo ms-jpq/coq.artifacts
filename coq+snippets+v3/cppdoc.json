@@ -2,11 +2,27 @@
   "extends": [],
   "snippets": [
     {
-      "content": "@param ${1:name} ${2:Type and description of the parameter.}$0",
-      "doc": "Type and description of a function parameter.",
-      "label": "@param",
+      "content": "@return ${1:Type and description of the returned value.}$0",
+      "doc": "Type and description of the returned value.",
+      "label": "@return",
       "matches": {
-        "@param": true
+        "@return": true
+      }
+    },
+    {
+      "content": "@throws ${1:ExceptionName} ${2:Description.}$0",
+      "doc": "Indicates the exceptions that can be thrown by a function. This tag is a synonym of @exception.",
+      "label": "@throws",
+      "matches": {
+        "@throws": true
+      }
+    },
+    {
+      "content": "/**\n * ${1:A one-line summary.}\n *\n * ${2:Description.}$0\n */",
+      "doc": "A simple C++ comment block for classes, including short summary, and details. Useful when you prefer to add the other documentation tags manually.",
+      "label": "comment_simple",
+      "matches": {
+        "/*": true
       }
     },
     {
@@ -26,11 +42,11 @@
       }
     },
     {
-      "content": "@throws ${1:ExceptionName} ${2:Description.}$0",
-      "doc": "Indicates the exceptions that can be thrown by a function. This tag is a synonym of @exception.",
-      "label": "@throws",
+      "content": "@param ${1:name} ${2:Type and description of the parameter.}$0",
+      "doc": "Type and description of a function parameter.",
+      "label": "@param",
       "matches": {
-        "@throws": true
+        "@param": true
       }
     },
     {
@@ -39,22 +55,6 @@
       "label": "comment",
       "matches": {
         "/**": true
-      }
-    },
-    {
-      "content": "/**\n * ${1:A one-line summary.}\n *\n * ${2:Description.}$0\n */",
-      "doc": "A simple C++ comment block for classes, including short summary, and details. Useful when you prefer to add the other documentation tags manually.",
-      "label": "comment_simple",
-      "matches": {
-        "/*": true
-      }
-    },
-    {
-      "content": "@return ${1:Type and description of the returned value.}$0",
-      "doc": "Type and description of the returned value.",
-      "label": "@return",
-      "matches": {
-        "@return": true
       }
     }
   ]

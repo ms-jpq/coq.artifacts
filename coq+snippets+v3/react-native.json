@@ -2,43 +2,27 @@
   "extends": [],
   "snippets": [
     {
-      "content": "marginBottom: ${1},",
-      "doc": "marginBottom",
-      "label": "marginBottom",
+      "content": "import { Component } from 'react';\n\nimport { View } from 'react-native';\n\n// import { Container } from './styles';\n\nexport default class ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} extends Component {\n  render() {\n    return <View />;\n  }\n}",
+      "doc": "Create React Native Stateful Component",
+      "label": "statefulComponent",
       "matches": {
-        "mar": true
+        "rnc": true
       }
     },
     {
-      "content": "marginHorizontal: '${1}',",
-      "doc": "marginHorizontal",
-      "label": "marginHorizontal",
+      "content": "overflow: '${1}',",
+      "doc": "overflow",
+      "label": "overflow",
       "matches": {
-        "mar": true
+        "over": true
       }
     },
     {
-      "content": "marginLeft: ${1},",
-      "doc": "marginLeft",
-      "label": "marginLeft",
+      "content": "marginTop: ${1},",
+      "doc": "marginTop",
+      "label": "marginTop",
       "matches": {
         "mar": true
-      }
-    },
-    {
-      "content": "marginRight: ${1},",
-      "doc": "marginRight",
-      "label": "marginRight",
-      "matches": {
-        "mar": true
-      }
-    },
-    {
-      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nconst ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} = () => <View />;\n\nexport default ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}};",
-      "doc": "Create React Native Stateless Component",
-      "label": "statelessComponent",
-      "matches": {
-        "rnsc": true
       }
     },
     {
@@ -58,19 +42,19 @@
       }
     },
     {
-      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nexport default function ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}}() {\n  return (\n    <View />\n  );\n}",
-      "doc": "Create React Native Functional Component",
-      "label": "componentFunctional",
-      "matches": {
-        "rnfc": true
-      }
-    },
-    {
       "content": "maxWidth: ${1},",
       "doc": "maxWidth",
       "label": "maxWidth",
       "matches": {
         "max": true
+      }
+    },
+    {
+      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nconst ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} = () => <View />;\n\nexport default ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}};",
+      "doc": "Create React Native Stateless Component",
+      "label": "statelessComponent",
+      "matches": {
+        "rnsc": true
       }
     },
     {
@@ -90,11 +74,11 @@
       }
     },
     {
-      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nconst ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} = () => {\n  return <View />;\n}\n\nexport default ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}};",
+      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nexport default function ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}}() {\n  return (\n    <View />\n  );\n}",
       "doc": "Create React Native Functional Component",
-      "label": "componentFunctionalTypescript",
+      "label": "componentFunctional",
       "matches": {
-        "rnfcc": true
+        "rnfc": true
       }
     },
     {
@@ -106,19 +90,19 @@
       }
     },
     {
-      "content": "import styled from 'styled-components/native';\n\nexport const ${1:Container} = styled.${2:View}`\n  ${3}\n`;",
-      "doc": "Create React Native Styled Components file",
-      "label": "styles",
-      "matches": {
-        "styled-rn": true
-      }
-    },
-    {
       "content": "paddingBottom: ${1},",
       "doc": "paddingBottom",
       "label": "paddingBottom",
       "matches": {
         "padding": true
+      }
+    },
+    {
+      "content": "//#region ${1}\n${2}\n//#endregion",
+      "doc": "Create region",
+      "label": "region",
+      "matches": {
+        "region": true
       }
     },
     {
@@ -130,11 +114,11 @@
       }
     },
     {
-      "content": "paddingLeft: ${1},",
-      "doc": "paddingLeft",
-      "label": "paddingLeft",
+      "content": "import { View } from 'react-native';\n\n// import { Container } from './styles';\n\nconst ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} = () => {\n  return <View />;\n}\n\nexport default ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}};",
+      "doc": "Create React Native Functional Component",
+      "label": "componentFunctionalTypescript",
       "matches": {
-        "padding": true
+        "rnfcc": true
       }
     },
     {
@@ -154,11 +138,11 @@
       }
     },
     {
-      "content": "const ${1:styles} = StyleSheet.create({\n    ${2:container}: {\n        ${3}\n    },\n});",
-      "doc": "Create React Native Styled Components StyleSheet",
-      "label": "StyleSheet",
+      "content": "import styled from 'styled-components/native';\n\nexport const ${1:Container} = styled.${2:View}`\n  ${3}\n`;",
+      "doc": "Create React Native Styled Components file",
+      "label": "styles",
       "matches": {
-        "rn-stylesheet": true
+        "styled-rn": true
       }
     },
     {
@@ -170,27 +154,35 @@
       }
     },
     {
+      "content": "const ${1:styles} = StyleSheet.create({\n    ${2:container}: {\n        ${3}\n    },\n});",
+      "doc": "Create React Native Styled Components StyleSheet",
+      "label": "StyleSheet",
+      "matches": {
+        "rn-stylesheet": true
+      }
+    },
+    {
+      "content": "zIndex: ${1},",
+      "doc": "zIndex",
+      "label": "zIndex",
+      "matches": {
+        "z": true
+      }
+    },
+    {
+      "content": "height: ${1},",
+      "doc": "height",
+      "label": "height",
+      "matches": {
+        "h": true
+      }
+    },
+    {
       "content": "width: ${1},",
       "doc": "width",
       "label": "width",
       "matches": {
         "w": true
-      }
-    },
-    {
-      "content": "right: ${1},",
-      "doc": "right",
-      "label": "right",
-      "matches": {
-        "ri": true
-      }
-    },
-    {
-      "content": "top: ${1},",
-      "doc": "top",
-      "label": "top",
-      "matches": {
-        "top": true
       }
     },
     {
@@ -242,14 +234,6 @@
       }
     },
     {
-      "content": "//#region ${1}\n${2}\n//#endregion",
-      "doc": "Create region",
-      "label": "regionStartEnd",
-      "matches": {
-        "#regionStartEnd": true
-      }
-    },
-    {
       "content": "borderLeftWidth: ${1},",
       "doc": "borderLeftWidth",
       "label": "borderLeftWidth",
@@ -263,6 +247,14 @@
       "label": "borderRightWidth",
       "matches": {
         "bor": true
+      }
+    },
+    {
+      "content": "left: ${1},",
+      "doc": "left",
+      "label": "left",
+      "matches": {
+        "l": true
       }
     },
     {
@@ -354,6 +346,14 @@
       }
     },
     {
+      "content": "position: ${1},",
+      "doc": "position",
+      "label": "position",
+      "matches": {
+        "pos": true
+      }
+    },
+    {
       "content": "borderTopRightRadius: ${1},",
       "doc": "borderTopRightRadius",
       "label": "borderTopRightRadius",
@@ -370,11 +370,11 @@
       }
     },
     {
-      "content": "opacity: ${1},",
-      "doc": "opacity",
-      "label": "opacity",
+      "content": "flex: ${1},",
+      "doc": "flex",
+      "label": "flex",
       "matches": {
-        "op": true
+        "flex": true
       }
     },
     {
@@ -410,19 +410,11 @@
       }
     },
     {
-      "content": "elevation: ${1},",
-      "doc": "elevation",
-      "label": "elevation",
+      "content": "margin: '${1}',",
+      "doc": "margin",
+      "label": "margin",
       "matches": {
-        "e": true
-      }
-    },
-    {
-      "content": "flex: ${1},",
-      "doc": "flex",
-      "label": "flex",
-      "matches": {
-        "flex": true
+        "mar": true
       }
     },
     {
@@ -458,27 +450,11 @@
       }
     },
     {
-      "content": "//#region ${1}\n${2}\n//#endregion",
-      "doc": "Create region",
-      "label": "region",
-      "matches": {
-        "region": true
-      }
-    },
-    {
       "content": "flexWrap: '${1}',",
       "doc": "flexWrap",
       "label": "flexWrap",
       "matches": {
         "flex": true
-      }
-    },
-    {
-      "content": "import axios from 'axios';\n\nconst api = axios.create({\n  baseURL: ${1},\n});\n\nexport default api;",
-      "doc": "Create Axios Configuration file",
-      "label": "api",
-      "matches": {
-        "api": true
       }
     },
     {
@@ -490,19 +466,19 @@
       }
     },
     {
-      "content": "zIndex: ${1},",
-      "doc": "zIndex",
-      "label": "zIndex",
+      "content": "//#region ${1}\n${2}\n//#endregion",
+      "doc": "Create region",
+      "label": "regionStartEnd",
       "matches": {
-        "z": true
+        "#regionStartEnd": true
       }
     },
     {
-      "content": "position: ${1},",
-      "doc": "position",
-      "label": "position",
+      "content": "import axios from 'axios';\n\nconst api = axios.create({\n  baseURL: ${1},\n});\n\nexport default api;",
+      "doc": "Create Axios Configuration file",
+      "label": "api",
       "matches": {
-        "pos": true
+        "api": true
       }
     },
     {
@@ -514,11 +490,11 @@
       }
     },
     {
-      "content": "overflow: '${1}',",
-      "doc": "overflow",
-      "label": "overflow",
+      "content": "top: ${1},",
+      "doc": "top",
+      "label": "top",
       "matches": {
-        "over": true
+        "top": true
       }
     },
     {
@@ -530,11 +506,11 @@
       }
     },
     {
-      "content": "import { Component } from 'react';\n\nimport { View } from 'react-native';\n\n// import { Container } from './styles';\n\nexport default class ${1:${TM_DIRECTORY/^.*(\\/|\\\\)([^(\\/|\\\\)]+)$/$2/}} extends Component {\n  render() {\n    return <View />;\n  }\n}",
-      "doc": "Create React Native Stateful Component",
-      "label": "statefulComponent",
+      "content": "right: ${1},",
+      "doc": "right",
+      "label": "right",
       "matches": {
-        "rnc": true
+        "ri": true
       }
     },
     {
@@ -546,11 +522,19 @@
       }
     },
     {
-      "content": "display: '${1:none}',",
-      "doc": "display",
-      "label": "display",
+      "content": "opacity: ${1},",
+      "doc": "opacity",
+      "label": "opacity",
       "matches": {
-        "di": true
+        "op": true
+      }
+    },
+    {
+      "content": "paddingLeft: ${1},",
+      "doc": "paddingLeft",
+      "label": "paddingLeft",
+      "matches": {
+        "padding": true
       }
     },
     {
@@ -562,33 +546,49 @@
       }
     },
     {
-      "content": "left: ${1},",
-      "doc": "left",
-      "label": "left",
+      "content": "elevation: ${1},",
+      "doc": "elevation",
+      "label": "elevation",
       "matches": {
-        "l": true
+        "e": true
       }
     },
     {
-      "content": "height: ${1},",
-      "doc": "height",
-      "label": "height",
-      "matches": {
-        "h": true
-      }
-    },
-    {
-      "content": "margin: '${1}',",
-      "doc": "margin",
-      "label": "margin",
+      "content": "marginBottom: ${1},",
+      "doc": "marginBottom",
+      "label": "marginBottom",
       "matches": {
         "mar": true
       }
     },
     {
-      "content": "marginTop: ${1},",
-      "doc": "marginTop",
-      "label": "marginTop",
+      "content": "display: '${1:none}',",
+      "doc": "display",
+      "label": "display",
+      "matches": {
+        "di": true
+      }
+    },
+    {
+      "content": "marginHorizontal: '${1}',",
+      "doc": "marginHorizontal",
+      "label": "marginHorizontal",
+      "matches": {
+        "mar": true
+      }
+    },
+    {
+      "content": "marginRight: ${1},",
+      "doc": "marginRight",
+      "label": "marginRight",
+      "matches": {
+        "mar": true
+      }
+    },
+    {
+      "content": "marginLeft: ${1},",
+      "doc": "marginLeft",
+      "label": "marginLeft",
       "matches": {
         "mar": true
       }

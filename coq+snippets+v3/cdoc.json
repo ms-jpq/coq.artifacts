@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "@param ${1:name} ${2:Type and description of the parameter.}$0",
-      "doc": "Type and description of a function parameter.",
-      "label": "@param",
+      "content": "@note ${1:Text.}$0",
+      "doc": "Anything worth mentioning that wouldn't fit in the description, or other documentation tags.",
+      "label": "@note",
       "matches": {
-        "@param": true
+        "@note": true
       }
     },
     {
@@ -15,6 +15,14 @@
       "label": "comment_simple",
       "matches": {
         "/*": true
+      }
+    },
+    {
+      "content": "@see ${1:Text.}$0",
+      "doc": "References another function, or piece of documentation.",
+      "label": "@see",
+      "matches": {
+        "@see": true
       }
     },
     {
@@ -34,27 +42,11 @@
       }
     },
     {
-      "content": "* @example\n* // ${1:Description of my example.}$0\n* ${2:Write me later}",
-      "doc": "Example that demostrates how to use a function. It can be used several times.",
-      "label": "@example",
+      "content": "@todo ${1:Text.}$0",
+      "doc": "Used to mark areas of the code that require improvement.",
+      "label": "@todo",
       "matches": {
-        "@example": true
-      }
-    },
-    {
-      "content": "@see ${1:Text.}$0",
-      "doc": "References another function, or piece of documentation.",
-      "label": "@see",
-      "matches": {
-        "@see": true
-      }
-    },
-    {
-      "content": "@note ${1:Text.}$0",
-      "doc": "Anything worth mentioning that wouldn't fit in the description, or other documentation tags.",
-      "label": "@note",
-      "matches": {
-        "@note": true
+        "@todo": true
       }
     },
     {
@@ -66,6 +58,14 @@
       }
     },
     {
+      "content": "* @example\n* // ${1:Description of my example.}$0\n* ${2:Write me later}",
+      "doc": "Example that demostrates how to use a function. It can be used several times.",
+      "label": "@example",
+      "matches": {
+        "@example": true
+      }
+    },
+    {
       "content": "/**\n * ${1:A one-line summary.}\n *\n * ${2:Description.}$0\n *\n * @param ${4:name} ${5:Type and description of the parameter.}\n * @return ${3:Type and description of the returned value.}\n *\n * @example\n * // ${6:Description of my example.}\n * ${7:Write me later}\n */",
       "doc": "A C comment block for functions, including short summary, details, param, return, and example.",
       "label": "comment",
@@ -74,11 +74,11 @@
       }
     },
     {
-      "content": "@todo ${1:Text.}$0",
-      "doc": "Used to mark areas of the code that require improvement.",
-      "label": "@todo",
+      "content": "@param ${1:name} ${2:Type and description of the parameter.}$0",
+      "doc": "Type and description of a function parameter.",
+      "label": "@param",
       "matches": {
-        "@todo": true
+        "@param": true
       }
     },
     {

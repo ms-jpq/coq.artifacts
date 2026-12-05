@@ -2,6 +2,22 @@
   "extends": [],
   "snippets": [
     {
+      "content": "{{ route('${1:routeName}', [${2:'id'=>1}]) }}",
+      "doc": "URL-route",
+      "label": "URL-route",
+      "matches": {
+        "lv:route": true
+      }
+    },
+    {
+      "content": "{{ trans('$1') }}",
+      "doc": "trans",
+      "label": "String-trans",
+      "matches": {
+        "lv:trans": true
+      }
+    },
+    {
       "content": "{{ csrf_field() }}",
       "doc": "CSRF hidden field",
       "label": "Form-csrf-field",
@@ -50,14 +66,6 @@
       }
     },
     {
-      "content": "{{ mix('${1:file}') }}",
-      "doc": "mix path",
-      "label": "Path-mix",
-      "matches": {
-        "lv:mix": true
-      }
-    },
-    {
       "content": "{{ csrf_token() }}",
       "doc": "CSRF token",
       "label": "csrf-token",
@@ -74,19 +82,11 @@
       }
     },
     {
-      "content": "{{ route('${1:routeName}', [${2:'id'=>1}]) }}",
-      "doc": "URL-route",
-      "label": "URL-route",
+      "content": "{{ mix('${1:file}') }}",
+      "doc": "mix path",
+      "label": "Path-mix",
       "matches": {
-        "lv:route": true
-      }
-    },
-    {
-      "content": "{{ trans('$1') }}",
-      "doc": "trans",
-      "label": "String-trans",
-      "matches": {
-        "lv:trans": true
+        "lv:mix": true
       }
     }
   ]

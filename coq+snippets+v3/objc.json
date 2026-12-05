@@ -2,70 +2,67 @@
   "extends": [],
   "snippets": [
     {
-      "content": "@finally {\n\t${0:statements}\n}",
+      "content": "@synchronized (${1:token}) {\n\t${2:statements}\n}",
       "doc": "Create a finally block",
-      "label": "finally",
+      "label": "@synchronized",
       "matches": {
-        "@finally": true
+        "@synchronized": true
       }
     },
     {
-      "content": "NS_ASSUME_NONNULL_BEGIN\n\n@protocol ${1:protocol name} : ${2:NSObject}\n\n$3\n\n@end\n\nNS_ASSUME_NONNULL_END",
-      "doc": "Create an Objc protocol declaration",
-      "label": "Create protocol declaration",
+      "content": "//\n//  $TM_FILENAME\n//  $WORKSPACE_NAME\n//\n//  Created by ${VIM:\\$USER} on $CURRENT_YEAR/$CURRENT_MONTH/$CURRENT_DATE.\n//  Copyright © $CURRENT_YEAR ${VIM:\\$USER}. All rights reserved.\n//",
+      "doc": "Create a file documents header",
+      "label": "Create file documents",
       "matches": {
-        "@protocol": true,
-        "proto": true
+        "filedoc": true
       }
     },
     {
-      "content": "@protocol(${1:protocol name}}",
-      "doc": "Create a @protocol",
-      "label": "@protocol",
+      "content": "@property (nonatomic, copy, ${1:nullability}) ${2:void} (^${3:name})(${4:parameters});",
+      "doc": "Create a block property",
+      "label": "Block property",
       "matches": {
-        "@proto": true
+        "@propertyblock": true
       }
     },
     {
-      "content": "typedef NS_ENUM(NSUInteger, ${1:MyEnum}) {\n\t${2:MyEnumValueA},\n\t${3:MyEnumValueB},\n\t${4:MyEnumValueC},\n};",
-      "doc": "Code snippet for NS_ENUM",
-      "label": "nsenum",
+      "content": "case $1:\n\t$0\n\tbreak;",
+      "doc": "Code snippet for case branch",
+      "label": "case",
       "matches": {
-        "nsenum": true
+        "case": true
       }
     },
     {
-      "content": "#include <$0>",
-      "doc": "Code snippet for #include < >",
-      "label": "#inc<",
+      "content": "// MARK: - $CLIPBOARD",
+      "doc": "Create a MARK for copied text",
+      "label": "MARK: - copied text",
       "matches": {
-        "#inc<": true
+        "markselected": true
       }
     },
     {
-      "content": "typedef NS_ENUM(NSUInteger, ${1:MyEnum}) {\n\t${2:MyEnumValueA} = 1 << 0,\n\t${3:MyEnumValueB} = 1 << 1,\n\t${4:MyEnumValueC} = 1 << 2,\n};",
-      "doc": "Code snippet for NS_OPTIONS",
-      "label": "nsoptions",
+      "content": "dispatch_get_main_queue()",
+      "doc": "Create a dispatch_get_main_queue",
+      "label": "Dispatch get main queue",
       "matches": {
-        "nsoptions": true
+        "dispatchgetmainqueue": true
       }
     },
     {
-      "content": "+ (${1:void}) ${2:func name} {\n$4\n}",
-      "doc": "Create an Objc class method implementation",
-      "label": "Create class method implementation",
+      "content": "@selector(${1:method}}",
+      "doc": "Create a @selector",
+      "label": "@selector",
       "matches": {
-        "+impl": true,
-        "funcci": true
+        "@selector": true
       }
     },
     {
-      "content": "NS_ASSUME_NONNULL_BEGIN\n\n@interface ${1:$TM_FILENAME_BASE} : ${2:NSObject}\n\n$3\n\n@end\n\nNS_ASSUME_NONNULL_END",
-      "doc": "Create an Objc Class interface",
-      "label": "Create Class interface",
+      "content": "union ${1:MyUnion} {\n\t$0\n};",
+      "doc": "Code snippet for union",
+      "label": "union",
       "matches": {
-        "@interface": true,
-        "class": true
+        "union": true
       }
     },
     {
@@ -77,35 +74,19 @@
       }
     },
     {
-      "content": ":(${1:type}) ${2:field}",
-      "doc": "Create an Objc instance method implementation",
-      "label": "Function field",
+      "content": "// MARK: - Private",
+      "doc": "Create a MARK: - Private",
+      "label": "MARK: - Private",
       "matches": {
-        "field": true
+        "markprivate": true
       }
     },
     {
-      "content": "@implementation ${1:$TM_FILENAME_BASE}\n\n${2:methods}\n\n@end",
-      "doc": "Create an Objc Class implementation",
-      "label": "Create Class implementation",
+      "content": "#import \"$0\"",
+      "doc": "Code snippet for #import \" \"",
+      "label": "#imp",
       "matches": {
-        "@implementation": true
-      }
-    },
-    {
-      "content": "#ifndef ${1:DEBUG}\n$0\n#endif /* !$1 */",
-      "doc": "Code snippet for #ifndef",
-      "label": "#ifndef",
-      "matches": {
-        "#ifndef": true
-      }
-    },
-    {
-      "content": "switch (${1:switch_on}) {\n\tdefault:\n\t\t$0\n\t\tbreak;\n}",
-      "doc": "Code snippet for switch statement",
-      "label": "switch",
-      "matches": {
-        "switch": true
+        "#imp": true
       }
     },
     {
@@ -125,20 +106,19 @@
       }
     },
     {
-      "content": "NSLog(@\"${1:%@}\"$2);",
-      "doc": "Create a NSLog",
-      "label": "NSLog",
+      "content": "for (${1:size_t} ${2:i} = ${3:length} - 1; $2 >= ${4:0}; $2--) {\n\t$0\n}",
+      "doc": "Code snippet for reverse 'for' loop",
+      "label": "forr",
       "matches": {
-        "NSLog": true
+        "forr": true
       }
     },
     {
-      "content": "@property (nonatomic, ${1:memory control}) ${2:property};",
-      "doc": "Create an Objc property",
-      "label": "Create property",
+      "content": "// MARK: - UI",
+      "doc": "Create a MARK: - UI",
+      "label": "MARK: - UI",
       "matches": {
-        "@property": true,
-        "prop": true
+        "markui": true
       }
     },
     {
@@ -150,28 +130,36 @@
       }
     },
     {
-      "content": "@synchronized (${1:token}) {\n\t${2:statements}\n}",
+      "content": "enum ${1:MyEnum} {\n\t$0\n};",
+      "doc": "Code snippet for enum",
+      "label": "enum",
+      "matches": {
+        "enum": true
+      }
+    },
+    {
+      "content": "@finally {\n\t${0:statements}\n}",
       "doc": "Create a finally block",
-      "label": "@synchronized",
+      "label": "finally",
       "matches": {
-        "@synchronized": true
+        "@finally": true
       }
     },
     {
-      "content": "@property (nonatomic, ${1:memory control}) ${2:type} ${3:$CLIPBOARD};",
-      "doc": "Create an Objc property with copied text",
-      "label": "Create property for copied text",
+      "content": "struct ${1:MyStruct} {\n\t$0\n};",
+      "doc": "Code snippet for struct",
+      "label": "struct",
       "matches": {
-        "makeproperty": true,
-        "mp": true
+        "struct": true
       }
     },
     {
-      "content": "typedef ${1:void} (^${2:type_name}) (${3:parameters})",
-      "doc": "Create a block field",
-      "label": "Block typedef",
+      "content": "NS_ASSUME_NONNULL_BEGIN\n\n@interface ${1:$TM_FILENAME_BASE} : ${2:NSObject}\n\n$3\n\n@end\n\nNS_ASSUME_NONNULL_END",
+      "doc": "Create an Objc Class interface",
+      "label": "Create Class interface",
       "matches": {
-        "typedefblock": true
+        "@interface": true,
+        "class": true
       }
     },
     {
@@ -191,181 +179,19 @@
       }
     },
     {
-      "content": "+ (${1:void}) ${2:func name};",
-      "doc": "Create an Objc class method interface",
-      "label": "Create class method interface",
+      "content": "#define $0",
+      "doc": "Code snippet for #define \" \"",
+      "label": "#def",
       "matches": {
-        "+interface": true,
-        "funccd": true
+        "def": true
       }
     },
     {
-      "content": "dispatch_semaphore_create(${1:intptr_t value})",
-      "doc": "Create a dispatch_semaphore_create",
-      "label": "Dispatch semaphore create",
+      "content": "@implementation ${1:$TM_FILENAME_BASE}\n\n${2:methods}\n\n@end",
+      "doc": "Create an Objc Class implementation",
+      "label": "Create Class implementation",
       "matches": {
-        "dispatchsemaphorecreate": true
-      }
-    },
-    {
-      "content": "for (${1:size_t} ${2:i} = ${3:0}; $2 < ${4:length}; $2++) {\n\t$0\n}",
-      "doc": "Code snippet for 'for' loop",
-      "label": "for",
-      "matches": {
-        "for": true
-      }
-    },
-    {
-      "content": "@property (nonatomic, copy, ${1:nullability}) ${2:void} (^${3:name})(${4:parameters});",
-      "doc": "Create a block property",
-      "label": "Block property",
-      "matches": {
-        "@propertyblock": true
-      }
-    },
-    {
-      "content": "for (${1:size_t} ${2:i} = ${3:length} - 1; $2 >= ${4:0}; $2--) {\n\t$0\n}",
-      "doc": "Code snippet for reverse 'for' loop",
-      "label": "forr",
-      "matches": {
-        "forr": true
-      }
-    },
-    {
-      "content": "if ($1) {\n\t$0\n}",
-      "doc": "Code snippet for if statement",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "dispatch_get_main_queue()",
-      "doc": "Create a dispatch_get_main_queue",
-      "label": "Dispatch get main queue",
-      "matches": {
-        "dispatchgetmainqueue": true
-      }
-    },
-    {
-      "content": "dispatch_sync(${1:dispatch_queue_t  _Nonnull queue}, ${2:^(void)block})",
-      "doc": "Create a dispatch_sync",
-      "label": "Dispatch sync",
-      "matches": {
-        "dispatchsync": true
-      }
-    },
-    {
-      "content": "union ${1:MyUnion} {\n\t$0\n};",
-      "doc": "Code snippet for union",
-      "label": "union",
-      "matches": {
-        "union": true
-      }
-    },
-    {
-      "content": "dispatch_async(${1:dispatch_queue_t  _Nonnull queue}, ${2:^(void)block})",
-      "doc": "Create a dispatch_async",
-      "label": "Dispatch async",
-      "matches": {
-        "dispatchasync": true
-      }
-    },
-    {
-      "content": "for (${1:type *object} in ${2:collection}) {\n\t${3:statements}\n}",
-      "doc": "Code snippet for reverse 'forin' loop",
-      "label": "forin",
-      "matches": {
-        "forin": true
-      }
-    },
-    {
-      "content": "#import \"$0\"",
-      "doc": "Code snippet for #import \" \"",
-      "label": "#imp",
-      "matches": {
-        "#imp": true
-      }
-    },
-    {
-      "content": "static dispatch_once_t onceToken;\ndispatch_once(&onceToken, ^{\n\t${1:code to be executed once}\n});",
-      "doc": "Create a dispatch_once",
-      "label": "Dispatch once snip",
-      "matches": {
-        "dispatchoncesnip": true
-      }
-    },
-    {
-      "content": "// MARK: - Private",
-      "doc": "Create a MARK: - Private",
-      "label": "MARK: - Private",
-      "matches": {
-        "markprivate": true
-      }
-    },
-    {
-      "content": "#import <$0>",
-      "doc": "Code snippet for #import < >",
-      "label": "#imp<",
-      "matches": {
-        "#imp<": true
-      }
-    },
-    {
-      "content": "- (${1:void}) ${2:func name} {\n$4\n}",
-      "doc": "Create an Objc instance method implementation",
-      "label": "Create instance method implementation",
-      "matches": {
-        "-impl": true,
-        "funcii": true
-      }
-    },
-    {
-      "content": "while ($1) {\n\t$0\n}",
-      "doc": "",
-      "label": "while",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "#include \"$0\"",
-      "doc": "Code snippet for #include \" \"",
-      "label": "#inc",
-      "matches": {
-        "#inc": true
-      }
-    },
-    {
-      "content": "@selector(${1:method}}",
-      "doc": "Create a @selector",
-      "label": "@selector",
-      "matches": {
-        "@selector": true
-      }
-    },
-    {
-      "content": "dispatch_get_global_queue(${1:intptr_t identifier}, ${2:uintptr_t flags})",
-      "doc": "Create a dispatch_get_global_queue",
-      "label": "Dispatch get global queue",
-      "matches": {
-        "dispatchgetglobalqueue": true
-      }
-    },
-    {
-      "content": "case $1:\n\t$0\n\tbreak;",
-      "doc": "Code snippet for case branch",
-      "label": "case",
-      "matches": {
-        "case": true
-      }
-    },
-    {
-      "content": "// MARK: - UI",
-      "doc": "Create a MARK: - UI",
-      "label": "MARK: - UI",
-      "matches": {
-        "markui": true
+        "@implementation": true
       }
     },
     {
@@ -377,11 +203,200 @@
       }
     },
     {
-      "content": "#define $0",
-      "doc": "Code snippet for #define \" \"",
-      "label": "#def",
+      "content": "int main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
+      "doc": "A standard main function for a C program",
+      "label": "Main function template",
       "matches": {
-        "def": true
+        "main": true
+      }
+    },
+    {
+      "content": "dispatch_sync(${1:dispatch_queue_t  _Nonnull queue}, ${2:^(void)block})",
+      "doc": "Create a dispatch_sync",
+      "label": "Dispatch sync",
+      "matches": {
+        "dispatchsync": true
+      }
+    },
+    {
+      "content": "dispatch_semaphore_create(${1:intptr_t value})",
+      "doc": "Create a dispatch_semaphore_create",
+      "label": "Dispatch semaphore create",
+      "matches": {
+        "dispatchsemaphorecreate": true
+      }
+    },
+    {
+      "content": "dispatch_get_global_queue(${1:intptr_t identifier}, ${2:uintptr_t flags})",
+      "doc": "Create a dispatch_get_global_queue",
+      "label": "Dispatch get global queue",
+      "matches": {
+        "dispatchgetglobalqueue": true
+      }
+    },
+    {
+      "content": "@property (nonatomic, ${1:memory control}) ${2:property};",
+      "doc": "Create an Objc property",
+      "label": "Create property",
+      "matches": {
+        "@property": true,
+        "prop": true
+      }
+    },
+    {
+      "content": "dispatch_async(${1:dispatch_queue_t  _Nonnull queue}, ${2:^(void)block})",
+      "doc": "Create a dispatch_async",
+      "label": "Dispatch async",
+      "matches": {
+        "dispatchasync": true
+      }
+    },
+    {
+      "content": "typedef NS_ENUM(NSUInteger, ${1:MyEnum}) {\n\t${2:MyEnumValueA} = 1 << 0,\n\t${3:MyEnumValueB} = 1 << 1,\n\t${4:MyEnumValueC} = 1 << 2,\n};",
+      "doc": "Code snippet for NS_OPTIONS",
+      "label": "nsoptions",
+      "matches": {
+        "nsoptions": true
+      }
+    },
+    {
+      "content": "#include <stdio.h>\n#include <stdlib.h>\n\nint main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
+      "doc": "A standard starter template for a C program with stdlib included",
+      "label": "Stdlib Variant Starter Template",
+      "matches": {
+        "libsst": true
+      }
+    },
+    {
+      "content": "// MARK: - Override",
+      "doc": "Create a MARK: - Override",
+      "label": "MARK: - Override",
+      "matches": {
+        "markoverride": true
+      }
+    },
+    {
+      "content": "@property (nonatomic, ${1:memory control}) ${2:type} ${3:$CLIPBOARD};",
+      "doc": "Create an Objc property with copied text",
+      "label": "Create property for copied text",
+      "matches": {
+        "makeproperty": true,
+        "mp": true
+      }
+    },
+    {
+      "content": "static dispatch_once_t onceToken;\ndispatch_once(&onceToken, ^{\n\t${1:code to be executed once}\n});",
+      "doc": "Create a dispatch_once",
+      "label": "Dispatch once snip",
+      "matches": {
+        "dispatchoncesnip": true
+      }
+    },
+    {
+      "content": "do {\n\t$1\n} while($2);",
+      "doc": "Creates a do...while loop",
+      "label": "Do...while loop",
+      "matches": {
+        "do": true
+      }
+    },
+    {
+      "content": "typedef NS_ENUM(NSUInteger, ${1:MyEnum}) {\n\t${2:MyEnumValueA},\n\t${3:MyEnumValueB},\n\t${4:MyEnumValueC},\n};",
+      "doc": "Code snippet for NS_ENUM",
+      "label": "nsenum",
+      "matches": {
+        "nsenum": true
+      }
+    },
+    {
+      "content": "+ (${1:void}) ${2:func name};",
+      "doc": "Create an Objc class method interface",
+      "label": "Create class method interface",
+      "matches": {
+        "+interface": true,
+        "funccd": true
+      }
+    },
+    {
+      "content": "typedef ${1:void} (^${2:type_name}) (${3:parameters})",
+      "doc": "Create a block field",
+      "label": "Block typedef",
+      "matches": {
+        "typedefblock": true
+      }
+    },
+    {
+      "content": "else {\n\t$0\n}",
+      "doc": "Code snippet for else statement",
+      "label": "else",
+      "matches": {
+        "else": true
+      }
+    },
+    {
+      "content": "NS_ASSUME_NONNULL_BEGIN\n\n@protocol ${1:protocol name} : ${2:NSObject}\n\n$3\n\n@end\n\nNS_ASSUME_NONNULL_END",
+      "doc": "Create an Objc protocol declaration",
+      "label": "Create protocol declaration",
+      "matches": {
+        "@protocol": true,
+        "proto": true
+      }
+    },
+    {
+      "content": "#ifdef ${1:DEBUG}\n$0\n#endif /* $1 */",
+      "doc": "Code snippet for #ifdef",
+      "label": "#ifdef",
+      "matches": {
+        "#ifdef": true
+      }
+    },
+    {
+      "content": "+ (${1:void}) ${2:func name} {\n$4\n}",
+      "doc": "Create an Objc class method implementation",
+      "label": "Create class method implementation",
+      "matches": {
+        "+impl": true,
+        "funcci": true
+      }
+    },
+    {
+      "content": "for (${1:size_t} ${2:i} = ${3:0}; $2 < ${4:length}; $2++) {\n\t$0\n}",
+      "doc": "Code snippet for 'for' loop",
+      "label": "for",
+      "matches": {
+        "for": true
+      }
+    },
+    {
+      "content": "@protocol(${1:protocol name}}",
+      "doc": "Create a @protocol",
+      "label": "@protocol",
+      "matches": {
+        "@proto": true
+      }
+    },
+    {
+      "content": "NSLog(@\"${1:%@}\"$2);",
+      "doc": "Create a NSLog",
+      "label": "NSLog",
+      "matches": {
+        "NSLog": true
+      }
+    },
+    {
+      "content": "if ($1) {\n\t$0\n}",
+      "doc": "Code snippet for if statement",
+      "label": "if",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "#include <$0>",
+      "doc": "Code snippet for #include < >",
+      "label": "#inc<",
+      "matches": {
+        "#inc<": true
       }
     },
     {
@@ -394,51 +409,11 @@
       }
     },
     {
-      "content": "enum ${1:MyEnum} {\n\t$0\n};",
-      "doc": "Code snippet for enum",
-      "label": "enum",
+      "content": "for (${1:type *object} in ${2:collection}) {\n\t${3:statements}\n}",
+      "doc": "Code snippet for reverse 'forin' loop",
+      "label": "forin",
       "matches": {
-        "enum": true
-      }
-    },
-    {
-      "content": "int main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
-      "doc": "A standard main function for a C program",
-      "label": "Main function template",
-      "matches": {
-        "main": true
-      }
-    },
-    {
-      "content": "struct ${1:MyStruct} {\n\t$0\n};",
-      "doc": "Code snippet for struct",
-      "label": "struct",
-      "matches": {
-        "struct": true
-      }
-    },
-    {
-      "content": "// MARK: - Override",
-      "doc": "Create a MARK: - Override",
-      "label": "MARK: - Override",
-      "matches": {
-        "markoverride": true
-      }
-    },
-    {
-      "content": "else if ($1) {\n\t$0\n}",
-      "doc": "Code snippet for else-if statement",
-      "label": "else if",
-      "matches": {
-        "else if": true
-      }
-    },
-    {
-      "content": "#include <stdio.h>\n\nint main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
-      "doc": "A standard starter template for a C program",
-      "label": "Standard Starter Template",
-      "matches": {
-        "sst": true
+        "forin": true
       }
     },
     {
@@ -450,27 +425,36 @@
       }
     },
     {
-      "content": "// MARK: - $CLIPBOARD",
-      "doc": "Create a MARK for copied text",
-      "label": "MARK: - copied text",
+      "content": "#include <stdio.h>\n\nint main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
+      "doc": "A standard starter template for a C program",
+      "label": "Standard Starter Template",
       "matches": {
-        "markselected": true
+        "sst": true
       }
     },
     {
-      "content": "#include <stdio.h>\n#include <stdlib.h>\n\nint main (int argc, char *argv[])\n{\n\t$0\n\treturn 0;\n}",
-      "doc": "A standard starter template for a C program with stdlib included",
-      "label": "Stdlib Variant Starter Template",
+      "content": "#ifndef ${1:DEBUG}\n$0\n#endif /* !$1 */",
+      "doc": "Code snippet for #ifndef",
+      "label": "#ifndef",
       "matches": {
-        "libsst": true
+        "#ifndef": true
       }
     },
     {
-      "content": "else {\n\t$0\n}",
-      "doc": "Code snippet for else statement",
-      "label": "else",
+      "content": "- (${1:void}) ${2:func name} {\n$4\n}",
+      "doc": "Create an Objc instance method implementation",
+      "label": "Create instance method implementation",
       "matches": {
-        "else": true
+        "-impl": true,
+        "funcii": true
+      }
+    },
+    {
+      "content": "#include \"$0\"",
+      "doc": "Code snippet for #include \" \"",
+      "label": "#inc",
+      "matches": {
+        "#inc": true
       }
     },
     {
@@ -482,27 +466,43 @@
       }
     },
     {
-      "content": "//\n//  $TM_FILENAME\n//  $WORKSPACE_NAME\n//\n//  Created by ${VIM:\\$USER} on $CURRENT_YEAR/$CURRENT_MONTH/$CURRENT_DATE.\n//  Copyright © $CURRENT_YEAR ${VIM:\\$USER}. All rights reserved.\n//",
-      "doc": "Create a file documents header",
-      "label": "Create file documents",
+      "content": "else if ($1) {\n\t$0\n}",
+      "doc": "Code snippet for else-if statement",
+      "label": "else if",
       "matches": {
-        "filedoc": true
+        "else if": true
       }
     },
     {
-      "content": "do {\n\t$1\n} while($2);",
-      "doc": "Creates a do...while loop",
-      "label": "Do...while loop",
+      "content": "while ($1) {\n\t$0\n}",
+      "doc": "",
+      "label": "while",
       "matches": {
-        "do": true
+        "while": true
       }
     },
     {
-      "content": "#ifdef ${1:DEBUG}\n$0\n#endif /* $1 */",
-      "doc": "Code snippet for #ifdef",
-      "label": "#ifdef",
+      "content": ":(${1:type}) ${2:field}",
+      "doc": "Create an Objc instance method implementation",
+      "label": "Function field",
       "matches": {
-        "#ifdef": true
+        "field": true
+      }
+    },
+    {
+      "content": "#import <$0>",
+      "doc": "Code snippet for #import < >",
+      "label": "#imp<",
+      "matches": {
+        "#imp<": true
+      }
+    },
+    {
+      "content": "switch (${1:switch_on}) {\n\tdefault:\n\t\t$0\n\t\tbreak;\n}",
+      "doc": "Code snippet for switch statement",
+      "label": "switch",
+      "matches": {
+        "switch": true
       }
     },
     {

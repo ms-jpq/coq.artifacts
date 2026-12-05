@@ -2,16 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "import ${1:package} as ${2:name}",
-      "doc": "Code snippet for import a package and rename.",
-      "label": "import as",
-      "matches": {
-        "as": true,
-        "im": true,
-        "import": true
-      }
-    },
-    {
       "content": "(${1:Int} + ${2:Int}im)",
       "doc": "Code snippet for complex number.",
       "label": "complex number",
@@ -22,14 +12,20 @@
       }
     },
     {
-      "content": "using ${1:package}: ${2:exports} as ${3:name}",
-      "doc": "Code snippet for using something from a package and rename.",
-      "label": "using from as",
+      "content": "map(x -> ${1:expr}, ${2:iterable})",
+      "doc": "Code snippet for map.",
+      "label": "map",
       "matches": {
-        "as": true,
-        "from": true,
-        "us": true,
-        "using": true
+        "map": true
+      }
+    },
+    {
+      "content": "for ${1:value} ∈ ${2:iterable}\n\t$0\nend",
+      "doc": "Code snippet to iterate each element.",
+      "label": "foreach",
+      "matches": {
+        "foreach": true,
+        "forin": true
       }
     },
     {
@@ -42,32 +38,12 @@
       }
     },
     {
-      "content": "import ${1:package}: ${2:exports} as ${3:name}",
-      "doc": "Code snippet for import something from a package and rename.",
-      "label": "import from as",
+      "content": "${1:value} |> ${2:function}",
+      "doc": "Code snippet for pipe expression.",
+      "label": "pipe",
       "matches": {
-        "as": true,
-        "from": true,
-        "im": true,
-        "import": true
-      }
-    },
-    {
-      "content": "elseif ${1:condition}\n\t${2:block}\nend",
-      "doc": "Code snippet for elseif statement.",
-      "label": "else if",
-      "matches": {
-        "elseif": true
-      }
-    },
-    {
-      "content": "function ${1:name}(a, b)::Cint\n\treturn a + b\nend\n\n${1:name}_c = @cfunction(${1:name}, Cint, (Cint, Cint))\nccall(${1:name}_c, Cint, (Cint, Cint), 1, 1)",
-      "doc": "An example for ccal.",
-      "label": "ccal/function",
-      "matches": {
-        "ccal": true,
-        "cfun": true,
-        "cfunction": true
+        "pipe": true,
+        "pp": true
       }
     },
     {
@@ -88,11 +64,11 @@
       }
     },
     {
-      "content": "${1:condition} ? ${2:expression} : ${3:expression}",
-      "doc": "Code snippet for ternary operator statement.",
-      "label": "ternary operator",
+      "content": "struct ${1:struct} <: ${2:type}\n\t$0\nend",
+      "doc": "Code snippet for struct block.",
+      "label": "struct",
       "matches": {
-        "?:": true
+        "struct": true
       }
     },
     {
@@ -114,6 +90,15 @@
       }
     },
     {
+      "content": "import $0",
+      "doc": "Code snippet for import a package.",
+      "label": "import",
+      "matches": {
+        "im": true,
+        "import": true
+      }
+    },
+    {
       "content": "(${1:fonction} ∘ ${2:fonction})(${3:args})",
       "doc": "Code snippet for function composition.",
       "label": "function composition",
@@ -131,30 +116,13 @@
       }
     },
     {
-      "content": "function ${1:name}(${2:arguments})\n\t$0\nend",
-      "doc": "Code snippet to create a function.",
-      "label": "function",
+      "content": "import ${1:package} as ${2:name}",
+      "doc": "Code snippet for import a package and rename.",
+      "label": "import as",
       "matches": {
-        "fun": true,
-        "func": true,
-        "function": true
-      }
-    },
-    {
-      "content": "if ${1:condition}\n\t$0\nend",
-      "doc": "Code snippet for if statement.",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "module ${1:name}\nexport ${2:struct}\nstruct ${2:struct} end\n\t$0\nend",
-      "doc": "Code snippet for module block.",
-      "label": "module",
-      "matches": {
-        "mod": true,
-        "module": true
+        "as": true,
+        "im": true,
+        "import": true
       }
     },
     {
@@ -168,12 +136,12 @@
       }
     },
     {
-      "content": "for ${1:value} ∈ ${2:iterable}\n\t$0\nend",
-      "doc": "Code snippet to iterate each element.",
-      "label": "foreach",
+      "content": "module ${1:name}\nexport ${2:struct}\nstruct ${2:struct} end\n\t$0\nend",
+      "doc": "Code snippet for module block.",
+      "label": "module",
       "matches": {
-        "foreach": true,
-        "forin": true
+        "mod": true,
+        "module": true
       }
     },
     {
@@ -186,28 +154,70 @@
       }
     },
     {
-      "content": "map(x -> ${1:expr}, ${2:iterable})",
-      "doc": "Code snippet for map.",
-      "label": "map",
+      "content": "function ${1:name}(a, b)::Cint\n\treturn a + b\nend\n\n${1:name}_c = @cfunction(${1:name}, Cint, (Cint, Cint))\nccall(${1:name}_c, Cint, (Cint, Cint), 1, 1)",
+      "doc": "An example for ccal.",
+      "label": "ccal/function",
       "matches": {
-        "map": true
+        "ccal": true,
+        "cfun": true,
+        "cfunction": true
       }
     },
     {
-      "content": "function main()\n\t$0\nend\n\nmain()",
-      "doc": "Code snippet to create a main block.",
-      "label": "main",
+      "content": "import ${1:package}: ${2:exports} as ${3:name}",
+      "doc": "Code snippet for import something from a package and rename.",
+      "label": "import from as",
       "matches": {
-        "main": true
+        "as": true,
+        "from": true,
+        "im": true,
+        "import": true
       }
     },
     {
-      "content": "ccall(:clock, Int32, ())",
-      "doc": "Code snippet for calling the clock function from the standard C library.",
-      "label": "ccal/clock",
+      "content": "mutable struct ${1:struct} <: ${2:type}\n\t$0\nend",
+      "doc": "Code snippet for mutable struct block.",
+      "label": "mutable struct",
       "matches": {
-        "cclock": true,
-        "clock": true
+        "mstruct": true,
+        "mut": true,
+        "mutable": true
+      }
+    },
+    {
+      "content": "using ${1:package}: ${2:exports} as ${3:name}",
+      "doc": "Code snippet for using something from a package and rename.",
+      "label": "using from as",
+      "matches": {
+        "as": true,
+        "from": true,
+        "us": true,
+        "using": true
+      }
+    },
+    {
+      "content": "else\n\t$0\nend",
+      "doc": "Code snippet for else statement.",
+      "label": "else",
+      "matches": {
+        "else": true
+      }
+    },
+    {
+      "content": "let\n\t$0\nend",
+      "doc": "Code snippet to create a let block.",
+      "label": "let",
+      "matches": {
+        "le": true,
+        "let": true
+      }
+    },
+    {
+      "content": "for ${1:value}=${2:index}:${3:index}\n\t$0\nend",
+      "doc": "Code snippet to create a for loop.",
+      "label": "for",
+      "matches": {
+        "for": true
       }
     },
     {
@@ -220,23 +230,19 @@
       }
     },
     {
-      "content": "using ${1:package} as ${2:name}",
-      "doc": "Code snippet for using a package and rename.",
-      "label": "using as",
+      "content": "elseif ${1:condition}\n\t${2:block}\nend",
+      "doc": "Code snippet for elseif statement.",
+      "label": "else if",
       "matches": {
-        "as": true,
-        "us": true,
-        "using": true
+        "elseif": true
       }
     },
     {
-      "content": "import ${1:package}: ${2:exports}",
-      "doc": "Code snippet for import something from a package.",
-      "label": "import from",
+      "content": "if ${1:condition}\n\t$0\nend",
+      "doc": "Code snippet for if statement.",
+      "label": "if",
       "matches": {
-        "from": true,
-        "im": true,
-        "import": true
+        "if": true
       }
     },
     {
@@ -246,6 +252,47 @@
       "matches": {
         "us": true,
         "using": true
+      }
+    },
+    {
+      "content": "ccall(:clock, Int32, ())",
+      "doc": "Code snippet for calling the clock function from the standard C library.",
+      "label": "ccal/clock",
+      "matches": {
+        "cclock": true,
+        "clock": true
+      }
+    },
+    {
+      "content": "${1:condition} ? ${2:expression} : ${3:expression}",
+      "doc": "Code snippet for ternary operator statement.",
+      "label": "ternary operator",
+      "matches": {
+        "?:": true
+      }
+    },
+    {
+      "content": "function main()\n\t$0\nend\n\nmain()",
+      "doc": "Code snippet to create a main block.",
+      "label": "main",
+      "matches": {
+        "main": true
+      }
+    },
+    {
+      "content": "~${1:value}",
+      "doc": "Code snippet for bitwise not operator.",
+      "label": "bitwise not",
+      "matches": {
+        "bnot": true
+      }
+    },
+    {
+      "content": "while ${1:condition}\n\t$0\nend",
+      "doc": "Code snippet to create a while loop.",
+      "label": "while",
+      "matches": {
+        "while": true
       }
     },
     {
@@ -259,77 +306,11 @@
       }
     },
     {
-      "content": "struct ${1:struct} <: ${2:type}\n\t$0\nend",
-      "doc": "Code snippet for struct block.",
-      "label": "struct",
-      "matches": {
-        "struct": true
-      }
-    },
-    {
-      "content": "import $0",
-      "doc": "Code snippet for import a package.",
-      "label": "import",
-      "matches": {
-        "im": true,
-        "import": true
-      }
-    },
-    {
-      "content": "for ${1:value}=${2:index}:${3:index}\n\t$0\nend",
-      "doc": "Code snippet to create a for loop.",
-      "label": "for",
-      "matches": {
-        "for": true
-      }
-    },
-    {
-      "content": "else\n\t$0\nend",
-      "doc": "Code snippet for else statement.",
-      "label": "else",
-      "matches": {
-        "else": true
-      }
-    },
-    {
-      "content": "${1:value} |> ${2:function}",
-      "doc": "Code snippet for pipe expression.",
-      "label": "pipe",
-      "matches": {
-        "pipe": true,
-        "pp": true
-      }
-    },
-    {
-      "content": "while ${1:condition}\n\t$0\nend",
-      "doc": "Code snippet to create a while loop.",
-      "label": "while",
-      "matches": {
-        "while": true
-      }
-    },
-    {
       "content": "${1:value} & ${2:value}",
       "doc": "Code snippet for bitwise and operator.",
       "label": "bitwise and",
       "matches": {
         "band": true
-      }
-    },
-    {
-      "content": "${1:value} | ${2:value}",
-      "doc": "Code snippet for bitwise or operator.",
-      "label": "bitwise or",
-      "matches": {
-        "bor": true
-      }
-    },
-    {
-      "content": "~${1:value}",
-      "doc": "Code snippet for bitwise not operator.",
-      "label": "bitwise not",
-      "matches": {
-        "bnot": true
       }
     },
     {
@@ -342,21 +323,49 @@
       }
     },
     {
+      "content": "import ${1:package}: ${2:exports}",
+      "doc": "Code snippet for import something from a package.",
+      "label": "import from",
+      "matches": {
+        "from": true,
+        "im": true,
+        "import": true
+      }
+    },
+    {
+      "content": "${1:value} | ${2:value}",
+      "doc": "Code snippet for bitwise or operator.",
+      "label": "bitwise or",
+      "matches": {
+        "bor": true
+      }
+    },
+    {
+      "content": "function ${1:name}(${2:arguments})\n\t$0\nend",
+      "doc": "Code snippet to create a function.",
+      "label": "function",
+      "matches": {
+        "fun": true,
+        "func": true,
+        "function": true
+      }
+    },
+    {
+      "content": "using ${1:package} as ${2:name}",
+      "doc": "Code snippet for using a package and rename.",
+      "label": "using as",
+      "matches": {
+        "as": true,
+        "us": true,
+        "using": true
+      }
+    },
+    {
       "content": "${1:value} ⊻ ${2:value}",
       "doc": "Code snippet for bitwise xor (exclusive or) operator.",
       "label": "bitwise xor",
       "matches": {
         "xor": true
-      }
-    },
-    {
-      "content": "mutable struct ${1:struct} <: ${2:type}\n\t$0\nend",
-      "doc": "Code snippet for mutable struct block.",
-      "label": "mutable struct",
-      "matches": {
-        "mstruct": true,
-        "mut": true,
-        "mutable": true
       }
     },
     {

@@ -2,19 +2,28 @@
   "extends": [],
   "snippets": [
     {
-      "content": "instance ${1:Class} ${2:Data} where\n\t${3:f} = ${4:undefined}$0",
-      "doc": "typeclass instance",
-      "label": "instance",
+      "content": "module ${1:mod} where$0",
+      "doc": "simple module",
+      "label": "module",
       "matches": {
-        "inst": true
+        "mod simple": true,
+        "mods": true
       }
     },
     {
-      "content": "if ${1:condition} then ${2:undefined} else ${3:undefined}$0,",
-      "doc": "If inline",
-      "label": "if_inline",
+      "content": "case ${1:expression} of\n\t${2:case1} -> ${3:result}\n\t${4:case2} -> ${5:result}$0",
+      "doc": "Case statement",
+      "label": "case",
       "matches": {
-        "if inline": true
+        "case": true
+      }
+    },
+    {
+      "content": "import qualified ${1:module} as ${2:name}",
+      "doc": "Qualified import",
+      "label": "import_qualified",
+      "matches": {
+        "import qual": true
       }
     },
     {
@@ -35,36 +44,11 @@
       }
     },
     {
-      "content": "case ${1:expression} of\n\t${2:case1} -> ${3:result}\n\t${4:case2} -> ${5:result}$0",
-      "doc": "Case statement",
-      "label": "case",
+      "content": "instance ${1:Class} ${2:Data} where\n\t${3:f} = ${4:undefined}$0",
+      "doc": "typeclass instance",
+      "label": "instance",
       "matches": {
-        "case": true
-      }
-    },
-    {
-      "content": "{-# LANGUAGE ${1:extension} #-}$0",
-      "doc": "Language extension pragma",
-      "label": "pragma",
-      "matches": {
-        "lang": true
-      }
-    },
-    {
-      "content": "module ${1:mod} where$0",
-      "doc": "simple module",
-      "label": "module",
-      "matches": {
-        "mod simple": true,
-        "mods": true
-      }
-    },
-    {
-      "content": "module Main where\n\n\nmain :: IO ()\nmain = do\n\t${1:undefined}$0\nreturn ()",
-      "doc": "main module",
-      "label": "main",
-      "matches": {
-        "main": true
+        "inst": true
       }
     },
     {
@@ -76,11 +60,35 @@
       }
     },
     {
+      "content": "if ${1:condition}\n\tthen ${2:undefined}\n\telse ${3:undefined}$0",
+      "doc": "If block",
+      "label": "if",
+      "matches": {
+        "if simple": true
+      }
+    },
+    {
+      "content": "{-# LANGUAGE ${1:extension} #-}$0",
+      "doc": "Language extension pragma",
+      "label": "pragma",
+      "matches": {
+        "lang": true
+      }
+    },
+    {
       "content": "let ${1:x} = ${2:undefined}$0",
       "doc": "let statement",
       "label": "let",
       "matches": {
         "let": true
+      }
+    },
+    {
+      "content": "module Main where\n\n\nmain :: IO ()\nmain = do\n\t${1:undefined}$0\nreturn ()",
+      "doc": "main module",
+      "label": "main",
+      "matches": {
+        "main": true
       }
     },
     {
@@ -94,19 +102,11 @@
       }
     },
     {
-      "content": "import qualified ${1:module} as ${2:name}",
-      "doc": "Qualified import",
-      "label": "import_qualified",
+      "content": "if ${1:condition} then ${2:undefined} else ${3:undefined}$0,",
+      "doc": "If inline",
+      "label": "if_inline",
       "matches": {
-        "import qual": true
-      }
-    },
-    {
-      "content": "if ${1:condition}\n\tthen ${2:undefined}\n\telse ${3:undefined}$0",
-      "doc": "If block",
-      "label": "if",
-      "matches": {
-        "if simple": true
+        "if inline": true
       }
     },
     {

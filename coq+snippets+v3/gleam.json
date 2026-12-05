@@ -2,6 +2,73 @@
   "extends": [],
   "snippets": [
     {
+      "content": "case ${1} {\n\t${2} -> ${0}\n}",
+      "doc": "case expression",
+      "label": "Case Expression",
+      "matches": {
+        "case": true
+      }
+    },
+    {
+      "content": "{\n\t${0}\n}",
+      "doc": "block",
+      "label": "Block",
+      "matches": {
+        "bl": true
+      }
+    },
+    {
+      "content": "type ${1:Name} {\n\t${0:$1}\n}",
+      "doc": "type declaration",
+      "label": "Type",
+      "matches": {
+        "type": true
+      }
+    },
+    {
+      "content": "pub fn ${1:function_name}(${2}) -> ${3:Nil} {\n\t${0:todo}\n}",
+      "doc": "public function",
+      "label": "Public Function",
+      "matches": {
+        "pub": true,
+        "pub fn": true
+      }
+    },
+    {
+      "content": "pub type ${1:Name} {\n\t${0:$1}\n}",
+      "doc": "public type declaration",
+      "label": "Public Type",
+      "matches": {
+        "pty": true,
+        "pub": true,
+        "pub type": true
+      }
+    },
+    {
+      "content": "fn ${1:function_name}(${2}) -> ${3:Nil} {\n\t${0:todo}\n}",
+      "doc": "private function",
+      "label": "Private Function",
+      "matches": {
+        "fn": true
+      }
+    },
+    {
+      "content": "@external(${1:erlang}, \"${2}\", \"${0}\")",
+      "doc": "external attribute",
+      "label": "External attribute",
+      "matches": {
+        "external": true
+      }
+    },
+    {
+      "content": "pub fn ${1:name}_test() {\n\t${0}\n}",
+      "doc": "test function",
+      "label": "Test Function",
+      "matches": {
+        "test": true
+      }
+    },
+    {
       "content": "pub external fn ${1:function_name}(${2}) -> ${3:Nil} = \"${4}\" \"${0}\"",
       "doc": "public external function",
       "label": "Public External Function",
@@ -13,11 +80,12 @@
       }
     },
     {
-      "content": "pub fn ${1:name}_test() {\n\t${0}\n}",
-      "doc": "test function",
-      "label": "Test Function",
+      "content": "pub const ${1} = ${0}",
+      "doc": "public constant",
+      "label": "Public Constant",
       "matches": {
-        "test": true
+        "pub": true,
+        "pub const": true
       }
     },
     {
@@ -30,12 +98,11 @@
       }
     },
     {
-      "content": "import ${0:gleam/result}",
-      "doc": "import",
-      "label": "Import",
+      "content": "const ${1} = ${0}",
+      "doc": "constant",
+      "label": "Constant",
       "matches": {
-        "im": true,
-        "import": true
+        "const": true
       }
     },
     {
@@ -56,101 +123,6 @@
       }
     },
     {
-      "content": "type ${1:Name} {\n\t${0:$1}\n}",
-      "doc": "type declaration",
-      "label": "Type",
-      "matches": {
-        "type": true
-      }
-    },
-    {
-      "content": "const ${1} = ${0}",
-      "doc": "constant",
-      "label": "Constant",
-      "matches": {
-        "const": true
-      }
-    },
-    {
-      "content": "|> ${0}",
-      "doc": "Pipe |>",
-      "label": "Pipe",
-      "matches": {
-        "p": true,
-        "|>": true
-      }
-    },
-    {
-      "content": "use ${1} <- ${0}",
-      "doc": "use expression",
-      "label": "Use expression",
-      "matches": {
-        "use": true
-      }
-    },
-    {
-      "content": "#(${0})",
-      "doc": "tuple #()",
-      "label": "Tuple",
-      "matches": {
-        "#": true,
-        "tuple": true
-      }
-    },
-    {
-      "content": "case ${1} {\n\t${2} -> ${0}\n}",
-      "doc": "case expression",
-      "label": "Case Expression",
-      "matches": {
-        "case": true
-      }
-    },
-    {
-      "content": "{\n\t${0}\n}",
-      "doc": "block",
-      "label": "Block",
-      "matches": {
-        "bl": true
-      }
-    },
-    {
-      "content": "should.equal(${0})",
-      "doc": "should.equal",
-      "label": "Should Equal",
-      "matches": {
-        "seq": true,
-        "should": true
-      }
-    },
-    {
-      "content": "pub type ${1:Name} {\n\t${0:$1}\n}",
-      "doc": "public type declaration",
-      "label": "Public Type",
-      "matches": {
-        "pty": true,
-        "pub": true,
-        "pub type": true
-      }
-    },
-    {
-      "content": "pub fn ${1:function_name}(${2}) -> ${3:Nil} {\n\t${0:todo}\n}",
-      "doc": "public function",
-      "label": "Public Function",
-      "matches": {
-        "pub": true,
-        "pub fn": true
-      }
-    },
-    {
-      "content": "pub const ${1} = ${0}",
-      "doc": "public constant",
-      "label": "Public Constant",
-      "matches": {
-        "pub": true,
-        "pub const": true
-      }
-    },
-    {
       "content": "should.be_false(${0})",
       "doc": "should.be_false",
       "label": "Should Be False",
@@ -158,6 +130,14 @@
         "sfalse": true,
         "should": true,
         "should.b": true
+      }
+    },
+    {
+      "content": "let assert ${1} = ${0}",
+      "doc": "let assert assignment",
+      "label": "Let Assert assignment",
+      "matches": {
+        "leta": true
       }
     },
     {
@@ -171,27 +151,47 @@
       }
     },
     {
-      "content": "@external(${1:erlang}, \"${2}\", \"${0}\")",
-      "doc": "external attribute",
-      "label": "External attribute",
+      "content": "|> ${0}",
+      "doc": "Pipe |>",
+      "label": "Pipe",
       "matches": {
-        "external": true
+        "p": true,
+        "|>": true
       }
     },
     {
-      "content": "let assert ${1} = ${0}",
-      "doc": "let assert assignment",
-      "label": "Let Assert assignment",
+      "content": "should.equal(${0})",
+      "doc": "should.equal",
+      "label": "Should Equal",
       "matches": {
-        "leta": true
+        "seq": true,
+        "should": true
       }
     },
     {
-      "content": "fn ${1:function_name}(${2}) -> ${3:Nil} {\n\t${0:todo}\n}",
-      "doc": "private function",
-      "label": "Private Function",
+      "content": "use ${1} <- ${0}",
+      "doc": "use expression",
+      "label": "Use expression",
       "matches": {
-        "fn": true
+        "use": true
+      }
+    },
+    {
+      "content": "import ${0:gleam/result}",
+      "doc": "import",
+      "label": "Import",
+      "matches": {
+        "im": true,
+        "import": true
+      }
+    },
+    {
+      "content": "#(${0})",
+      "doc": "tuple #()",
+      "label": "Tuple",
+      "matches": {
+        "#": true,
+        "tuple": true
       }
     },
     {

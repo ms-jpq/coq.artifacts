@@ -58,14 +58,6 @@
       }
     },
     {
-      "content": "after(${1|:all,:each,:suite,:context,:example|}) do\n  ${2:}$0\nend",
-      "doc": "After hook\nRuns once after all of the examples\nin a group",
-      "label": "rspec_after",
-      "matches": {
-        "aft": true
-      }
-    },
-    {
       "content": "expect(${1:subject}).to exist$0",
       "doc": "The exist matcher is used to specify\nthat something exists\n(#exist? or #exists?)",
       "label": "rspec_expect_exist",
@@ -79,14 +71,6 @@
       "label": "rspec_expect",
       "matches": {
         "exp": true
-      }
-    },
-    {
-      "content": "around(:${1:example}) do\n  ${2:}$0\nend",
-      "doc": "Around hook\nLets you define code that should be\nexecuted before and after the\nexample\nContext hooks are NOT wrapped by\nthe `around` hook",
-      "label": "rspec_around",
-      "matches": {
-        "aro": true
       }
     },
     {
@@ -114,11 +98,11 @@
       }
     },
     {
-      "content": "it { is_expected.to ${1:matcher} }$0",
-      "doc": "RSpec supports a one-liner syntax\nfor setting an expectation on the\nsubject",
-      "label": "rspec_is_expected",
+      "content": "after(${1|:all,:each,:suite,:context,:example|}) do\n  ${2:}$0\nend",
+      "doc": "After hook\nRuns once after all of the examples\nin a group",
+      "label": "rspec_after",
       "matches": {
-        "itie": true
+        "aft": true
       }
     },
     {
@@ -130,11 +114,11 @@
       }
     },
     {
-      "content": "subject(:${1:subject}) { ${2:} }$0",
-      "doc": "Explicit subject\nDefines a memoized helper method",
-      "label": "rspec_subject",
+      "content": "around(:${1:example}) do\n  ${2:}$0\nend",
+      "doc": "Around hook\nLets you define code that should be\nexecuted before and after the\nexample\nContext hooks are NOT wrapped by\nthe `around` hook",
+      "label": "rspec_around",
       "matches": {
-        "subject": true
+        "aro": true
       }
     },
     {
@@ -151,14 +135,6 @@
       "label": "rspec_expect_eq",
       "matches": {
         "expeq": true
-      }
-    },
-    {
-      "content": "subject(:${1:subject}) { ${2:${TM_DIRECTORY/(?:(?:\\~?\\/.*\\/)|_)([A-Za-z0-9]+)?/${1:/capitalize}/g}}::${3:${TM_FILENAME_BASE/(?:^|_)([A-Za-z0-9]+)(?:_spec)?/${1:/capitalize}/g}}.new }$0",
-      "doc": "subject(:subject) { described_class.new }",
-      "label": "rspec_described_class",
-      "matches": {
-        "subjectcls": true
       }
     },
     {
@@ -186,11 +162,27 @@
       }
     },
     {
+      "content": "subject(:${1:subject}) { ${2:} }$0",
+      "doc": "Explicit subject\nDefines a memoized helper method",
+      "label": "rspec_subject",
+      "matches": {
+        "subject": true
+      }
+    },
+    {
       "content": "# frozen_string_literal: true\n\nrequire 'spec_helper'\nrequire 'rails_helper'\n\nRSpec.describe ${1:${TM_DIRECTORY/(?:(?:\\~?\\/.*\\/)|_)([A-Za-z0-9]+)?/${1:/capitalize}/g}}::${2:${TM_FILENAME_BASE/(?:^|_)([A-Za-z0-9]+)(?:_spec)?/${1:/capitalize}/g}} do\n  $0\nend",
       "doc": "RSpec test skeleton",
       "label": "rspec_spec_skeleton",
       "matches": {
         "rspec": true
+      }
+    },
+    {
+      "content": "expect(${1:enumerable}).to all( ${2:matcher} )$0",
+      "doc": "Used to specify that a collection's\nobjects all pass an expected\nmatcher. This works on any\nenumerable object.",
+      "label": "rspec_expect_all",
+      "matches": {
+        "expall": true
       }
     },
     {
@@ -226,6 +218,22 @@
       }
     },
     {
+      "content": "let(:${1:object}) { $0 }",
+      "doc": "Use `let` to define memoized helper method",
+      "label": "rspec_let",
+      "matches": {
+        "let": true
+      }
+    },
+    {
+      "content": "subject(:${1:subject}) { ${2:${TM_DIRECTORY/(?:(?:\\~?\\/.*\\/)|_)([A-Za-z0-9]+)?/${1:/capitalize}/g}}::${3:${TM_FILENAME_BASE/(?:^|_)([A-Za-z0-9]+)(?:_spec)?/${1:/capitalize}/g}}.new }$0",
+      "doc": "subject(:subject) { described_class.new }",
+      "label": "rspec_described_class",
+      "matches": {
+        "subjectcls": true
+      }
+    },
+    {
       "content": "let!(:${1:object}) { $0 }",
       "doc": "Use `let!` to define a memoized\nhelper method that is called\nin a `before` hook",
       "label": "rspec_let!",
@@ -234,19 +242,11 @@
       }
     },
     {
-      "content": "expect(${1:enumerable}).to all( ${2:matcher} )$0",
-      "doc": "Used to specify that a collection's\nobjects all pass an expected\nmatcher. This works on any\nenumerable object.",
-      "label": "rspec_expect_all",
+      "content": "it { is_expected.to ${1:matcher} }$0",
+      "doc": "RSpec supports a one-liner syntax\nfor setting an expectation on the\nsubject",
+      "label": "rspec_is_expected",
       "matches": {
-        "expall": true
-      }
-    },
-    {
-      "content": "let(:${1:object}) { $0 }",
-      "doc": "Use `let` to define memoized helper method",
-      "label": "rspec_let",
-      "matches": {
-        "let": true
+        "itie": true
       }
     },
     {

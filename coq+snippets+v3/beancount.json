@@ -2,11 +2,59 @@
   "extends": [],
   "snippets": [
     {
+      "content": "plugin \"${4:PluginName}\" \"${5:ConfigString}\"\n$0",
+      "doc": "Load a plugin.",
+      "label": "plugin",
+      "matches": {
+        "plugin": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} document ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} \"${5:PathToDocument}\"\n$0",
+      "doc": "Insert a dated document relating to a account.",
+      "label": "document",
+      "matches": {
+        "document": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} note ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:Description}\n$0",
+      "doc": "Insert a dated comment.",
+      "label": "note",
+      "matches": {
+        "note": true
+      }
+    },
+    {
+      "content": "include \"${4:Filename}\"\n$0",
+      "doc": "Include a beancount file.",
+      "label": "include",
+      "matches": {
+        "include": true
+      }
+    },
+    {
       "content": "option \"${1:name}\" \"${2:value}\"\n$0",
       "doc": "Add option.",
       "label": "option",
       "matches": {
         "option": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} open ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:[ConstraintCurrency] [BookingMethod]}\n$0",
+      "doc": "Open an account.",
+      "label": "open directive",
+      "matches": {
+        "open": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} close ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|}\n$0",
+      "doc": "Close an account.",
+      "label": "close directive",
+      "matches": {
+        "close": true
       }
     },
     {
@@ -26,14 +74,6 @@
       }
     },
     {
-      "content": "plugin \"${4:PluginName}\" \"${5:ConfigString}\"\n$0",
-      "doc": "Load a plugin.",
-      "label": "plugin",
-      "matches": {
-        "plugin": true
-      }
-    },
-    {
       "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} custom \"${4:TypeName}\" ${5:Value...}\n$0",
       "doc": "Add a custom directive.",
       "label": "custom",
@@ -42,11 +82,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} * \"${4:Payee}\" \"${5:Narration}\"\n  $0",
-      "doc": "Add a completed transaction.",
-      "label": "completed transaction directive",
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} pad ${4:AccountTo} ${5:AccountFrom}\n$0",
+      "doc": "Pad balance between two accounts.",
+      "label": "pad",
       "matches": {
-        "txn*": true
+        "pad": true
       }
     },
     {
@@ -55,14 +95,6 @@
       "label": "pushtag",
       "matches": {
         "pushtag": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} note ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:Description}\n$0",
-      "doc": "Insert a dated comment.",
-      "label": "note",
-      "matches": {
-        "note": true
       }
     },
     {
@@ -82,35 +114,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} balance ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:Amount}\n$0",
-      "doc": "Assert balance on given day.",
-      "label": "balance assertion",
-      "matches": {
-        "balance": true
-      }
-    },
-    {
       "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} query \"${4:Name}\" \"${5:SQLContents}\"\n$0",
       "doc": "Insert query into the stream of transactions.",
       "label": "query",
       "matches": {
         "query": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} pad ${4:AccountTo} ${5:AccountFrom}\n$0",
-      "doc": "Pad balance between two accounts.",
-      "label": "pad",
-      "matches": {
-        "pad": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} document ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} \"${5:PathToDocument}\"\n$0",
-      "doc": "Insert a dated document relating to a account.",
-      "label": "document",
-      "matches": {
-        "document": true
       }
     },
     {
@@ -122,11 +130,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} close ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|}\n$0",
-      "doc": "Close an account.",
-      "label": "close directive",
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} * \"${4:Payee}\" \"${5:Narration}\"\n  $0",
+      "doc": "Add a completed transaction.",
+      "label": "completed transaction directive",
       "matches": {
-        "close": true
+        "txn*": true
       }
     },
     {
@@ -138,19 +146,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} open ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:[ConstraintCurrency] [BookingMethod]}\n$0",
-      "doc": "Open an account.",
-      "label": "open directive",
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} balance ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|} ${5:Amount}\n$0",
+      "doc": "Assert balance on given day.",
+      "label": "balance assertion",
       "matches": {
-        "open": true
-      }
-    },
-    {
-      "content": "include \"${4:Filename}\"\n$0",
-      "doc": "Include a beancount file.",
-      "label": "include",
-      "matches": {
-        "include": true
+        "balance": true
       }
     },
     {

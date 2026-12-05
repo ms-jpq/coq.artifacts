@@ -2,11 +2,91 @@
   "extends": [],
   "snippets": [
     {
-      "content": "save_and_open_screenshot${0}",
-      "doc": "save_and_open_screenshot",
-      "label": "Save and open screenshot",
+      "content": "def edit\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\nend",
+      "doc": "def edit",
+      "label": "Edit action",
       "matches": {
-        "saos": true
+        "edit": true
+      }
+    },
+    {
+      "content": "has_one :${0:object}",
+      "doc": "has_one association",
+      "label": "Has one",
+      "matches": {
+        "ho": true
+      }
+    },
+    {
+      "content": "def index\n\t@${1:model_class_name} = ${2:ModelClassName}.all\nend",
+      "doc": "def index",
+      "label": "Index action",
+      "matches": {
+        "index": true
+      }
+    },
+    {
+      "content": "has_one :${1:object}, dependent: :${0:destroy}",
+      "doc": "has_one dependent",
+      "label": "Has one dependent",
+      "matches": {
+        "hod": true
+      }
+    },
+    {
+      "content": "def new\n\t@${1:model_class_name} = ${2:ModelClassName}.new\nend",
+      "doc": "def new",
+      "label": "New action",
+      "matches": {
+        "new": true
+      }
+    },
+    {
+      "content": "def show\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\nend",
+      "doc": "def show",
+      "label": "Show action",
+      "matches": {
+        "show": true
+      }
+    },
+    {
+      "content": "before_action :${0:method}",
+      "doc": "before_action",
+      "label": "Before action",
+      "matches": {
+        "ba": true
+      }
+    },
+    {
+      "content": "def update\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\n\trespond_to do |format|\n\t\tif @$1.update($1_params)\n\t\t\tformat.html { redirect_to @$1, notice: '$2 updated' }\n\t\telse\n\t\t\tformat.html { render :edit, status: :unprocessable_entity }\n\t\tend\n\tend\nend",
+      "doc": "def update",
+      "label": "Update action",
+      "matches": {
+        "update": true
+      }
+    },
+    {
+      "content": "before_validation :${0:method}",
+      "doc": "before_validation",
+      "label": "Before validation",
+      "matches": {
+        "bv": true
+      }
+    },
+    {
+      "content": "def ${1:model_class_name}_params\n\tparams.require(:$1).permit(${2:attributes})\nend",
+      "doc": "def model_params",
+      "label": "Model Params",
+      "matches": {
+        "params": true
+      }
+    },
+    {
+      "content": "before_create :${0:method}",
+      "doc": "before_create",
+      "label": "Before create",
+      "matches": {
+        "bc": true
       }
     },
     {
@@ -18,43 +98,11 @@
       }
     },
     {
-      "content": "before_save :${0:method}",
-      "doc": "before_save",
-      "label": "Before save",
-      "matches": {
-        "bs": true
-      }
-    },
-    {
-      "content": "params[:${1:id}]",
-      "doc": "getting params using attribute",
-      "label": "Getting Params",
-      "matches": {
-        "pa": true
-      }
-    },
-    {
-      "content": "before_destroy :${0:method}",
-      "doc": "before_destroy",
-      "label": "Before destroy",
-      "matches": {
-        "bd": true
-      }
-    },
-    {
       "content": "delegate: :${1:method}, to: :${0:object}",
       "doc": "delegate to",
       "label": "Delegate to",
       "matches": {
         "dt": true
-      }
-    },
-    {
-      "content": "after_create :${0:method}",
-      "doc": "after_create",
-      "label": "After create",
-      "matches": {
-        "ac": true
       }
     },
     {
@@ -66,11 +114,11 @@
       }
     },
     {
-      "content": "after_validation :${0:method}",
-      "doc": "after_validation",
-      "label": "After validation",
+      "content": "scope :${1:name}, -> { where(${2:field}: ${0:value}) }",
+      "doc": "AR scope",
+      "label": "Scope",
       "matches": {
-        "av": true
+        "scope": true
       }
     },
     {
@@ -82,11 +130,11 @@
       }
     },
     {
-      "content": "after_update :${0:method}",
-      "doc": "after_update",
-      "label": " update",
+      "content": "after_validation :${0:method}",
+      "doc": "after_validation",
+      "label": "After validation",
       "matches": {
-        "au": true
+        "av": true
       }
     },
     {
@@ -98,11 +146,11 @@
       }
     },
     {
-      "content": "after_save :${0:method}",
-      "doc": "after_create",
-      "label": " save",
+      "content": "after_update :${0:method}",
+      "doc": "after_update",
+      "label": " update",
       "matches": {
-        "as": true
+        "au": true
       }
     },
     {
@@ -122,11 +170,11 @@
       }
     },
     {
-      "content": "belongs_to :${0:association}",
-      "doc": "belongs_to assocation",
-      "label": "Belongs to",
+      "content": "after_destroy :${0:method}",
+      "doc": "after_destroy",
+      "label": " destroy",
       "matches": {
-        "bt": true
+        "ad": true
       }
     },
     {
@@ -138,11 +186,11 @@
       }
     },
     {
-      "content": "belongs_to :${0:association}, polymorphic: true",
-      "doc": "belongs_to polymorphic assocation",
-      "label": "Belongs to polymorphic",
+      "content": "belongs_to :${0:association}",
+      "doc": "belongs_to assocation",
+      "label": "Belongs to",
       "matches": {
-        "btp": true
+        "bt": true
       }
     },
     {
@@ -154,11 +202,11 @@
       }
     },
     {
-      "content": "def create\n\t@${1:model_class_name} = ${2:ModelClassName}.new($1_params)\n\trespond_to do |format|\n\t\tif @$1.save\n\t\t\tformat.html { redirect_to @$1, notice: '$2 created' }\n\t\telse\n\t\t\tformat.html { render :new, status: :unprocessable_entity }\n\t\tend\n\tend\nend",
-      "doc": "def create",
-      "label": "Create action",
+      "content": "belongs_to :${0:association}, polymorphic: true",
+      "doc": "belongs_to polymorphic assocation",
+      "label": "Belongs to polymorphic",
       "matches": {
-        "create": true
+        "btp": true
       }
     },
     {
@@ -170,70 +218,6 @@
       }
     },
     {
-      "content": "has_many :${1:object}, dependent: :${0:destroy}",
-      "doc": "has_many dependent",
-      "label": "Has many dependent",
-      "matches": {
-        "hmd": true
-      }
-    },
-    {
-      "content": "before_action :${0:method}",
-      "doc": "before_action",
-      "label": "Before action",
-      "matches": {
-        "ba": true
-      }
-    },
-    {
-      "content": "def destroy\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\n\t@$1.destroy!\n\tredirect_to $1s_path, notice: '$2 removed'\nend",
-      "doc": "def destroy",
-      "label": "Destroy action",
-      "matches": {
-        "destroy": true
-      }
-    },
-    {
-      "content": "before_validation :${0:method}",
-      "doc": "before_validation",
-      "label": "Before validation",
-      "matches": {
-        "bv": true
-      }
-    },
-    {
-      "content": "before_create :${0:method}",
-      "doc": "before_create",
-      "label": "Before create",
-      "matches": {
-        "bc": true
-      }
-    },
-    {
-      "content": "def edit\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\nend",
-      "doc": "def edit",
-      "label": "Edit action",
-      "matches": {
-        "edit": true
-      }
-    },
-    {
-      "content": "def index\n\t@${1:model_class_name} = ${2:ModelClassName}.all\nend",
-      "doc": "def index",
-      "label": "Index action",
-      "matches": {
-        "index": true
-      }
-    },
-    {
-      "content": "has_many :${1:object}, through: :${0:object}",
-      "doc": "has_many through association",
-      "label": "Has many through",
-      "matches": {
-        "hmt": true
-      }
-    },
-    {
       "content": "save_and_open_page${0}",
       "doc": "save_and_open_page",
       "label": "Save and open page",
@@ -242,35 +226,51 @@
       }
     },
     {
-      "content": "def new\n\t@${1:model_class_name} = ${2:ModelClassName}.new\nend",
-      "doc": "def new",
-      "label": "New action",
+      "content": "save_and_open_screenshot${0}",
+      "doc": "save_and_open_screenshot",
+      "label": "Save and open screenshot",
       "matches": {
-        "new": true
+        "saos": true
       }
     },
     {
-      "content": "has_one :${1:object}, dependent: :${0:destroy}",
-      "doc": "has_one dependent",
-      "label": "Has one dependent",
+      "content": "def create\n\t@${1:model_class_name} = ${2:ModelClassName}.new($1_params)\n\trespond_to do |format|\n\t\tif @$1.save\n\t\t\tformat.html { redirect_to @$1, notice: '$2 created' }\n\t\telse\n\t\t\tformat.html { render :new, status: :unprocessable_entity }\n\t\tend\n\tend\nend",
+      "doc": "def create",
+      "label": "Create action",
       "matches": {
-        "hod": true
+        "create": true
       }
     },
     {
-      "content": "has_one :${0:object}",
-      "doc": "has_one association",
-      "label": "Has one",
+      "content": "has_many :${1:object}, dependent: :${0:destroy}",
+      "doc": "has_many dependent",
+      "label": "Has many dependent",
       "matches": {
-        "ho": true
+        "hmd": true
       }
     },
     {
-      "content": "def show\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\nend",
-      "doc": "def show",
-      "label": "Show action",
+      "content": "after_save :${0:method}",
+      "doc": "after_create",
+      "label": " save",
       "matches": {
-        "show": true
+        "as": true
+      }
+    },
+    {
+      "content": "before_destroy :${0:method}",
+      "doc": "before_destroy",
+      "label": "Before destroy",
+      "matches": {
+        "bd": true
+      }
+    },
+    {
+      "content": "after_create :${0:method}",
+      "doc": "after_create",
+      "label": "After create",
+      "matches": {
+        "ac": true
       }
     },
     {
@@ -282,35 +282,35 @@
       }
     },
     {
-      "content": "def update\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\n\trespond_to do |format|\n\t\tif @$1.update($1_params)\n\t\t\tformat.html { redirect_to @$1, notice: '$2 updated' }\n\t\telse\n\t\t\tformat.html { render :edit, status: :unprocessable_entity }\n\t\tend\n\tend\nend",
-      "doc": "def update",
-      "label": "Update action",
+      "content": "def destroy\n\t@${1:model_class_name} = ${2:ModelClassName}.find(params[:id])\n\t@$1.destroy!\n\tredirect_to $1s_path, notice: '$2 removed'\nend",
+      "doc": "def destroy",
+      "label": "Destroy action",
       "matches": {
-        "update": true
+        "destroy": true
       }
     },
     {
-      "content": "def ${1:model_class_name}_params\n\tparams.require(:$1).permit(${2:attributes})\nend",
-      "doc": "def model_params",
-      "label": "Model Params",
+      "content": "before_save :${0:method}",
+      "doc": "before_save",
+      "label": "Before save",
       "matches": {
-        "params": true
+        "bs": true
       }
     },
     {
-      "content": "after_destroy :${0:method}",
-      "doc": "after_destroy",
-      "label": " destroy",
+      "content": "params[:${1:id}]",
+      "doc": "getting params using attribute",
+      "label": "Getting Params",
       "matches": {
-        "ad": true
+        "pa": true
       }
     },
     {
-      "content": "scope :${1:name}, -> { where(${2:field}: ${0:value}) }",
-      "doc": "AR scope",
-      "label": "Scope",
+      "content": "has_many :${1:object}, through: :${0:object}",
+      "doc": "has_many through association",
+      "label": "Has many through",
       "matches": {
-        "scope": true
+        "hmt": true
       }
     },
     {

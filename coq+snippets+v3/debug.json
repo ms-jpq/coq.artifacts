@@ -2,6 +2,14 @@
   "extends": [],
   "snippets": [
     {
+      "content": "from celery.contrib import rdb; rdb.set_trace()$0",
+      "doc": "Code snippet for celery remote debugger breakpoint",
+      "label": "Celery set trace",
+      "matches": {
+        "rdb": true
+      }
+    },
+    {
       "content": "import pudb; pudb.set_trace()$0",
       "doc": "Code snippet for pudb debug",
       "label": "PuDB set trace",
@@ -55,14 +63,6 @@
       "label": "PDB set trace",
       "matches": {
         "pdb": true
-      }
-    },
-    {
-      "content": "from celery.contrib import rdb; rdb.set_trace()$0",
-      "doc": "Code snippet for celery remote debugger breakpoint",
-      "label": "Celery set trace",
-      "matches": {
-        "rdb": true
       }
     }
   ]

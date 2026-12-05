@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "${1:component}(:${1:propName}=\"${0}\")",
-      "doc": "component element with props",
-      "label": "Vue Component with Props Binding",
+      "content": "@click=\"${1:handler}(${2:arg}, $event)\"",
+      "doc": "v-on click handler with arguments",
+      "label": "Vue v-on Shortcut Directive",
       "matches": {
-        "vel-props": true
+        "von": true
       }
     },
     {
@@ -18,11 +18,11 @@
       }
     },
     {
-      "content": "${1:div}(v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\")\n\t| {{ ${2:item} }}",
-      "doc": "vfor statement",
-      "label": "Vue v-for",
+      "content": "${1:component}(:${1:propName}=\"${0}\")",
+      "doc": "component element with props",
+      "label": "Vue Component with Props Binding",
       "matches": {
-        "vfor": true
+        "vel-props": true
       }
     },
     {
@@ -34,11 +34,11 @@
       }
     },
     {
-      "content": "img(:src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\")",
-      "doc": "image source binding",
-      "label": "Vue Image Source Binding",
+      "content": "${1:div}(v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\")\n\t| {{ ${2:item} }}",
+      "doc": "vfor statement",
+      "label": "Vue v-for",
       "matches": {
-        "vsrc": true
+        "vfor": true
       }
     },
     {
@@ -47,6 +47,22 @@
       "label": "Vue Nuxt Routing Link",
       "matches": {
         "vnuxtl": true
+      }
+    },
+    {
+      "content": "img(:src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\")",
+      "doc": "image source binding",
+      "label": "Vue Image Source Binding",
+      "matches": {
+        "vsrc": true
+      }
+    },
+    {
+      "content": "${1:div}(:class=\"{ ${2:className}: ${3:data} }\")",
+      "doc": "vue class binding",
+      "label": "Vue Class Binding",
+      "matches": {
+        "vclass": true
       }
     },
     {
@@ -103,22 +119,6 @@
       "label": "Vue Style Binding Object",
       "matches": {
         "vstyle-obj": true
-      }
-    },
-    {
-      "content": "@click=\"${1:handler}(${2:arg}, $event)\"",
-      "doc": "v-on click handler with arguments",
-      "label": "Vue v-on Shortcut Directive",
-      "matches": {
-        "von": true
-      }
-    },
-    {
-      "content": "${1:div}(:class=\"{ ${2:className}: ${3:data} }\")",
-      "doc": "vue class binding",
-      "label": "Vue Class Binding",
-      "matches": {
-        "vclass": true
       }
     }
   ]
