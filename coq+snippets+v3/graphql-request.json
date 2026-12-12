@@ -2,14 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "const { GraphQLClient } = require('graphql-request');",
-      "doc": "",
-      "label": "graphql-request-require-client",
-      "matches": {
-        "graphql-request require client": true
-      }
-    },
-    {
       "content": "const ${1:results} = await request(\n  ${2:url},\n  ${3:query}\n);",
       "doc": "",
       "label": "graphql-request-request",
@@ -23,14 +15,6 @@
       "label": "graphql-request-require-request",
       "matches": {
         "graphql-request require request": true
-      }
-    },
-    {
-      "content": "const ${1:results} = await request(\n  ${2:url},\n  ${3:query},\n  ${4:variables}\n);",
-      "doc": "",
-      "label": "graphql-request-request-variables",
-      "matches": {
-        "graphql-request request variables": true
       }
     },
     {
@@ -50,6 +34,14 @@
       }
     },
     {
+      "content": "const ${1:queryName} = `query ${1:queryName} {\n  ${2:query}\n}\n`;",
+      "doc": "",
+      "label": "graphql-request-query",
+      "matches": {
+        "graphql-request query": true
+      }
+    },
+    {
       "content": "const ${1:results} = await ${2:client}.request(\n  ${3:query},\n  ${4:variables}\n);",
       "doc": "",
       "label": "graphql-request-client-request-variables",
@@ -66,6 +58,14 @@
       }
     },
     {
+      "content": "const ${1:results} = await request(\n  ${2:url},\n  ${3:query},\n  ${4:variables}\n);",
+      "doc": "",
+      "label": "graphql-request-request-variables",
+      "matches": {
+        "graphql-request request variables": true
+      }
+    },
+    {
       "content": "const ${1:results} = await ${2:client}.request(\n  ${3:query}\n);",
       "doc": "",
       "label": "graphql-request-client-request",
@@ -74,11 +74,11 @@
       }
     },
     {
-      "content": "const ${1:queryName} = `query ${1:queryName} {\n  ${2:query}\n}\n`;",
+      "content": "const { GraphQLClient } = require('graphql-request');",
       "doc": "",
-      "label": "graphql-request-query",
+      "label": "graphql-request-require-client",
       "matches": {
-        "graphql-request query": true
+        "graphql-request require client": true
       }
     }
   ]

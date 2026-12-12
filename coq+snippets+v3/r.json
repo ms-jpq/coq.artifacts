@@ -4,67 +4,11 @@
   ],
   "snippets": [
     {
-      "content": "${1:name}UI <- function(id) {\n  ns <- NS(id)\n  tagList(\n    ${2}\n  )\n}\n\n${1:name}Server <- function(id) {\n  moduleServer(id, function(input, output, session) {\n    ${3}\n  })\n}",
+      "content": "if (${1:condition}) {\n    ${0}\n}",
       "doc": "",
-      "label": "shinymod",
+      "label": "if",
       "matches": {
-        "shinymod": true
-      }
-    },
-    {
-      "content": "setClass(\"${1:Class}\", slots = c(${2:name = \"type\"}))",
-      "doc": "",
-      "label": "setClass",
-      "matches": {
-        "sc": true
-      }
-    },
-    {
-      "content": "return(${1:code})",
-      "doc": "",
-      "label": "return",
-      "matches": {
-        "ret": true
-      }
-    },
-    {
-      "content": "while (${1:condition}) {\n    ${0}\n}",
-      "doc": "",
-      "label": "while",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "library(shiny)\n\nui <- fluidPage(\n  ${0}\n)\n\nserver <- function(input, output, session) {\n  \n}\n\nshinyApp(ui, server)",
-      "doc": "",
-      "label": "shinyapp",
-      "matches": {
-        "shinyapp": true
-      }
-    },
-    {
-      "content": "else {\n    ${0}\n}",
-      "doc": "",
-      "label": "else",
-      "matches": {
-        "el": true
-      }
-    },
-    {
-      "content": "lapply(${1:list}, ${2:function})",
-      "doc": "",
-      "label": "lapply",
-      "matches": {
-        "lapply": true
-      }
-    },
-    {
-      "content": "switch (${1:object},\n    ${2:case} = ${3:action}\n)",
-      "doc": "",
-      "label": "switch",
-      "matches": {
-        "switch": true
+        "if": true
       }
     },
     {
@@ -76,27 +20,11 @@
       }
     },
     {
-      "content": "else if (${1:condition}) {\n    ${0}\n}",
-      "doc": "",
-      "label": "else if",
-      "matches": {
-        "ei": true
-      }
-    },
-    {
       "content": "mapply(${1:function}, ${2:...})",
       "doc": "",
       "label": "mapply",
       "matches": {
         "mapply": true
-      }
-    },
-    {
-      "content": "library(${1:package})",
-      "doc": "",
-      "label": "library",
-      "matches": {
-        "lib": true
       }
     },
     {
@@ -108,6 +36,14 @@
       }
     },
     {
+      "content": "return(${1:code})",
+      "doc": "",
+      "label": "return",
+      "matches": {
+        "ret": true
+      }
+    },
+    {
       "content": "vapply(${1:list}, ${2:function}, FUN.VALUE = ${3:type}, ${4:...})",
       "doc": "",
       "label": "vapply",
@@ -116,19 +52,11 @@
       }
     },
     {
-      "content": "apply(${1:array}, ${2:margin}, ${3:...})",
+      "content": "library(${1:package})",
       "doc": "",
-      "label": "apply",
+      "label": "library",
       "matches": {
-        "apply": true
-      }
-    },
-    {
-      "content": "require(${1:package})",
-      "doc": "",
-      "label": "require",
-      "matches": {
-        "req": true
+        "lib": true
       }
     },
     {
@@ -140,19 +68,35 @@
       }
     },
     {
+      "content": "while (${1:condition}) {\n    ${0}\n}",
+      "doc": "",
+      "label": "while",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "else if (${1:condition}) {\n    ${0}\n}",
+      "doc": "",
+      "label": "else if",
+      "matches": {
+        "ei": true
+      }
+    },
+    {
+      "content": "library(shiny)\n\nui <- fluidPage(\n  ${0}\n)\n\nserver <- function(input, output, session) {\n  \n}\n\nshinyApp(ui, server)",
+      "doc": "",
+      "label": "shinyapp",
+      "matches": {
+        "shinyapp": true
+      }
+    },
+    {
       "content": "matrix(${1:data}, nrow = ${2:rows}, ncol = ${3:cols})",
       "doc": "",
       "label": "matrix",
       "matches": {
         "mat": true
-      }
-    },
-    {
-      "content": "# ${CURRENT_DAY_NAME_SHORT} ${CURRENT_MONTH_NAME_SHORT} ${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND} ${CURRENT_YEAR} ------------------------------",
-      "doc": "",
-      "label": "timestamp",
-      "matches": {
-        "ts": true
       }
     },
     {
@@ -164,19 +108,19 @@
       }
     },
     {
-      "content": "for (${1:variable} in ${2:vector}) {\n    ${0}\n}",
+      "content": "require(${1:package})",
       "doc": "",
-      "label": "for",
+      "label": "require",
       "matches": {
-        "for": true
+        "req": true
       }
     },
     {
-      "content": "${1:name} <- function(${2:variables}) {\n    ${0}\n}",
+      "content": "${1:name}UI <- function(id) {\n  ns <- NS(id)\n  tagList(\n    ${2}\n  )\n}\n\n${1:name}Server <- function(id) {\n  moduleServer(id, function(input, output, session) {\n    ${3}\n  })\n}",
       "doc": "",
-      "label": "function",
+      "label": "shinymod",
       "matches": {
-        "fun": true
+        "shinymod": true
       }
     },
     {
@@ -188,19 +132,75 @@
       }
     },
     {
-      "content": "if (${1:condition}) {\n    ${0}\n}",
-      "doc": "",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
       "content": "setMethod(\"${1:generic}\", ${2:class}, function(${2:x, ...}) {\n    ${0}\n})",
       "doc": "",
       "label": "setMethod",
       "matches": {
         "sm": true
+      }
+    },
+    {
+      "content": "# ${CURRENT_DAY_NAME_SHORT} ${CURRENT_MONTH_NAME_SHORT} ${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND} ${CURRENT_YEAR} ------------------------------",
+      "doc": "",
+      "label": "timestamp",
+      "matches": {
+        "ts": true
+      }
+    },
+    {
+      "content": "else {\n    ${0}\n}",
+      "doc": "",
+      "label": "else",
+      "matches": {
+        "el": true
+      }
+    },
+    {
+      "content": "setClass(\"${1:Class}\", slots = c(${2:name = \"type\"}))",
+      "doc": "",
+      "label": "setClass",
+      "matches": {
+        "sc": true
+      }
+    },
+    {
+      "content": "lapply(${1:list}, ${2:function})",
+      "doc": "",
+      "label": "lapply",
+      "matches": {
+        "lapply": true
+      }
+    },
+    {
+      "content": "${1:name} <- function(${2:variables}) {\n    ${0}\n}",
+      "doc": "",
+      "label": "function",
+      "matches": {
+        "fun": true
+      }
+    },
+    {
+      "content": "for (${1:variable} in ${2:vector}) {\n    ${0}\n}",
+      "doc": "",
+      "label": "for",
+      "matches": {
+        "for": true
+      }
+    },
+    {
+      "content": "apply(${1:array}, ${2:margin}, ${3:...})",
+      "doc": "",
+      "label": "apply",
+      "matches": {
+        "apply": true
+      }
+    },
+    {
+      "content": "switch (${1:object},\n    ${2:case} = ${3:action}\n)",
+      "doc": "",
+      "label": "switch",
+      "matches": {
+        "switch": true
       }
     },
     {

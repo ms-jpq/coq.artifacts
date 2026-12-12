@@ -2,126 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "foreach (${1:var} ${2:item} in ${3:collection})\n{\n    $0\n}",
-      "doc": "Foreach statement",
-      "label": "Foreach statement",
-      "matches": {
-        "foreach": true
-      }
-    },
-    {
-      "content": "enum ${1:Name}\n{\n    $0\n}",
-      "doc": "Enum",
-      "label": "Enum",
-      "matches": {
-        "enum": true
-      }
-    },
-    {
-      "content": "for (int ${1:i} = ${2:length} - 1; ${1:i} >= 0 ; ${1:i}--)\n{\n    $0\n}",
-      "doc": "Reverse for loop",
-      "label": "Reverse for loop",
-      "matches": {
-        "forr": true
-      }
-    },
-    {
-      "content": "unchecked\n{\n    $0\n}",
-      "doc": "Unchecked block",
-      "label": "Unchecked block",
-      "matches": {
-        "unchecked": true
-      }
-    },
-    {
-      "content": "[System.AttributeUsage(System.AttributeTargets.${1:All}, Inherited = ${2:false}, AllowMultiple = ${3:true})]\nsealed class ${4:My}Attribute : System.Attribute\n{\n    // See the attribute guidelines at\n    //  http://go.microsoft.com/fwlink/?LinkId=85236\n    readonly string positionalString;\n    \n    // This is a positional argument\n    public ${4:My}Attribute(string positionalString)\n    {\n        this.positionalString = positionalString;\n        \n        // TODO: Implement code here\n        ${5:throw new System.NotImplementedException();}\n    }\n    \n    public string PositionalString\n    {\n        get { return positionalString; }\n    }\n    \n    // This is a named argument\n    public int NamedInt { get; set; }\n}",
-      "doc": "Attribute using recommended pattern",
-      "label": "Attribute using recommended pattern",
-      "matches": {
-        "attribute": true
-      }
-    },
-    {
-      "content": "else if (${1:true})\n{\n    $0\n}",
-      "doc": "else-if statement",
-      "label": "else-if statement",
-      "matches": {
-        "else if": true
-      }
-    },
-    {
-      "content": "using (${1:resource})\n{\n    $0\n}",
-      "doc": "Using statement",
-      "label": "Using statement",
-      "matches": {
-        "using": true
-      }
-    },
-    {
-      "content": "${1:public} ${2:object} this[${3:int} index]\n{\n    get { $4 }\n    set { $0 }\n}",
-      "doc": "Indexer",
-      "label": "Indexer",
-      "matches": {
-        "indexer": true
-      }
-    },
-    {
-      "content": "while (${1:true})\n{\n    $0\n}",
-      "doc": "While loop",
-      "label": "While loop",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "struct ${1:Name}\n{\n    $0\n}",
-      "doc": "Struct",
-      "label": "Struct",
-      "matches": {
-        "struct": true
-      }
-    },
-    {
-      "content": "[Fact]\npublic void ${1:TestName}()\n{\n//Given\n\n//When\n\n//Then\n}$0",
-      "doc": "create xunit test method",
-      "label": "xUnit Test",
-      "matches": {
-        "fact": true
-      }
-    },
-    {
-      "content": "${1:EventHandler} temp = ${2:MyEvent};\nif (temp != null)\n{\n    temp($0);\n}",
-      "doc": "Safely invoking an event",
-      "label": "Safely invoking an event",
-      "matches": {
-        "invoke": true
-      }
-    },
-    {
-      "content": "public System.Collections.Generic.IEnumerator<${1:ElementType}> GetEnumerator()\n{\n    $0throw new System.NotImplementedException();\n    yield return default(${1:ElementType});\n}",
-      "doc": "Simple iterator",
-      "label": "Simple iterator",
-      "matches": {
-        "iterator": true
-      }
-    },
-    {
-      "content": "${1:public} ${2:void} ${3:MyMethod}(${4:string} ${5:parameter})\n{\n\t$0\n}",
-      "doc": "Creates a Method structure",
-      "label": "Creates a Method structure",
-      "matches": {
-        "method": true
-      }
-    },
-    {
-      "content": "namespace ${1:Name}\n{\n    $0\n}",
-      "doc": "Namespace",
-      "label": "Namespace",
-      "matches": {
-        "namespace": true
-      }
-    },
-    {
       "content": "public ${1:Name}Iterator ${1:Name}\n{\n    get\n    {\n        return new ${1:Name}Iterator(this);\n    }\n}\n\npublic class ${1:Name}Iterator\n{\n    readonly ${2:ClassName} outer;\n    \n    internal ${1:Name}Iterator(${2:ClassName} outer)\n    {\n        this.outer = outer;\n    }\n    \n    // TODO: provide an appropriate implementation here\n    public int Length { get { return 1; } }\n    \n    public ${3:ElementType} this[int index]\n    {\n        get\n        {\n            //\n            // TODO: implement indexer here\n            //\n            // you have full access to ${2:ClassName} privates\n            //\n            ${4:throw new System.NotImplementedException();}\n            return default(${3:ElementType});\n        }\n    }\n    \n    public System.Collections.Generic.IEnumerator<${3:ElementType}> GetEnumerator()\n    {\n        for (int i = 0; i < this.Length; i++)\n        {\n            yield return this[i];\n        }\n    }\n}",
       "doc": "Named iterator/indexer pair using a nested class",
       "label": "Named iterator/indexer pair using a nested class",
@@ -135,6 +15,22 @@
       "label": "Checked block",
       "matches": {
         "checked": true
+      }
+    },
+    {
+      "content": "[Fact]\npublic void ${1:TestName}()\n{\n//Given\n\n//When\n\n//Then\n}$0",
+      "doc": "create xunit test method",
+      "label": "xUnit Test",
+      "matches": {
+        "fact": true
+      }
+    },
+    {
+      "content": "#if ${1:true}\n    $0\n#endif",
+      "doc": "#if",
+      "label": "#if",
+      "matches": {
+        "ifd": true
       }
     },
     {
@@ -178,51 +74,11 @@
       }
     },
     {
-      "content": "if (${1:true})\n{\n    $0\n}",
-      "doc": "if statement",
-      "label": "if statement",
+      "content": "[TestClass]\npublic sealed class ${1:ClassName}Test\n{\n\t$0\n}",
+      "doc": "create mstest test class",
+      "label": "MSTest Test Class",
       "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "${1:public} class ${2:$TM_FILENAME_BASE}\n{\n\t$0\n}",
-      "doc": "Create new class",
-      "label": "cls",
-      "matches": {
-        "cls": true
-      }
-    },
-    {
-      "content": "public ${1:int} ${2:MyProperty} { get; set; }$0",
-      "doc": "An automatically implemented property. C# 3.0 or higher",
-      "label": "prop",
-      "matches": {
-        "prop": true
-      }
-    },
-    {
-      "content": "${1:public} async ${2:Task}<${3:object}> ${4:MyMethodAsync}(${5:string} ${6:parameter})\n{\n\t$0\n}",
-      "doc": "Creates an async Method structure",
-      "label": "Creates an Async Method structure",
-      "matches": {
-        "method_async": true
-      }
-    },
-    {
-      "content": "#if ${1:true}\n    $0\n#endif",
-      "doc": "#if",
-      "label": "#if",
-      "matches": {
-        "ifd": true
-      }
-    },
-    {
-      "content": "unsafe\n{\n    $0\n}",
-      "doc": "Unsafe statement",
-      "label": "Unsafe statement",
-      "matches": {
-        "unsafe": true
+        "tc": true
       }
     },
     {
@@ -234,19 +90,11 @@
       }
     },
     {
-      "content": "try\n{\n    $1\n}\ncatch (${2:System.Exception})\n{\n    $0\n    throw;\n}",
-      "doc": "Try catch",
-      "label": "Try catch",
+      "content": "for (int ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++)\n{\n    $0\n}",
+      "doc": "for loop",
+      "label": "for loop",
       "matches": {
-        "try": true
-      }
-    },
-    {
-      "content": "try\n{\n    $1\n}\nfinally\n{\n    $0\n}",
-      "doc": "Try finally",
-      "label": "Try finally",
-      "matches": {
-        "tryf": true
+        "for": true
       }
     },
     {
@@ -258,11 +106,11 @@
       }
     },
     {
-      "content": "for (int ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++)\n{\n    $0\n}",
-      "doc": "for loop",
-      "label": "for loop",
+      "content": "[TestMethod]\npublic void ${1:TestName}()\n{\n\t$0\n}",
+      "doc": "create mstest test method",
+      "label": "MSTest Test Method",
       "matches": {
-        "for": true
+        "tm": true
       }
     },
     {
@@ -274,22 +122,6 @@
       }
     },
     {
-      "content": "${1:public} ${2:$TM_FILENAME_BASE}(${3:Parameters})\n{\n    $0\n}",
-      "doc": "constructor",
-      "label": "constructor",
-      "matches": {
-        "ctor": true
-      }
-    },
-    {
-      "content": "static void Main(string[] args)\n{\n    $0\n}",
-      "doc": "void Main()",
-      "label": "svm",
-      "matches": {
-        "svm": true
-      }
-    },
-    {
       "content": "[System.Serializable]\npublic class ${1:My}Exception : ${2:System.Exception}\n{\n    public ${1:My}Exception() { }\n    public ${1:My}Exception(string message) : base(message) { }\n    public ${1:My}Exception(string message, System.Exception inner) : base(message, inner) { }\n    protected ${1:My}Exception(\n        System.Runtime.Serialization.SerializationInfo info,\n        System.Runtime.Serialization.StreamingContext context) : base(info, context) { }\n}",
       "doc": "Exception",
       "label": "Exception",
@@ -298,19 +130,75 @@
       }
     },
     {
-      "content": "public ${1:int} ${2:MyProperty} { get; private set; }$0",
-      "doc": "An automatically implemented property with a 'get' accessor and a private 'set' accessor. C# 3.0 or higher",
-      "label": "propg",
+      "content": "static int Main(string[] args)\n{\n    $0\n    return 0;\n}",
+      "doc": "int Main()",
+      "label": "sim",
       "matches": {
-        "propg": true
+        "sim": true
       }
     },
     {
-      "content": "switch (${1:switch_on})\n{\n    $0\n    default:\n}",
-      "doc": "Switch statement",
-      "label": "Switch statement",
+      "content": "${1:public} class ${2:$TM_FILENAME_BASE}\n{\n\t$0\n}",
+      "doc": "Create new class",
+      "label": "cls",
       "matches": {
-        "switch": true
+        "cls": true
+      }
+    },
+    {
+      "content": "${1:public} async ${2:Task}<${3:object}> ${4:MyMethodAsync}(${5:string} ${6:parameter})\n{\n\t$0\n}",
+      "doc": "Creates an async Method structure",
+      "label": "Creates an Async Method structure",
+      "matches": {
+        "method_async": true
+      }
+    },
+    {
+      "content": "${1:public} ${2:void} ${3:MyMethod}(${4:string} ${5:parameter})\n{\n\t$0\n}",
+      "doc": "Creates a Method structure",
+      "label": "Creates a Method structure",
+      "matches": {
+        "method": true
+      }
+    },
+    {
+      "content": "enum ${1:Name}\n{\n    $0\n}",
+      "doc": "Enum",
+      "label": "Enum",
+      "matches": {
+        "enum": true
+      }
+    },
+    {
+      "content": "${1:public} ${2:$TM_FILENAME_BASE}(${3:Parameters})\n{\n    $0\n}",
+      "doc": "constructor",
+      "label": "constructor",
+      "matches": {
+        "ctor": true
+      }
+    },
+    {
+      "content": "while (${1:true})\n{\n    $0\n}",
+      "doc": "While loop",
+      "label": "While loop",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "public ${1:int} ${2:MyProperty} { get; set; }$0",
+      "doc": "An automatically implemented property. C# 3.0 or higher",
+      "label": "prop",
+      "matches": {
+        "prop": true
+      }
+    },
+    {
+      "content": "foreach (${1:var} ${2:item} in ${3:collection})\n{\n    $0\n}",
+      "doc": "Foreach statement",
+      "label": "Foreach statement",
+      "matches": {
+        "foreach": true
       }
     },
     {
@@ -322,11 +210,107 @@
       }
     },
     {
+      "content": "for (int ${1:i} = ${2:length} - 1; ${1:i} >= 0 ; ${1:i}--)\n{\n    $0\n}",
+      "doc": "Reverse for loop",
+      "label": "Reverse for loop",
+      "matches": {
+        "forr": true
+      }
+    },
+    {
       "content": "private ${1:int} ${2:myVar};\npublic ${1:int} ${3:MyProperty}\n{\n    get { return ${2:myVar}; }\n    set { ${2:myVar} = value; }\n}\n$0",
       "doc": "Property and backing field",
       "label": "Property and backing field",
       "matches": {
         "propfull": true
+      }
+    },
+    {
+      "content": "unsafe\n{\n    $0\n}",
+      "doc": "Unsafe statement",
+      "label": "Unsafe statement",
+      "matches": {
+        "unsafe": true
+      }
+    },
+    {
+      "content": "static void Main(string[] args)\n{\n    $0\n}",
+      "doc": "void Main()",
+      "label": "svm",
+      "matches": {
+        "svm": true
+      }
+    },
+    {
+      "content": "[System.AttributeUsage(System.AttributeTargets.${1:All}, Inherited = ${2:false}, AllowMultiple = ${3:true})]\nsealed class ${4:My}Attribute : System.Attribute\n{\n    // See the attribute guidelines at\n    //  http://go.microsoft.com/fwlink/?LinkId=85236\n    readonly string positionalString;\n    \n    // This is a positional argument\n    public ${4:My}Attribute(string positionalString)\n    {\n        this.positionalString = positionalString;\n        \n        // TODO: Implement code here\n        ${5:throw new System.NotImplementedException();}\n    }\n    \n    public string PositionalString\n    {\n        get { return positionalString; }\n    }\n    \n    // This is a named argument\n    public int NamedInt { get; set; }\n}",
+      "doc": "Attribute using recommended pattern",
+      "label": "Attribute using recommended pattern",
+      "matches": {
+        "attribute": true
+      }
+    },
+    {
+      "content": "${1:public} ${2:object} this[${3:int} index]\n{\n    get { $4 }\n    set { $0 }\n}",
+      "doc": "Indexer",
+      "label": "Indexer",
+      "matches": {
+        "indexer": true
+      }
+    },
+    {
+      "content": "switch (${1:switch_on})\n{\n    $0\n    default:\n}",
+      "doc": "Switch statement",
+      "label": "Switch statement",
+      "matches": {
+        "switch": true
+      }
+    },
+    {
+      "content": "struct ${1:Name}\n{\n    $0\n}",
+      "doc": "Struct",
+      "label": "Struct",
+      "matches": {
+        "struct": true
+      }
+    },
+    {
+      "content": "public System.Collections.Generic.IEnumerator<${1:ElementType}> GetEnumerator()\n{\n    $0throw new System.NotImplementedException();\n    yield return default(${1:ElementType});\n}",
+      "doc": "Simple iterator",
+      "label": "Simple iterator",
+      "matches": {
+        "iterator": true
+      }
+    },
+    {
+      "content": "try\n{\n    $1\n}\nfinally\n{\n    $0\n}",
+      "doc": "Try finally",
+      "label": "Try finally",
+      "matches": {
+        "tryf": true
+      }
+    },
+    {
+      "content": "if (${1:true})\n{\n    $0\n}",
+      "doc": "if statement",
+      "label": "if statement",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "${1:EventHandler} temp = ${2:MyEvent};\nif (temp != null)\n{\n    temp($0);\n}",
+      "doc": "Safely invoking an event",
+      "label": "Safely invoking an event",
+      "matches": {
+        "invoke": true
+      }
+    },
+    {
+      "content": "try\n{\n    $1\n}\ncatch (${2:System.Exception})\n{\n    $0\n    throw;\n}",
+      "doc": "Try catch",
+      "label": "Try catch",
+      "matches": {
+        "try": true
       }
     },
     {
@@ -338,11 +322,43 @@
       }
     },
     {
-      "content": "static int Main(string[] args)\n{\n    $0\n    return 0;\n}",
-      "doc": "int Main()",
-      "label": "sim",
+      "content": "else if (${1:true})\n{\n    $0\n}",
+      "doc": "else-if statement",
+      "label": "else-if statement",
       "matches": {
-        "sim": true
+        "else if": true
+      }
+    },
+    {
+      "content": "unchecked\n{\n    $0\n}",
+      "doc": "Unchecked block",
+      "label": "Unchecked block",
+      "matches": {
+        "unchecked": true
+      }
+    },
+    {
+      "content": "namespace ${1:Name}\n{\n    $0\n}",
+      "doc": "Namespace",
+      "label": "Namespace",
+      "matches": {
+        "namespace": true
+      }
+    },
+    {
+      "content": "public ${1:int} ${2:MyProperty} { get; private set; }$0",
+      "doc": "An automatically implemented property with a 'get' accessor and a private 'set' accessor. C# 3.0 or higher",
+      "label": "propg",
+      "matches": {
+        "propg": true
+      }
+    },
+    {
+      "content": "using (${1:resource})\n{\n    $0\n}",
+      "doc": "Using statement",
+      "label": "Using statement",
+      "matches": {
+        "using": true
       }
     }
   ]

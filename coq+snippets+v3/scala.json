@@ -2,19 +2,27 @@
   "extends": [],
   "snippets": [
     {
-      "content": "object ${1:ObjectName} {\n\tdef main(args: Array[String]): Unit = {\n\t\t${2:println(\"Hello, world!\")}\n\t}\n}",
-      "doc": "Object with main method",
-      "label": "main_object",
+      "content": "case class ${1:CaseClassName}(${2:argName}: ${3:ArgType})",
+      "doc": "Case class",
+      "label": "case_class",
       "matches": {
-        "obj_main": true
+        "case_class": true
       }
     },
     {
-      "content": "object ${1:App} extends App {\n\t${2:println(\"Hello, world!\")}\n}",
-      "doc": "Object extending App",
-      "label": "app",
+      "content": "trait ${1:TraitName} {\n\t${2:}\n}",
+      "doc": "Trait",
+      "label": "trait",
       "matches": {
-        "app": true
+        "trait": true
+      }
+    },
+    {
+      "content": "def ${1:methodName}(${2:argName}: ${3:ArgType}): ${4:ReturnType} = {\n\t${5:println(\"Hello, world!\")}\n}",
+      "doc": "Method",
+      "label": "def",
+      "matches": {
+        "def": true
       }
     },
     {
@@ -26,11 +34,19 @@
       }
     },
     {
-      "content": "class ${1:ClassName} {\n\t${2:println(\"Hello, world!\")}\n}",
-      "doc": "Class",
-      "label": "class",
+      "content": "object ${1:ObjectName} {\n\t${2:println(\"Hello, world!\")}\n}",
+      "doc": "Object",
+      "label": "object",
       "matches": {
-        "class": true
+        "object": true
+      }
+    },
+    {
+      "content": "object ${1:App} extends App {\n\t${2:println(\"Hello, world!\")}\n}",
+      "doc": "Object extending App",
+      "label": "app",
+      "matches": {
+        "app": true
       }
     },
     {
@@ -50,6 +66,14 @@
       }
     },
     {
+      "content": "object ${1:ObjectName} {\n\tdef main(args: Array[String]): Unit = {\n\t\t${2:println(\"Hello, world!\")}\n\t}\n}",
+      "doc": "Object with main method",
+      "label": "main_object",
+      "matches": {
+        "obj_main": true
+      }
+    },
+    {
       "content": "for (${1:element} <- elements) {\n\t${2:println(element.toString)}\n}",
       "doc": "For loop",
       "label": "for",
@@ -58,43 +82,19 @@
       }
     },
     {
+      "content": "class ${1:ClassName} {\n\t${2:println(\"Hello, world!\")}\n}",
+      "doc": "Class",
+      "label": "class",
+      "matches": {
+        "class": true
+      }
+    },
+    {
       "content": "def ${1:methodName}(${2:argName}: ${3:ArgType}): ${4:ReturnType} = ${5:println(\"Hello, world!\")}",
       "doc": "Method as one-liner",
       "label": "def_short",
       "matches": {
         "def_short": true
-      }
-    },
-    {
-      "content": "def ${1:methodName}(${2:argName}: ${3:ArgType}): ${4:ReturnType} = {\n\t${5:println(\"Hello, world!\")}\n}",
-      "doc": "Method",
-      "label": "def",
-      "matches": {
-        "def": true
-      }
-    },
-    {
-      "content": "case class ${1:CaseClassName}(${2:argName}: ${3:ArgType})",
-      "doc": "Case class",
-      "label": "case_class",
-      "matches": {
-        "case_class": true
-      }
-    },
-    {
-      "content": "object ${1:ObjectName} {\n\t${2:println(\"Hello, world!\")}\n}",
-      "doc": "Object",
-      "label": "object",
-      "matches": {
-        "object": true
-      }
-    },
-    {
-      "content": "trait ${1:TraitName} {\n\t${2:}\n}",
-      "doc": "Trait",
-      "label": "trait",
-      "matches": {
-        "trait": true
       }
     },
     {

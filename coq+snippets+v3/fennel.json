@@ -2,6 +2,14 @@
   "extends": [],
   "snippets": [
     {
+      "content": "(let [${1:name} ${2:value}])",
+      "doc": "Create a variable",
+      "label": "let",
+      "matches": {
+        "let": true
+      }
+    },
+    {
       "content": "(local ${1:name} ${2:value})",
       "doc": "Create a variable with local",
       "label": "local",
@@ -10,11 +18,27 @@
       }
     },
     {
-      "content": "(fn ${1:name} [${2:params}]\n   )",
-      "doc": "Create a function",
-      "label": "fn",
+      "content": "(require :${1:module})",
+      "doc": "Require a module",
+      "label": "require",
       "matches": {
-        "fn": true
+        "require": true
+      }
+    },
+    {
+      "content": "(var ${1:name} ${2:value})",
+      "doc": "Create a variable with var",
+      "label": "var",
+      "matches": {
+        "var": true
+      }
+    },
+    {
+      "content": "(global $0)",
+      "doc": "Create a global",
+      "label": "global",
+      "matches": {
+        "global": true
       }
     },
     {
@@ -34,14 +58,6 @@
       }
     },
     {
-      "content": "(tset ${1:tbl} ${2:value})",
-      "doc": "Set a value in a table",
-      "label": "set table value",
-      "matches": {
-        "tset": true
-      }
-    },
-    {
       "content": "(for [i 1 10]\n($0))",
       "doc": "Create a for loop",
       "label": "for",
@@ -50,35 +66,19 @@
       }
     },
     {
-      "content": "(let [${1:name} ${2:value}])",
-      "doc": "Create a variable",
-      "label": "let",
+      "content": "(tset ${1:tbl} ${2:value})",
+      "doc": "Set a value in a table",
+      "label": "set table value",
       "matches": {
-        "let": true
+        "tset": true
       }
     },
     {
-      "content": "(global $0)",
-      "doc": "Create a global",
-      "label": "global",
+      "content": "(fn ${1:name} [${2:params}]\n   )",
+      "doc": "Create a function",
+      "label": "fn",
       "matches": {
-        "global": true
-      }
-    },
-    {
-      "content": "(var ${1:name} ${2:value})",
-      "doc": "Create a variable with var",
-      "label": "var",
-      "matches": {
-        "var": true
-      }
-    },
-    {
-      "content": "(require :${1:module})",
-      "doc": "Require a module",
-      "label": "require",
-      "matches": {
-        "require": true
+        "fn": true
       }
     }
   ]

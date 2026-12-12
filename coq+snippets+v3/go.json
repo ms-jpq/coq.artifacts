@@ -2,11 +2,195 @@
   "extends": [],
   "snippets": [
     {
+      "content": "var ${1:name} ${2:type}",
+      "doc": "Snippet for a variable",
+      "label": "variable declaration",
+      "matches": {
+        "var": true
+      }
+    },
+    {
+      "content": "type ${1:name} func($3) $4",
+      "doc": "Snippet for a type function declaration",
+      "label": "type function declaration",
+      "matches": {
+        "tyf": true
+      }
+    },
+    {
+      "content": "if ${1:condition} {\n\t$0\n}",
+      "doc": "Snippet for if statement",
+      "label": "if statement",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "${1:w} http.ResponseWriter, ${2:r} *http.Request",
+      "doc": "Snippet for http Response",
+      "label": "http ResponseWriter *Request",
+      "matches": {
+        "wr": true
+      }
+    },
+    {
+      "content": "for ${1:i} := ${2:0}; $1 < ${3:count}; $1${4:++} {\n\t$0\n}",
+      "doc": "Snippet for a for loop",
+      "label": "for n statement",
+      "matches": {
+        "fori": true
+      }
+    },
+    {
+      "content": "type ${1:name} interface {\n\t$0\n}",
+      "doc": "Snippet for a type interface",
+      "label": "type interface declaration",
+      "matches": {
+        "tyi": true
+      }
+    },
+    {
+      "content": "${1:http}.HandleFunc(\"${2:/}\", ${3:handler})",
+      "doc": "Snippet for http.HandleFunc()",
+      "label": "http.HandleFunc",
+      "matches": {
+        "hf": true
+      }
+    },
+    {
+      "content": "for ${1:_, }${2:v} := range ${3:v} {\n\t$0\n}",
+      "doc": "Snippet for a for range loop",
+      "label": "for range statement",
+      "matches": {
+        "forr": true
+      }
+    },
+    {
+      "content": "type ${1:SortBy} []${2:Type}\n\nfunc (a $1) Len() int           { return len(a) }\nfunc (a $1) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }\nfunc (a $1) Less(i, j int) bool { ${3:return a[i] < a[j]} }",
+      "doc": "Snippet for a custom sort.Sort interface implementation, for a given slice type.",
+      "label": "sort implementation",
+      "matches": {
+        "sort": true
+      }
+    },
+    {
+      "content": "type ${1:name} struct {\n\t$0\n}",
+      "doc": "Snippet for a struct declaration",
+      "label": "type struct declaration",
+      "matches": {
+        "tys": true
+      }
+    },
+    {
+      "content": "chan ${1:type}",
+      "doc": "Snippet for a channel",
+      "label": "channel declaration",
+      "matches": {
+        "ch": true
+      }
+    },
+    {
+      "content": "`json:\"$1\"`",
+      "doc": "Snippet for struct json tag",
+      "label": "json tag",
+      "matches": {
+        "json": true
+      }
+    },
+    {
       "content": "package main\n\nfunc main() {\n\t$0\n}",
       "doc": "Snippet for main package & function",
       "label": "package main and main function",
       "matches": {
         "pkgm": true
+      }
+    },
+    {
+      "content": "http.Redirect(${1:w}, ${2:r}, \"${3:/}\", ${4:http.StatusFound})",
+      "doc": "Snippet for http.Redirect()",
+      "label": "http.Redirect",
+      "matches": {
+        "rd": true
+      }
+    },
+    {
+      "content": "interface{}",
+      "doc": "Snippet for empty interface",
+      "label": "empty interface",
+      "matches": {
+        "in": true
+      }
+    },
+    {
+      "content": "http.Error(${1:w}, ${2:err}.Error(), ${3:http.StatusInternalServerError})",
+      "doc": "Snippet for http.Error()",
+      "label": "http.Error",
+      "matches": {
+        "herr": true
+      }
+    },
+    {
+      "content": "else {\n\t$0\n}",
+      "doc": "Snippet for else branch",
+      "label": "else branch",
+      "matches": {
+        "el": true
+      }
+    },
+    {
+      "content": "var (\n\t${1:name} ${2:type} = ${3:value}\n)",
+      "doc": "Snippet for a variable",
+      "label": "variables declaration",
+      "matches": {
+        "vars": true
+      }
+    },
+    {
+      "content": "if ${1:value}, ok := ${2:map}[${3:key}]; ok {\n\t$4\n}",
+      "doc": "",
+      "label": "if key in a map",
+      "matches": {
+        "om": true
+      }
+    },
+    {
+      "content": "if err != nil {\n\treturn ${1:nil}, ${2:err}\n}",
+      "doc": "Snippet for if err != nil",
+      "label": "if err != nil",
+      "matches": {
+        "ir": true
+      }
+    },
+    {
+      "content": "http.Serve(\"${1::8080}\", ${2:nil})",
+      "doc": "Snippet for http.Serve",
+      "label": "http.Serve",
+      "matches": {
+        "sv": true
+      }
+    },
+    {
+      "content": "`xml:\"$1\"`",
+      "doc": "Snippet for struct xml tag",
+      "label": "xml tag",
+      "matches": {
+        "xml": true
+      }
+    },
+    {
+      "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc greet(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintf(w, \"Hello World! %s\", time.Now())\n}\n\nfunc main() {\n\thttp.HandleFunc(\"/\", greet)\n\thttp.ListenAndServe(\":8080\", nil)\n}",
+      "doc": "Snippet for sample hello world webapp",
+      "label": "hello world web app",
+      "matches": {
+        "helloweb": true
+      }
+    },
+    {
+      "content": "fmt.Println(\"$1\")",
+      "doc": "Snippet for fmt.Println()",
+      "label": "fmt.Println",
+      "matches": {
+        "fp": true
       }
     },
     {
@@ -19,11 +203,27 @@
       }
     },
     {
-      "content": "log.Printf(\"$1\", ${2:var})",
-      "doc": "Snippet for log.Printf()",
-      "label": "log.Printf",
+      "content": "case ${1:condition}:$0",
+      "doc": "Snippet for case clause",
+      "label": "case clause",
       "matches": {
-        "lf": true
+        "cs": true
+      }
+    },
+    {
+      "content": "go ${1:func}($0)",
+      "doc": "Snippet for goroutine declaration",
+      "label": "goroutine function",
+      "matches": {
+        "gf": true
+      }
+    },
+    {
+      "content": "fmt.Printf(\"$1\", ${2:var})",
+      "doc": "Snippet for fmt.Printf()",
+      "label": "fmt.Printf",
+      "matches": {
+        "ff": true
       }
     },
     {
@@ -43,131 +243,11 @@
       }
     },
     {
-      "content": "var ${1:name} ${2:type}",
-      "doc": "Snippet for a variable",
-      "label": "variable declaration",
+      "content": "log.Println(\"$1\")",
+      "doc": "Snippet for log.Println()",
+      "label": "log.Println",
       "matches": {
-        "var": true
-      }
-    },
-    {
-      "content": "func Benchmark$1(b *testing.B) {\n\tfor ${2:i} := 0; ${2:i} < b.N; ${2:i}++ {\n\t\t$0\n\t}\n}",
-      "doc": "Snippet for Benchmark function",
-      "label": "benchmark function",
-      "matches": {
-        "bf": true
-      }
-    },
-    {
-      "content": "t.Log(\"$1\")",
-      "doc": "Snippet for t.Log()",
-      "label": "t.Log",
-      "matches": {
-        "tl": true
-      }
-    },
-    {
-      "content": "t.Logf(\"$1\", ${2:var})",
-      "doc": "Snippet for t.Logf()",
-      "label": "t.Logf",
-      "matches": {
-        "tlf": true
-      }
-    },
-    {
-      "content": "if ${1:value}, ok := ${2:map}[${3:key}]; ok {\n\t$4\n}",
-      "doc": "",
-      "label": "if key in a map",
-      "matches": {
-        "om": true
-      }
-    },
-    {
-      "content": "`xml:\"$1\"`",
-      "doc": "Snippet for struct xml tag",
-      "label": "xml tag",
-      "matches": {
-        "xml": true
-      }
-    },
-    {
-      "content": "t.Logf(\"${1:var}: %#+v\\\\n\", ${1:var})",
-      "doc": "Snippet for t.Logf() with variable content",
-      "label": "t.Logf variable content",
-      "matches": {
-        "tlv": true
-      }
-    },
-    {
-      "content": "`json:\"$1\"`",
-      "doc": "Snippet for struct json tag",
-      "label": "json tag",
-      "matches": {
-        "json": true
-      }
-    },
-    {
-      "content": "type ${1:SortBy} []${2:Type}\n\nfunc (a $1) Len() int           { return len(a) }\nfunc (a $1) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }\nfunc (a $1) Less(i, j int) bool { ${3:return a[i] < a[j]} }",
-      "doc": "Snippet for a custom sort.Sort interface implementation, for a given slice type.",
-      "label": "sort implementation",
-      "matches": {
-        "sort": true
-      }
-    },
-    {
-      "content": "case ${1:condition}:$0",
-      "doc": "Snippet for case clause",
-      "label": "case clause",
-      "matches": {
-        "cs": true
-      }
-    },
-    {
-      "content": "make(${1:type}, ${2:0})",
-      "doc": "Snippet for make statement",
-      "label": "make(...)",
-      "matches": {
-        "make": true
-      }
-    },
-    {
-      "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc greet(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintf(w, \"Hello World! %s\", time.Now())\n}\n\nfunc main() {\n\thttp.HandleFunc(\"/\", greet)\n\thttp.ListenAndServe(\":8080\", nil)\n}",
-      "doc": "Snippet for sample hello world webapp",
-      "label": "hello world web app",
-      "matches": {
-        "helloweb": true
-      }
-    },
-    {
-      "content": "switch ${1:expression} {\ncase ${2:condition}:\n\t$0\n}",
-      "doc": "Snippet for switch statement",
-      "label": "switch statement",
-      "matches": {
-        "switch": true
-      }
-    },
-    {
-      "content": "new(${1:type})",
-      "doc": "Snippet for new statement",
-      "label": "new(...)",
-      "matches": {
-        "new": true
-      }
-    },
-    {
-      "content": "for ${1:i} := ${2:0}; $1 < ${3:count}; $1${4:++} {\n\t$0\n}",
-      "doc": "Snippet for a for loop",
-      "label": "for n statement",
-      "matches": {
-        "fori": true
-      }
-    },
-    {
-      "content": "select {\ncase ${1:condition}:\n\t$0\n}",
-      "doc": "Snippet for select statement",
-      "label": "select statement",
-      "matches": {
-        "sel": true
+        "lp": true
       }
     },
     {
@@ -179,75 +259,11 @@
       }
     },
     {
-      "content": "for ${1:_, }${2:v} := range ${3:v} {\n\t$0\n}",
-      "doc": "Snippet for a for range loop",
-      "label": "for range statement",
-      "matches": {
-        "forr": true
-      }
-    },
-    {
-      "content": "func Test$1(t *testing.T) {\n\ttestCases := []struct {\n\t\tdesc\tstring\n\t\t$2\n\t}{\n\t\t{\n\t\t\tdesc: \"$3\",\n\t\t\t$4\n\t\t},\n\t}\n\tfor _, tC := range testCases {\n\t\tt.Run(tC.desc, func(t *testing.T) {\n\t\t\t$0\n\t\t})\n\t}\n}",
-      "doc": "Snippet for table driven test",
-      "label": "table driven test",
-      "matches": {
-        "tdt": true
-      }
-    },
-    {
       "content": "func Example$1() {\n\t$2\n\t//Output:\n\t$3\n}",
       "doc": "Snippet for Example function",
       "label": "example function",
       "matches": {
         "ef": true
-      }
-    },
-    {
-      "content": "${1:w} http.ResponseWriter, ${2:r} *http.Request",
-      "doc": "Snippet for http Response",
-      "label": "http ResponseWriter *Request",
-      "matches": {
-        "wr": true
-      }
-    },
-    {
-      "content": "chan ${1:type}",
-      "doc": "Snippet for a channel",
-      "label": "channel declaration",
-      "matches": {
-        "ch": true
-      }
-    },
-    {
-      "content": "func TestMain(m *testing.M) {\n\t$1\n\n\tos.Exit(m.Run())\n}",
-      "doc": "Snippet for TestMain function",
-      "label": "test main",
-      "matches": {
-        "tm": true
-      }
-    },
-    {
-      "content": "${1:http}.HandleFunc(\"${2:/}\", ${3:handler})",
-      "doc": "Snippet for http.HandleFunc()",
-      "label": "http.HandleFunc",
-      "matches": {
-        "hf": true
-      }
-    },
-    {
-      "content": "map[${1:type}]${2:type}",
-      "doc": "Snippet for a map",
-      "label": "map declaration",
-      "matches": {
-        "map": true
-      }
-    },
-    {
-      "content": "func Test$1(t *testing.T) {\n\t$0\n}",
-      "doc": "Snippet for Test function",
-      "label": "test function",
-      "matches": {
-        "tf": true
       }
     },
     {
@@ -259,43 +275,27 @@
       }
     },
     {
-      "content": "interface{}",
-      "doc": "Snippet for empty interface",
-      "label": "empty interface",
+      "content": "log.Printf(\"$1\", ${2:var})",
+      "doc": "Snippet for log.Printf()",
+      "label": "log.Printf",
       "matches": {
-        "in": true
+        "lf": true
       }
     },
     {
-      "content": "go ${1:func}($0)",
-      "doc": "Snippet for goroutine declaration",
-      "label": "goroutine function",
+      "content": "func TestMain(m *testing.M) {\n\t$1\n\n\tos.Exit(m.Run())\n}",
+      "doc": "Snippet for TestMain function",
+      "label": "test main",
       "matches": {
-        "gf": true
+        "tm": true
       }
     },
     {
-      "content": "go func($1) {\n\t$0\n}($2)",
-      "doc": "Snippet for anonymous goroutine declaration",
-      "label": "goroutine anonymous function",
+      "content": "func Test$1(t *testing.T) {\n\t$0\n}",
+      "doc": "Snippet for Test function",
+      "label": "test function",
       "matches": {
-        "go": true
-      }
-    },
-    {
-      "content": "import (\n\t\"${1:package}\"\n)",
-      "doc": "Snippet for a import block",
-      "label": "multiple imports",
-      "matches": {
-        "ims": true
-      }
-    },
-    {
-      "content": "http.Redirect(${1:w}, ${2:r}, \"${3:/}\", ${4:http.StatusFound})",
-      "doc": "Snippet for http.Redirect()",
-      "label": "http.Redirect",
-      "matches": {
-        "rd": true
+        "tf": true
       }
     },
     {
@@ -307,19 +307,19 @@
       }
     },
     {
-      "content": "else {\n\t$0\n}",
-      "doc": "Snippet for else branch",
-      "label": "else branch",
+      "content": "func Benchmark$1(b *testing.B) {\n\tfor ${2:i} := 0; ${2:i} < b.N; ${2:i}++ {\n\t\t$0\n\t}\n}",
+      "doc": "Snippet for Benchmark function",
+      "label": "benchmark function",
       "matches": {
-        "el": true
+        "bf": true
       }
     },
     {
-      "content": "const ${1:name} = ${2:value}",
-      "doc": "Snippet for a constant",
-      "label": "single constant",
+      "content": "go func($1) {\n\t$0\n}($2)",
+      "doc": "Snippet for anonymous goroutine declaration",
+      "label": "goroutine anonymous function",
       "matches": {
-        "co": true
+        "go": true
       }
     },
     {
@@ -331,6 +331,14 @@
       }
     },
     {
+      "content": "t.Log(\"$1\")",
+      "doc": "Snippet for t.Log()",
+      "label": "t.Log",
+      "matches": {
+        "tl": true
+      }
+    },
+    {
       "content": "if ${1:condition} {\n\t$2\n} else {\n\t$0\n}",
       "doc": "Snippet for if else",
       "label": "if else statement",
@@ -339,19 +347,19 @@
       }
     },
     {
-      "content": "http.Error(${1:w}, ${2:err}.Error(), ${3:http.StatusInternalServerError})",
-      "doc": "Snippet for http.Error()",
-      "label": "http.Error",
+      "content": "switch ${1:expression} {\ncase ${2:condition}:\n\t$0\n}",
+      "doc": "Snippet for switch statement",
+      "label": "switch statement",
       "matches": {
-        "herr": true
+        "switch": true
       }
     },
     {
-      "content": "const (\n\t${1:name} = ${2:value}\n)",
-      "doc": "Snippet for a constant block",
-      "label": "multiple constants",
+      "content": "t.Logf(\"$1\", ${2:var})",
+      "doc": "Snippet for t.Logf()",
+      "label": "t.Logf",
       "matches": {
-        "cos": true
+        "tlf": true
       }
     },
     {
@@ -363,51 +371,35 @@
       }
     },
     {
-      "content": "if err != nil {\n\treturn ${1:nil}, ${2:err}\n}",
-      "doc": "Snippet for if err != nil",
-      "label": "if err != nil",
+      "content": "func Test$1(t *testing.T) {\n\ttestCases := []struct {\n\t\tdesc\tstring\n\t\t$2\n\t}{\n\t\t{\n\t\t\tdesc: \"$3\",\n\t\t\t$4\n\t\t},\n\t}\n\tfor _, tC := range testCases {\n\t\tt.Run(tC.desc, func(t *testing.T) {\n\t\t\t$0\n\t\t})\n\t}\n}",
+      "doc": "Snippet for table driven test",
+      "label": "table driven test",
       "matches": {
-        "ir": true
+        "tdt": true
       }
     },
     {
-      "content": "type ${1:name} func($3) $4",
-      "doc": "Snippet for a type function declaration",
-      "label": "type function declaration",
+      "content": "new(${1:type})",
+      "doc": "Snippet for new statement",
+      "label": "new(...)",
       "matches": {
-        "tyf": true
+        "new": true
       }
     },
     {
-      "content": "http.Serve(\"${1::8080}\", ${2:nil})",
-      "doc": "Snippet for http.Serve",
-      "label": "http.Serve",
+      "content": "t.Logf(\"${1:var}: %#+v\\\\n\", ${1:var})",
+      "doc": "Snippet for t.Logf() with variable content",
+      "label": "t.Logf variable content",
       "matches": {
-        "sv": true
+        "tlv": true
       }
     },
     {
-      "content": "import \"${1:package}\"",
-      "doc": "Snippet for import statement",
-      "label": "single import",
+      "content": "select {\ncase ${1:condition}:\n\t$0\n}",
+      "doc": "Snippet for select statement",
+      "label": "select statement",
       "matches": {
-        "im": true
-      }
-    },
-    {
-      "content": "fmt.Println(\"$1\")",
-      "doc": "Snippet for fmt.Println()",
-      "label": "fmt.Println",
-      "matches": {
-        "fp": true
-      }
-    },
-    {
-      "content": "type ${1:name} interface {\n\t$0\n}",
-      "doc": "Snippet for a type interface",
-      "label": "type interface declaration",
-      "matches": {
-        "tyi": true
+        "sel": true
       }
     },
     {
@@ -419,27 +411,27 @@
       }
     },
     {
-      "content": "if ${1:condition} {\n\t$0\n}",
-      "doc": "Snippet for if statement",
-      "label": "if statement",
+      "content": "import (\n\t\"${1:package}\"\n)",
+      "doc": "Snippet for a import block",
+      "label": "multiple imports",
       "matches": {
-        "if": true
+        "ims": true
       }
     },
     {
-      "content": "fmt.Printf(\"$1\", ${2:var})",
-      "doc": "Snippet for fmt.Printf()",
-      "label": "fmt.Printf",
+      "content": "make(${1:type}, ${2:0})",
+      "doc": "Snippet for make statement",
+      "label": "make(...)",
       "matches": {
-        "ff": true
+        "make": true
       }
     },
     {
-      "content": "type ${1:name} struct {\n\t$0\n}",
-      "doc": "Snippet for a struct declaration",
-      "label": "type struct declaration",
+      "content": "import \"${1:package}\"",
+      "doc": "Snippet for import statement",
+      "label": "single import",
       "matches": {
-        "tys": true
+        "im": true
       }
     },
     {
@@ -451,19 +443,27 @@
       }
     },
     {
-      "content": "var (\n\t${1:name} ${2:type} = ${3:value}\n)",
-      "doc": "Snippet for a variable",
-      "label": "variables declaration",
+      "content": "const ${1:name} = ${2:value}",
+      "doc": "Snippet for a constant",
+      "label": "single constant",
       "matches": {
-        "vars": true
+        "co": true
       }
     },
     {
-      "content": "log.Println(\"$1\")",
-      "doc": "Snippet for log.Println()",
-      "label": "log.Println",
+      "content": "map[${1:type}]${2:type}",
+      "doc": "Snippet for a map",
+      "label": "map declaration",
       "matches": {
-        "lp": true
+        "map": true
+      }
+    },
+    {
+      "content": "const (\n\t${1:name} = ${2:value}\n)",
+      "doc": "Snippet for a constant block",
+      "label": "multiple constants",
+      "matches": {
+        "cos": true
       }
     },
     {

@@ -10,6 +10,14 @@
       }
     },
     {
+      "content": "def ${1:VIEWNAME}(request):",
+      "doc": "View",
+      "label": "view",
+      "matches": {
+        "view": true
+      }
+    },
+    {
       "content": "class ${1:MODEL_NAME}DetailView(DetailView):\r\n    model = ${1:MODEL_NAME}\r\n    template_name = \"${2:TEMPLATE_NAME}\"",
       "doc": "",
       "label": "detailview",
@@ -23,14 +31,6 @@
       "label": "listview",
       "matches": {
         "listview": true
-      }
-    },
-    {
-      "content": "def dispatch(self, request, *args, **kwargs):\r\n    return super(${1:CLASS_NAME}, self).dispatch(request, *args, **kwargs)",
-      "doc": "",
-      "label": "dispatch",
-      "matches": {
-        "dispatch": true
       }
     },
     {
@@ -74,11 +74,11 @@
       }
     },
     {
-      "content": "def ${1:VIEWNAME}(request):",
-      "doc": "View",
-      "label": "view",
+      "content": "def dispatch(self, request, *args, **kwargs):\r\n    return super(${1:CLASS_NAME}, self).dispatch(request, *args, **kwargs)",
+      "doc": "",
+      "label": "dispatch",
       "matches": {
-        "view": true
+        "dispatch": true
       }
     },
     {
@@ -108,9 +108,25 @@
     {
       "content": "def perform_create(self, serializer):\n\treturn ${1:super().perform_create(serializer)}",
       "doc": "Django-rest Views ``perform_create`` method",
+      "label": "DRF perform_create",
+      "matches": {
+        "performcreate": true
+      }
+    },
+    {
+      "content": "def perform_create(self, serializer):\n\treturn ${1:super().perform_create(serializer)}",
+      "doc": "Django-rest Views ``perform_create`` method",
       "label": "DRF perform_update",
       "matches": {
         "perfromupdate": true
+      }
+    },
+    {
+      "content": "class ${1:Name}ViewSet(viewsets.ViewSet):\n\tdef list(self, request):\n\t\tpass\n\tdef create(self, request):\n\t\tpass\n\tdef retrieve(self, request, pk=None):\n\t\tpass\n\tdef update(self, request, pk=None):\n\t\tpass\n\tdef partial_update(self, request, pk=None):\n\t\tpass\n\tdef destroy(self, request, pk=None):\n\t\tpass",
+      "doc": "Django-rest Views ``ViewSet`` Class",
+      "label": "DRF ViewSet",
+      "matches": {
+        "viewset": true
       }
     },
     {
@@ -127,22 +143,6 @@
       "label": "DRF perform_destroy",
       "matches": {
         "performdestroy": true
-      }
-    },
-    {
-      "content": "def perform_create(self, serializer):\n\treturn ${1:super().perform_create(serializer)}",
-      "doc": "Django-rest Views ``perform_create`` method",
-      "label": "DRF perform_create",
-      "matches": {
-        "performcreate": true
-      }
-    },
-    {
-      "content": "class ${1:Name}ViewSet(viewsets.ViewSet):\n\tdef list(self, request):\n\t\tpass\n\tdef create(self, request):\n\t\tpass\n\tdef retrieve(self, request, pk=None):\n\t\tpass\n\tdef update(self, request, pk=None):\n\t\tpass\n\tdef partial_update(self, request, pk=None):\n\t\tpass\n\tdef destroy(self, request, pk=None):\n\t\tpass",
-      "doc": "Django-rest Views ``ViewSet`` Class",
-      "label": "DRF ViewSet",
-      "matches": {
-        "viewset": true
       }
     }
   ]

@@ -2,51 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "${1:component}(:${1:propName}=\"${0}\")",
-      "doc": "component element with props",
-      "label": "Vue Component with Props Binding",
-      "matches": {
-        "vel-props": true
-      }
-    },
-    {
-      "content": "@change=\"${1:foo} = $event\"",
-      "doc": "Vue Emit to Parent Component",
-      "label": "Vue Emit to Parent",
-      "matches": {
-        "vemit-parent": true
-      }
-    },
-    {
-      "content": "${1:div}(v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\")\n\t| {{ ${2:item} }}",
-      "doc": "vfor statement",
-      "label": "Vue v-for",
-      "matches": {
-        "vfor": true
-      }
-    },
-    {
-      "content": "@change=\"$emit('change', $event.target.value)\"",
-      "doc": "Vue Emit from Child Component",
-      "label": "Vue Emit from Child",
-      "matches": {
-        "vemit-child": true
-      }
-    },
-    {
       "content": "img(:src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\")",
       "doc": "image source binding",
       "label": "Vue Image Source Binding",
       "matches": {
         "vsrc": true
-      }
-    },
-    {
-      "content": "nuxt-link(to=\"/${1:page}\") ${1:page}",
-      "doc": "nuxt routing link",
-      "label": "Vue Nuxt Routing Link",
-      "matches": {
-        "vnuxtl": true
       }
     },
     {
@@ -82,11 +42,11 @@
       }
     },
     {
-      "content": "${1:div}(:class=\"[${2:classNameA}, ${3:classNameB}]\")",
-      "doc": "vue class binding",
-      "label": "Vue Class Binding Object",
+      "content": "@change=\"${1:foo} = $event\"",
+      "doc": "Vue Emit to Parent Component",
+      "label": "Vue Emit to Parent",
       "matches": {
-        "vclass-obj": true
+        "vemit-parent": true
       }
     },
     {
@@ -111,6 +71,46 @@
       "label": "Vue v-on Shortcut Directive",
       "matches": {
         "von": true
+      }
+    },
+    {
+      "content": "@change=\"$emit('change', $event.target.value)\"",
+      "doc": "Vue Emit from Child Component",
+      "label": "Vue Emit from Child",
+      "matches": {
+        "vemit-child": true
+      }
+    },
+    {
+      "content": "nuxt-link(to=\"/${1:page}\") ${1:page}",
+      "doc": "nuxt routing link",
+      "label": "Vue Nuxt Routing Link",
+      "matches": {
+        "vnuxtl": true
+      }
+    },
+    {
+      "content": "${1:component}(:${1:propName}=\"${0}\")",
+      "doc": "component element with props",
+      "label": "Vue Component with Props Binding",
+      "matches": {
+        "vel-props": true
+      }
+    },
+    {
+      "content": "${1:div}(:class=\"[${2:classNameA}, ${3:classNameB}]\")",
+      "doc": "vue class binding",
+      "label": "Vue Class Binding Object",
+      "matches": {
+        "vclass-obj": true
+      }
+    },
+    {
+      "content": "${1:div}(v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\")\n\t| {{ ${2:item} }}",
+      "doc": "vfor statement",
+      "label": "Vue v-for",
+      "matches": {
+        "vfor": true
       }
     },
     {

@@ -2,30 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "<${1:div} :class=\"{ ${2:className}: ${3:data} }\"></${1:div}>",
-      "doc": "vue class binding",
-      "label": "Vue Class Binding",
-      "matches": {
-        "vclass": true
-      }
-    },
-    {
-      "content": "<${1:div} v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\">\n\t{{ ${2:item} }}\n</${1:div}>",
-      "doc": "vfor statement",
-      "label": "Vue v-for",
-      "matches": {
-        "vfor": true
-      }
-    },
-    {
-      "content": "<router-link :to=\"{name: '${1:name}'}\">${2:LinkTitle}</router-link>",
-      "doc": "Named routing link",
-      "label": "Vue Named Routing Link",
-      "matches": {
-        "vroutename": true
-      }
-    },
-    {
       "content": "<${1:div} :class=\"[${2:classNameA}, ${3:classNameB}]\"></${1:div}>",
       "doc": "vue class binding",
       "label": "Vue Class Binding Object",
@@ -90,11 +66,11 @@
       }
     },
     {
-      "content": "<nuxt-link to=\"/${1:page}\">${1:page}</nuxt-link>",
-      "doc": "nuxt routing link",
-      "label": "Vue Nuxt Routing Link",
+      "content": "<img :src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\"/>",
+      "doc": "image source binding",
+      "label": "Vue Image Source Binding",
       "matches": {
-        "vnuxtl": true
+        "vsrc": true
       }
     },
     {
@@ -114,11 +90,27 @@
       }
     },
     {
+      "content": "@change=\"${1:foo} = $event\"",
+      "doc": "Vue Emit to Parent Component",
+      "label": "Vue Emit to Parent",
+      "matches": {
+        "vemit-parent": true
+      }
+    },
+    {
       "content": "<router-link :to=\"{name: '${1:name}', params:{${2:id}: '${3:value}'} }\">${4:LinkTitle}</router-link>",
       "doc": "Named routing link w/ params",
       "label": "Vue Named Routing Link with Params",
       "matches": {
         "vroutenameparam": true
+      }
+    },
+    {
+      "content": "<nuxt-link to=\"/${1:page}\">${1:page}</nuxt-link>",
+      "doc": "nuxt routing link",
+      "label": "Vue Nuxt Routing Link",
+      "matches": {
+        "vnuxtl": true
       }
     },
     {
@@ -130,11 +122,11 @@
       }
     },
     {
-      "content": "@change=\"${1:foo} = $event\"",
-      "doc": "Vue Emit to Parent Component",
-      "label": "Vue Emit to Parent",
+      "content": "<${1:div} :class=\"{ ${2:className}: ${3:data} }\"></${1:div}>",
+      "doc": "vue class binding",
+      "label": "Vue Class Binding",
       "matches": {
-        "vemit-parent": true
+        "vclass": true
       }
     },
     {
@@ -146,11 +138,19 @@
       }
     },
     {
-      "content": "<img :src=\"'/path/to/images/' + ${1:fileName}\" alt=\"${2:altText}\"/>",
-      "doc": "image source binding",
-      "label": "Vue Image Source Binding",
+      "content": "<${1:div} v-for=\"${2:item} in ${2:item}s\" :key=\"${2:item}.id\">\n\t{{ ${2:item} }}\n</${1:div}>",
+      "doc": "vfor statement",
+      "label": "Vue v-for",
       "matches": {
-        "vsrc": true
+        "vfor": true
+      }
+    },
+    {
+      "content": "<router-link :to=\"{name: '${1:name}'}\">${2:LinkTitle}</router-link>",
+      "doc": "Named routing link",
+      "label": "Vue Named Routing Link",
+      "matches": {
+        "vroutename": true
       }
     }
   ]

@@ -2,37 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "<% if ${1:truevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
-      "doc": "if .. else .. end",
-      "label": "ife",
+      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
+      "doc": "if .. end",
+      "label": "if",
       "matches": {
-        "ife": true
-      }
-    },
-    {
-      "content": "<%= $1 %>",
-      "doc": "render block pe",
-      "label": "render",
-      "matches": {
-        "=": true,
-        "pe": true
-      }
-    },
-    {
-      "content": "<% $1 %>",
-      "doc": "erb exec block",
-      "label": "exec",
-      "matches": {
-        "%": true,
-        "er": true
-      }
-    },
-    {
-      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% end %>",
-      "doc": "unless .. end",
-      "label": "unless",
-      "matches": {
-        "unless": true
+        "if": true
       }
     },
     {
@@ -44,11 +18,20 @@
       }
     },
     {
-      "content": "<%= link_to $1, $2 %>",
-      "doc": "link_to helper",
-      "label": "link_to",
+      "content": "<% if ${1:truevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
+      "doc": "if .. else .. end",
+      "label": "ife",
       "matches": {
-        "lt": true
+        "ife": true
+      }
+    },
+    {
+      "content": "<% $1 %>",
+      "doc": "erb exec block",
+      "label": "exec",
+      "matches": {
+        "%": true,
+        "er": true
       }
     },
     {
@@ -68,11 +51,11 @@
       }
     },
     {
-      "content": "<%# $1 %>",
-      "doc": "erb print comment",
-      "label": "comment",
+      "content": "<%= link_to $1, $2 %>",
+      "doc": "link_to helper",
+      "label": "link_to",
       "matches": {
-        "pc": true
+        "lt": true
       }
     },
     {
@@ -84,11 +67,28 @@
       }
     },
     {
-      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
-      "doc": "if .. end",
-      "label": "if",
+      "content": "<%# $1 %>",
+      "doc": "erb print comment",
+      "label": "comment",
       "matches": {
-        "if": true
+        "pc": true
+      }
+    },
+    {
+      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% end %>",
+      "doc": "unless .. end",
+      "label": "unless",
+      "matches": {
+        "unless": true
+      }
+    },
+    {
+      "content": "<%= $1 %>",
+      "doc": "render block pe",
+      "label": "render",
+      "matches": {
+        "=": true,
+        "pe": true
       }
     },
     {

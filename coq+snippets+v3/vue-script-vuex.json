@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "import Vue from 'vue';\nimport Vuex from 'vuex';\n\nVue.use(Vuex);\n\nexport const store = new Vuex.Store({\n\tstate: {\n\t\t${1:key}: ${2:value}\n\t}\n});",
-      "doc": "Base for Vuex store",
-      "label": "Vuex Store",
+      "content": "export default {\n\tstate: {\n\t\tvalue: 'my value'\n\t},\n\tgetters: {\n\t\tvalue: state => {\n\t\t\treturn state.value;\n\t\t}\n\t},\n\tmutations: {\n\t\tupdateValue(state, payload) {\n\t\t\tstate.value = payload;\n\t\t}\n\t},\n\tactions: {\n\t\tupdateValue({commit}, payload) {\n\t\t\tcommit('updateValue', payload);\n\t\t}\n\t}\n};",
+      "doc": "vuex module",
+      "label": "Vuex Module",
       "matches": {
-        "vstore": true
+        "vmodule": true
       }
     },
     {
@@ -18,27 +18,11 @@
       }
     },
     {
-      "content": "mutations: {\n\t${1:updateValue}(state, ${3:payload}) {\n\t\tstate.${2:value} = ${3:payload};\n\t}\n}",
-      "doc": "vuex mutation",
-      "label": "Vuex Mutation",
+      "content": "import Vue from 'vue';\nimport Vuex from 'vuex';\n\nVue.use(Vuex);\n\nexport const store = new Vuex.Store({\n\tstate: {\n\t\t${1:key}: ${2:value}\n\t}\n});",
+      "doc": "Base for Vuex store",
+      "label": "Vuex Store",
       "matches": {
-        "vmutation": true
-      }
-    },
-    {
-      "content": "export default {\n\tstate: {\n\t\tvalue: 'my value'\n\t},\n\tgetters: {\n\t\tvalue: state => {\n\t\t\treturn state.value;\n\t\t}\n\t},\n\tmutations: {\n\t\tupdateValue(state, payload) {\n\t\t\tstate.value = payload;\n\t\t}\n\t},\n\tactions: {\n\t\tupdateValue({commit}, payload) {\n\t\t\tcommit('updateValue', payload);\n\t\t}\n\t}\n};",
-      "doc": "vuex module",
-      "label": "Vuex Module",
-      "matches": {
-        "vmodule": true
-      }
-    },
-    {
-      "content": "import { store } from './store/index';",
-      "doc": "import vuex store into main.js",
-      "label": "Vue Import Vuex Store",
-      "matches": {
-        "vstore-import": true
+        "vstore": true
       }
     },
     {
@@ -50,11 +34,27 @@
       }
     },
     {
+      "content": "mutations: {\n\t${1:updateValue}(state, ${3:payload}) {\n\t\tstate.${2:value} = ${3:payload};\n\t}\n}",
+      "doc": "vuex mutation",
+      "label": "Vuex Mutation",
+      "matches": {
+        "vmutation": true
+      }
+    },
+    {
       "content": "actions: {\n\t${1:updateValue}({commit}, ${2:payload}) {\n\t\tcommit('${1:updateValue}', ${2:payload});\n\t}\n}",
       "doc": "vuex action",
       "label": "Vuex Action",
       "matches": {
         "vaction": true
+      }
+    },
+    {
+      "content": "import { store } from './store/index';",
+      "doc": "import vuex store into main.js",
+      "label": "Vue Import Vuex Store",
+      "matches": {
+        "vstore-import": true
       }
     }
   ]

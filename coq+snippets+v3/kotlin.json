@@ -4,11 +4,11 @@
   ],
   "snippets": [
     {
-      "content": "finally {\n\t$1\n}",
-      "doc": "Snippet for finally block",
-      "label": "finally",
+      "content": "var ${1:name} = ${2:value}",
+      "doc": "Snippet for a variable",
+      "label": "variable declaration",
       "matches": {
-        "finally": true
+        "var": true
       }
     },
     {
@@ -28,59 +28,11 @@
       }
     },
     {
-      "content": "var ${1:name} = ${2:value}",
+      "content": "val ${1:name} = ${2:value}",
       "doc": "Snippet for a variable",
-      "label": "variable declaration",
+      "label": "variable declaration with val",
       "matches": {
-        "var": true
-      }
-    },
-    {
-      "content": "while (${1:condition}) {\n\t$0\n}",
-      "doc": "Snippet for while expression",
-      "label": "while",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "when (${1:value}) {\n\t${2:branch} -> ${3:branchValue}\n\n\telse -> ${4:defaultValue}\n}",
-      "doc": "Snippet for when expression",
-      "label": "when",
-      "matches": {
-        "when": true
-      }
-    },
-    {
-      "content": "open",
-      "doc": "Snippet for open keyword",
-      "label": "open keyword",
-      "matches": {
-        "open": true
-      }
-    },
-    {
-      "content": "try {\n\t$1\n} catch(${2:e}: ${3:Type}){\n\t$4\n}",
-      "doc": "Snippet for try block",
-      "label": "try...catch",
-      "matches": {
-        "try": true
-      }
-    },
-    {
-      "content": "override",
-      "doc": "Snippet for override keyword",
-      "label": "override keyword",
-      "matches": {
-        "override": true
-      }
-    },
-    {
-      "content": "package ${1:packageName}",
-      "doc": "Snippet for package statement",
-      "label": "package",
-      "matches": {
-        "package": true
+        "val": true
       }
     },
     {
@@ -92,6 +44,46 @@
       }
     },
     {
+      "content": "if (${1:condition}) \n\t${2:value}\nelse\n\t${3:value}",
+      "doc": "Snippet for if...else expression",
+      "label": "if...else",
+      "matches": {
+        "ifelse": true
+      }
+    },
+    {
+      "content": "while (${1:condition}) {\n\t$0\n}",
+      "doc": "Snippet for while expression",
+      "label": "while",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "set(${1:arg}: ${2:type}) {\n\t$0\n}",
+      "doc": "Snippet for set block",
+      "label": "set",
+      "matches": {
+        "set": true
+      }
+    },
+    {
+      "content": "package ${1:packageName}",
+      "doc": "Snippet for package statement",
+      "label": "package",
+      "matches": {
+        "package": true
+      }
+    },
+    {
+      "content": "open",
+      "doc": "Snippet for open keyword",
+      "label": "open keyword",
+      "matches": {
+        "open": true
+      }
+    },
+    {
       "content": "for (${1:item} in ${2:list})\n\t${3:expression}",
       "doc": "Snippet for iterating array with for loop",
       "label": "foreach",
@@ -100,11 +92,11 @@
       }
     },
     {
-      "content": "constructor(${1:arg}: ${2:type}) {\n\t$0\n}",
-      "doc": "Snippet for constructor function",
-      "label": "constructor",
+      "content": "finally {\n\t$1\n}",
+      "doc": "Snippet for finally block",
+      "label": "finally",
       "matches": {
-        "constructor": true
+        "finally": true
       }
     },
     {
@@ -124,11 +116,35 @@
       }
     },
     {
-      "content": "set(${1:arg}: ${2:type}) {\n\t$0\n}",
-      "doc": "Snippet for set block",
-      "label": "set",
+      "content": "try {\n\t$1\n} catch(${2:e}: ${3:Type}){\n\t$4\n}",
+      "doc": "Snippet for try block",
+      "label": "try...catch",
       "matches": {
-        "set": true
+        "try": true
+      }
+    },
+    {
+      "content": "override",
+      "doc": "Snippet for override keyword",
+      "label": "override keyword",
+      "matches": {
+        "override": true
+      }
+    },
+    {
+      "content": "if (${1:condition}) ${2:value}",
+      "doc": "Snippet for if expression",
+      "label": "if",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "when (${1:value}) {\n\t${2:branch} -> ${3:branchValue}\n\n\telse -> ${4:defaultValue}\n}",
+      "doc": "Snippet for when expression",
+      "label": "when",
+      "matches": {
+        "when": true
       }
     },
     {
@@ -148,27 +164,11 @@
       }
     },
     {
-      "content": "if (${1:condition}) \n\t${2:value}\nelse\n\t${3:value}",
-      "doc": "Snippet for if...else expression",
-      "label": "if...else",
+      "content": "constructor(${1:arg}: ${2:type}) {\n\t$0\n}",
+      "doc": "Snippet for constructor function",
+      "label": "constructor",
       "matches": {
-        "ifelse": true
-      }
-    },
-    {
-      "content": "if (${1:condition}) ${2:value}",
-      "doc": "Snippet for if expression",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "val ${1:name} = ${2:value}",
-      "doc": "Snippet for a variable",
-      "label": "variable declaration with val",
-      "matches": {
-        "val": true
+        "constructor": true
       }
     },
     {

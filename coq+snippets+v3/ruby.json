@@ -12,131 +12,11 @@
   ],
   "snippets": [
     {
-      "content": "context '${1:message}' do\n\t$0\nend",
+      "content": "if ${1:test}\n\t$0\nend",
       "doc": "",
-      "label": "Insert context block",
+      "label": "if",
       "matches": {
-        "cont": true
-      }
-    },
-    {
-      "content": "before :${1:each} do\n\t$0\nend",
-      "doc": "",
-      "label": "Insert before block",
-      "matches": {
-        "bef": true
-      }
-    },
-    {
-      "content": "class ${1:ClassName}\n\t$0\nend",
-      "doc": "",
-      "label": "Class definition",
-      "matches": {
-        "class": true
-      }
-    },
-    {
-      "content": "let(:${1:object}) { $0 }",
-      "doc": "",
-      "label": "Insert let",
-      "matches": {
-        "let": true
-      }
-    },
-    {
-      "content": "let!(:${1:object}) { $0 }",
-      "doc": "",
-      "label": "Insert let!",
-      "matches": {
-        "let!": true
-      }
-    },
-    {
-      "content": "if ${1:test}\n\t$2\nelsif ${3:test}\n\t$0\nend",
-      "doc": "",
-      "label": "if elsif",
-      "matches": {
-        "ifei": true
-      }
-    },
-    {
-      "content": "subject(:${1:name}) { $0 }",
-      "doc": "",
-      "label": "Insert subject definition",
-      "matches": {
-        "subj": true
-      }
-    },
-    {
-      "content": "if ${1:test}\n\t$2\nelsif ${3:test}\n\t$4\nelse\n\t$0\nend",
-      "doc": "",
-      "label": "if elsif else",
-      "matches": {
-        "ifee": true
-      }
-    },
-    {
-      "content": "expect(${1:object}).to ${0}",
-      "doc": "",
-      "label": "Insert expect",
-      "matches": {
-        "exp": true
-      }
-    },
-    {
-      "content": "expect { ${1:object} }.to ${0}",
-      "doc": "",
-      "label": "Insert expect with block",
-      "matches": {
-        "expb": true
-      }
-    },
-    {
-      "content": "expect { ${1:object} }.to raise_error ${2:StandardError}",
-      "doc": "",
-      "label": "Insert expect with raise_error",
-      "matches": {
-        "experr": true
-      }
-    },
-    {
-      "content": "module ${1:ModuleName}\n\t$0\nend",
-      "doc": "",
-      "label": "Module definition",
-      "matches": {
-        "module": true
-      }
-    },
-    {
-      "content": "allow(${1:object}).to $0",
-      "doc": "",
-      "label": "Insert allow",
-      "matches": {
-        "allow": true
-      }
-    },
-    {
-      "content": "unless ${1:test}\n\t$0\nend",
-      "doc": "",
-      "label": "unless",
-      "matches": {
-        "unless": true
-      }
-    },
-    {
-      "content": "until ${1:test}\n\t$0\nend",
-      "doc": "",
-      "label": "until loop",
-      "matches": {
-        "until": true
-      }
-    },
-    {
-      "content": "def ${1:method_name}\n\t$0\nend",
-      "doc": "",
-      "label": "method definition",
-      "matches": {
-        "def": true
+        "if": true
       }
     },
     {
@@ -148,6 +28,14 @@
       }
     },
     {
+      "content": "if ${1:test}\n\t$2\nelse\n\t$0\nend",
+      "doc": "",
+      "label": "if else",
+      "matches": {
+        "ife": true
+      }
+    },
+    {
       "content": "def initialize(${1:args})\n\t$0\nend",
       "doc": "",
       "label": "initialize method definition",
@@ -156,27 +44,11 @@
       }
     },
     {
-      "content": "for ${1:value} in ${2:enumerable} do\n\t$0\nend",
-      "doc": "",
-      "label": "for loop",
-      "matches": {
-        "for": true
-      }
-    },
-    {
       "content": "def method_missing(meth, *args, &blk)\n\t$0\nend",
       "doc": "",
       "label": "method_missing definition",
       "matches": {
         "defmm": true
-      }
-    },
-    {
-      "content": "while ${1:test}\n\t$0\nend",
-      "doc": "",
-      "label": "while loop",
-      "matches": {
-        "while": true
       }
     },
     {
@@ -204,11 +76,11 @@
       }
     },
     {
-      "content": "case ${1:test}\nwhen $2\n\t$3\nwhen $4\n\t$5\nelse\n\t$6\nend",
+      "content": "->(${1:args}) { $0 }",
       "doc": "",
-      "label": "case",
+      "label": "Insert lambda arrow with arguments",
       "matches": {
-        "case": true
+        "->a": true
       }
     },
     {
@@ -228,11 +100,35 @@
       }
     },
     {
+      "content": "${1:key}: ${2:value}",
+      "doc": "",
+      "label": "Insert key: value",
+      "matches": {
+        ":": true
+      }
+    },
+    {
+      "content": "require 'debug'; debugger",
+      "doc": "",
+      "label": "Insert debug call",
+      "matches": {
+        "debug": true
+      }
+    },
+    {
       "content": "{ |${1:variable}| $2 }",
       "doc": "",
       "label": "Insert inline block with variable",
       "matches": {
         "b": true
+      }
+    },
+    {
+      "content": "require 'pry'; binding.pry",
+      "doc": "",
+      "label": "Insert pry call",
+      "matches": {
+        "pry": true
       }
     },
     {
@@ -244,6 +140,14 @@
       }
     },
     {
+      "content": "binding.irb",
+      "doc": "",
+      "label": "Insert irb call",
+      "matches": {
+        "irb": true
+      }
+    },
+    {
       "content": "# frozen_string_literal: true",
       "doc": "",
       "label": "Insert frozen literal string",
@@ -252,11 +156,19 @@
       }
     },
     {
-      "content": "require '${1}'$0",
+      "content": "binding.break",
       "doc": "",
-      "label": "Insert require",
+      "label": "Insert break call",
       "matches": {
-        "req": true
+        "break": true
+      }
+    },
+    {
+      "content": "RSpec.describe ${1:described_class} do\n\t$0\nend",
+      "doc": "",
+      "label": "Insert RSpec.describe class",
+      "matches": {
+        "rdesc": true
       }
     },
     {
@@ -268,11 +180,19 @@
       }
     },
     {
-      "content": "attr_reader :${0:attr_names}",
+      "content": "describe ${1:described_class} do\n\t$0\nend",
       "doc": "",
-      "label": "Insert attr_reader",
+      "label": "Insert describe class",
       "matches": {
-        "r": true
+        "desc": true
+      }
+    },
+    {
+      "content": "describe '${1:#method}' do\n\t${0:pending 'Not implemented'}\nend",
+      "doc": "",
+      "label": "Insert describe block",
+      "matches": {
+        "descm": true
       }
     },
     {
@@ -284,11 +204,11 @@
       }
     },
     {
-      "content": "attr_accessor :${0:attr_names}",
+      "content": "context '${1:message}' do\n\t$0\nend",
       "doc": "",
-      "label": "Insert attr_accessor",
+      "label": "Insert context block",
       "matches": {
-        "rw": true
+        "cont": true
       }
     },
     {
@@ -300,11 +220,19 @@
       }
     },
     {
-      "content": "each { |${1:e}| $0 }",
+      "content": "let(:${1:object}) { $0 }",
       "doc": "",
-      "label": "Insert each with inline block",
+      "label": "Insert let",
       "matches": {
-        "ea": true
+        "let": true
+      }
+    },
+    {
+      "content": "let!(:${1:object}) { $0 }",
+      "doc": "",
+      "label": "Insert let!",
+      "matches": {
+        "let!": true
       }
     },
     {
@@ -316,6 +244,14 @@
       }
     },
     {
+      "content": "subject(:${1:name}) { $0 }",
+      "doc": "",
+      "label": "Insert subject definition",
+      "matches": {
+        "subj": true
+      }
+    },
+    {
       "content": "each_with_index { |${1:e}, ${2:i}| $0 }",
       "doc": "",
       "label": "Insert each with index inline block",
@@ -324,27 +260,27 @@
       }
     },
     {
-      "content": "it '${1:spec_name}' do\n\t$0\nend",
+      "content": "expect(${1:object}).to ${0}",
       "doc": "",
-      "label": "Insert it block",
+      "label": "Insert expect",
       "matches": {
-        "it": true
+        "exp": true
       }
     },
     {
-      "content": "each_with_index do |${1:e}, ${2:i}|\n\t$0\nend",
+      "content": "expect { ${1:object} }.to ${0}",
       "doc": "",
-      "label": "Insert each with index multiline block",
+      "label": "Insert expect with block",
       "matches": {
-        "eawid": true
+        "expb": true
       }
     },
     {
-      "content": "reduce(${1:init}) { |${2:mem}, ${3:var}| $0 }",
+      "content": "expect { ${1:object} }.to raise_error ${2:StandardError}",
       "doc": "",
-      "label": "Insert reduce inline block",
+      "label": "Insert expect with raise_error",
       "matches": {
-        "red": true
+        "experr": true
       }
     },
     {
@@ -372,54 +308,6 @@
       }
     },
     {
-      "content": "-> { $0 }",
-      "doc": "",
-      "label": "Insert lambda arrow",
-      "matches": {
-        "->": true
-      }
-    },
-    {
-      "content": "->(${1:args}) { $0 }",
-      "doc": "",
-      "label": "Insert lambda arrow with arguments",
-      "matches": {
-        "->a": true
-      }
-    },
-    {
-      "content": "${1:key}: ${2:value}",
-      "doc": "",
-      "label": "Insert key: value",
-      "matches": {
-        ":": true
-      }
-    },
-    {
-      "content": "require 'byebug'; byebug",
-      "doc": "",
-      "label": "Insert byebug call",
-      "matches": {
-        "bye": true
-      }
-    },
-    {
-      "content": "begin\n\t$1\nrescue ${2:StandardError} => ${3:exception}\n\t$4\nensure\n\t$0\nend",
-      "doc": "",
-      "label": "Exception block with ensure",
-      "matches": {
-        "begin ensure": true
-      }
-    },
-    {
-      "content": "require 'debug'; debugger",
-      "doc": "",
-      "label": "Insert debug call",
-      "matches": {
-        "debug": true
-      }
-    },
-    {
       "content": "it_behaves_like '${0:shared examples name}'",
       "doc": "",
       "label": "Insert it_behaves_like",
@@ -428,107 +316,19 @@
       }
     },
     {
-      "content": "require 'pry'; binding.pry",
+      "content": "-> { $0 }",
       "doc": "",
-      "label": "Insert pry call",
+      "label": "Insert lambda arrow",
       "matches": {
-        "pry": true
+        "->": true
       }
     },
     {
-      "content": "begin\n\t$1\nrescue ${2:StandardError} => ${3:exception}\n\t$4\nelse\n\t$5\nensure\n\t$0\nend",
+      "content": "it '${1:spec_name}' do\n\t$0\nend",
       "doc": "",
-      "label": "Exception block with else and ensure",
+      "label": "Insert it block",
       "matches": {
-        "begin else": true
-      }
-    },
-    {
-      "content": "binding.irb",
-      "doc": "",
-      "label": "Insert irb call",
-      "matches": {
-        "irb": true
-      }
-    },
-    {
-      "content": "shared_examples '${0:shared examples name}'",
-      "doc": "",
-      "label": "Insert shared_examples",
-      "matches": {
-        "shared": true
-      }
-    },
-    {
-      "content": "require 'benchmark'\n\nputs Benchmark.measure { ${1:# benchmark code} }",
-      "doc": "",
-      "label": "Ruby Benchmark Measure",
-      "matches": {
-        "benchm": true
-      }
-    },
-    {
-      "content": "binding.break",
-      "doc": "",
-      "label": "Insert break call",
-      "matches": {
-        "break": true
-      }
-    },
-    {
-      "content": "loop do\n\t$0\nend",
-      "doc": "",
-      "label": "forever loop",
-      "matches": {
-        "loop": true
-      }
-    },
-    {
-      "content": "RSpec.describe ${1:described_class} do\n\t$0\nend",
-      "doc": "",
-      "label": "Insert RSpec.describe class",
-      "matches": {
-        "rdesc": true
-      }
-    },
-    {
-      "content": "require 'benchmark'\n\nn = ${1:50000}\nBenchmark.bm do |x|\n  x.report(\"${2:Task 1}\") { n.times { ${3:\"task 1\"} } }\n  x.report(\"${4:Task 2}\") { n.times { ${5:\"task 2\"} } }\nend",
-      "doc": "",
-      "label": "Ruby Benchmark BM",
-      "matches": {
-        "benchbm": true
-      }
-    },
-    {
-      "content": "if ${1:test}\n\t$0\nend",
-      "doc": "",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "describe ${1:described_class} do\n\t$0\nend",
-      "doc": "",
-      "label": "Insert describe class",
-      "matches": {
-        "desc": true
-      }
-    },
-    {
-      "content": "if ${1:test}\n\t$2\nelse\n\t$0\nend",
-      "doc": "",
-      "label": "if else",
-      "matches": {
-        "ife": true
-      }
-    },
-    {
-      "content": "describe '${1:#method}' do\n\t${0:pending 'Not implemented'}\nend",
-      "doc": "",
-      "label": "Insert describe block",
-      "matches": {
-        "descm": true
+        "it": true
       }
     },
     {
@@ -540,11 +340,211 @@
       }
     },
     {
+      "content": "begin\n\t$1\nrescue ${2:StandardError} => ${3:exception}\n\t$4\nensure\n\t$0\nend",
+      "doc": "",
+      "label": "Exception block with ensure",
+      "matches": {
+        "begin ensure": true
+      }
+    },
+    {
+      "content": "for ${1:value} in ${2:enumerable} do\n\t$0\nend",
+      "doc": "",
+      "label": "for loop",
+      "matches": {
+        "for": true
+      }
+    },
+    {
+      "content": "begin\n\t$1\nrescue ${2:StandardError} => ${3:exception}\n\t$4\nelse\n\t$5\nensure\n\t$0\nend",
+      "doc": "",
+      "label": "Exception block with else and ensure",
+      "matches": {
+        "begin else": true
+      }
+    },
+    {
+      "content": "while ${1:test}\n\t$0\nend",
+      "doc": "",
+      "label": "while loop",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "require 'benchmark'\n\nputs Benchmark.measure { ${1:# benchmark code} }",
+      "doc": "",
+      "label": "Ruby Benchmark Measure",
+      "matches": {
+        "benchm": true
+      }
+    },
+    {
+      "content": "require 'benchmark'\n\nn = ${1:50000}\nBenchmark.bm do |x|\n  x.report(\"${2:Task 1}\") { n.times { ${3:\"task 1\"} } }\n  x.report(\"${4:Task 2}\") { n.times { ${5:\"task 2\"} } }\nend",
+      "doc": "",
+      "label": "Ruby Benchmark BM",
+      "matches": {
+        "benchbm": true
+      }
+    },
+    {
       "content": "class ${1:ClassName}\n\tdef initialize(${2:args})\n\t\t$0\n\tend\nend",
       "doc": "",
       "label": "Class definition with initialize",
       "matches": {
         "class init": true
+      }
+    },
+    {
+      "content": "unless ${1:test}\n\t$0\nend",
+      "doc": "",
+      "label": "unless",
+      "matches": {
+        "unless": true
+      }
+    },
+    {
+      "content": "class ${1:ClassName}\n\t$0\nend",
+      "doc": "",
+      "label": "Class definition",
+      "matches": {
+        "class": true
+      }
+    },
+    {
+      "content": "if ${1:test}\n\t$2\nelsif ${3:test}\n\t$0\nend",
+      "doc": "",
+      "label": "if elsif",
+      "matches": {
+        "ifei": true
+      }
+    },
+    {
+      "content": "shared_examples '${0:shared examples name}'",
+      "doc": "",
+      "label": "Insert shared_examples",
+      "matches": {
+        "shared": true
+      }
+    },
+    {
+      "content": "if ${1:test}\n\t$2\nelsif ${3:test}\n\t$4\nelse\n\t$0\nend",
+      "doc": "",
+      "label": "if elsif else",
+      "matches": {
+        "ifee": true
+      }
+    },
+    {
+      "content": "allow(${1:object}).to $0",
+      "doc": "",
+      "label": "Insert allow",
+      "matches": {
+        "allow": true
+      }
+    },
+    {
+      "content": "reduce(${1:init}) { |${2:mem}, ${3:var}| $0 }",
+      "doc": "",
+      "label": "Insert reduce inline block",
+      "matches": {
+        "red": true
+      }
+    },
+    {
+      "content": "def ${1:method_name}\n\t$0\nend",
+      "doc": "",
+      "label": "method definition",
+      "matches": {
+        "def": true
+      }
+    },
+    {
+      "content": "require 'byebug'; byebug",
+      "doc": "",
+      "label": "Insert byebug call",
+      "matches": {
+        "bye": true
+      }
+    },
+    {
+      "content": "each_with_index do |${1:e}, ${2:i}|\n\t$0\nend",
+      "doc": "",
+      "label": "Insert each with index multiline block",
+      "matches": {
+        "eawid": true
+      }
+    },
+    {
+      "content": "case ${1:test}\nwhen $2\n\t$3\nwhen $4\n\t$5\nelse\n\t$6\nend",
+      "doc": "",
+      "label": "case",
+      "matches": {
+        "case": true
+      }
+    },
+    {
+      "content": "loop do\n\t$0\nend",
+      "doc": "",
+      "label": "forever loop",
+      "matches": {
+        "loop": true
+      }
+    },
+    {
+      "content": "each { |${1:e}| $0 }",
+      "doc": "",
+      "label": "Insert each with inline block",
+      "matches": {
+        "ea": true
+      }
+    },
+    {
+      "content": "module ${1:ModuleName}\n\t$0\nend",
+      "doc": "",
+      "label": "Module definition",
+      "matches": {
+        "module": true
+      }
+    },
+    {
+      "content": "attr_accessor :${0:attr_names}",
+      "doc": "",
+      "label": "Insert attr_accessor",
+      "matches": {
+        "rw": true
+      }
+    },
+    {
+      "content": "attr_reader :${0:attr_names}",
+      "doc": "",
+      "label": "Insert attr_reader",
+      "matches": {
+        "r": true
+      }
+    },
+    {
+      "content": "until ${1:test}\n\t$0\nend",
+      "doc": "",
+      "label": "until loop",
+      "matches": {
+        "until": true
+      }
+    },
+    {
+      "content": "require '${1}'$0",
+      "doc": "",
+      "label": "Insert require",
+      "matches": {
+        "req": true
+      }
+    },
+    {
+      "content": "before :${1:each} do\n\t$0\nend",
+      "doc": "",
+      "label": "Insert before block",
+      "matches": {
+        "bef": true
       }
     },
     {

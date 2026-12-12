@@ -2,11 +2,19 @@
   "extends": [],
   "snippets": [
     {
-      "content": "<%= $1 %> $2",
-      "doc": "EJS outputs no value",
-      "label": "EJS Output Value",
+      "content": "<% $1 %> $2",
+      "doc": "EJS No Output",
+      "label": "EJS No Output",
       "matches": {
-        "ejsout": true
+        "ejs": true
+      }
+    },
+    {
+      "content": "<% include $1 %> $2",
+      "doc": "EJS include statement",
+      "label": "EJS Include",
+      "matches": {
+        "ejsinc": true
       }
     },
     {
@@ -50,19 +58,11 @@
       }
     },
     {
-      "content": "<%# $1 %> $2",
-      "doc": "EJS comment tag with no output",
-      "label": "EJS Comment",
+      "content": "<%= $1 %> $2",
+      "doc": "EJS outputs no value",
+      "label": "EJS Output Value",
       "matches": {
-        "ejscom": true
-      }
-    },
-    {
-      "content": "<%% $1 %> $2",
-      "doc": "EJS outputs a literal '<%'",
-      "label": "EJS Literal",
-      "matches": {
-        "ejslit": true
+        "ejsout": true
       }
     },
     {
@@ -74,19 +74,19 @@
       }
     },
     {
-      "content": "<% $1 %> $2",
-      "doc": "EJS No Output",
-      "label": "EJS No Output",
+      "content": "<%% $1 %> $2",
+      "doc": "EJS outputs a literal '<%'",
+      "label": "EJS Literal",
       "matches": {
-        "ejs": true
+        "ejslit": true
       }
     },
     {
-      "content": "<% include $1 %> $2",
-      "doc": "EJS include statement",
-      "label": "EJS Include",
+      "content": "<%# $1 %> $2",
+      "doc": "EJS comment tag with no output",
+      "label": "EJS Comment",
       "matches": {
-        "ejsinc": true
+        "ejscom": true
       }
     }
   ]

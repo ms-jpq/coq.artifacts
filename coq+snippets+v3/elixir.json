@@ -4,11 +4,43 @@
   ],
   "snippets": [
     {
-      "content": "def ${1:name}(), do: $0",
-      "doc": "Define a one-liner function",
-      "label": "df",
+      "content": "test \"${1:name}\" do\n  $0\nend",
+      "doc": "",
+      "label": "test",
       "matches": {
-        "df": true
+        "test": true
+      }
+    },
+    {
+      "content": "@doc \"\"\"\n${1:doc}\n\"\"\"\n@spec ${2:name}(${3:args}) :: ${4:no_return}\ndef $2({5:args}) do\n  $0\nend",
+      "doc": "",
+      "label": "def + doc + spec",
+      "matches": {
+        "defsd": true
+      }
+    },
+    {
+      "content": "@doc ~S\"\"\"\n$0\n\"\"\"",
+      "doc": "",
+      "label": "doc s",
+      "matches": {
+        "docs": true
+      }
+    },
+    {
+      "content": "@doc false",
+      "doc": "",
+      "label": "doc false",
+      "matches": {
+        "docf": true
+      }
+    },
+    {
+      "content": "@moduledoc \"\"\"\n$0\n\"\"\"",
+      "doc": "",
+      "label": "moduledoc",
+      "matches": {
+        "mdoc": true
       }
     },
     {
@@ -28,11 +60,11 @@
       }
     },
     {
-      "content": "defmodule ${1:module} do\n  $0\nend",
-      "doc": "Define a module",
-      "label": "defmodule",
+      "content": "require ${0:Logger}",
+      "doc": "",
+      "label": "require",
       "matches": {
-        "defmo": true
+        "req": true
       }
     },
     {
@@ -44,14 +76,6 @@
       }
     },
     {
-      "content": "defp ${1:name}() do\n  $0\nend",
-      "doc": "Define a private function",
-      "label": "defp",
-      "matches": {
-        "defp": true
-      }
-    },
-    {
       "content": "require IEx; IEx.pry\n$0",
       "doc": "",
       "label": "IEx.pry",
@@ -60,19 +84,11 @@
       }
     },
     {
-      "content": "|> $0",
-      "doc": "",
-      "label": "pipe char",
+      "content": "def ${1:name}(${2:args}), do: $0",
+      "doc": "Define a one-liner function with arguments",
+      "label": "dfa",
       "matches": {
-        "p": true
-      }
-    },
-    {
-      "content": "def ${1:name}(${2:args}) when ${3:guard}, do: $0",
-      "doc": "Define a one-liner function with when guard",
-      "label": "dfw",
-      "matches": {
-        "dfw": true
+        "dfa": true
       }
     },
     {
@@ -84,11 +100,11 @@
       }
     },
     {
-      "content": "IO.puts($0)",
-      "doc": "",
-      "label": "IO.puts",
+      "content": "def ${1:name}(${2:args}) when ${3:guard}, do: $0",
+      "doc": "Define a one-liner function with when guard",
+      "label": "dfw",
       "matches": {
-        "put": true
+        "dfw": true
       }
     },
     {
@@ -100,6 +116,14 @@
       }
     },
     {
+      "content": "IO.puts($0)",
+      "doc": "",
+      "label": "IO.puts",
+      "matches": {
+        "put": true
+      }
+    },
+    {
       "content": "IO.inspect($0)",
       "doc": "",
       "label": "IO.inspect",
@@ -108,35 +132,35 @@
       }
     },
     {
-      "content": "IO.inspect($1, label: \"$0\")",
-      "doc": "",
-      "label": "IO.inspect with label",
+      "content": "def ${1:name}() do\n  $0\nend",
+      "doc": "Define a function",
+      "label": "def",
       "matches": {
-        "insl": true
+        "def": true
       }
     },
     {
-      "content": "cond do\n  $1 -> \n  $0\nend",
-      "doc": "",
-      "label": "cond",
+      "content": "defmodule ${1:module} do\n  $0\nend",
+      "doc": "Define a module",
+      "label": "defmodule",
       "matches": {
-        "cond": true
+        "defmo": true
       }
     },
     {
-      "content": "for ${1:item} <- ${2:items} do\n  $0\nend",
+      "content": "|> Enum.reduce(${1:acc}, fn ${2}, ${3:acc} -> $0 end)",
       "doc": "",
-      "label": "for",
+      "label": "pipe into reduce",
       "matches": {
-        "for": true
+        ">r": true
       }
     },
     {
-      "content": "if ${1:condition}, do: $0",
+      "content": "if ${1:condition} do\n  $0\nend",
       "doc": "",
-      "label": "if .. do:",
+      "label": "if .. do .. end",
       "matches": {
-        "if:": true
+        "if": true
       }
     },
     {
@@ -148,11 +172,35 @@
       }
     },
     {
+      "content": "if ${1:condition}, do: $0",
+      "doc": "",
+      "label": "if .. do:",
+      "matches": {
+        "if:": true
+      }
+    },
+    {
+      "content": "def ${1:name}(${2:args}) do\n  $0\nend",
+      "doc": "Define a function with arguments",
+      "label": "defa",
+      "matches": {
+        "defa": true
+      }
+    },
+    {
       "content": "if ${1:condition} do\n  $2\nelse\n  $0\nend",
       "doc": "",
       "label": "if .. do .. else .. end",
       "matches": {
         "ife": true
+      }
+    },
+    {
+      "content": "defp ${1:name}() do\n  $0\nend",
+      "doc": "Define a private function",
+      "label": "defp",
+      "matches": {
+        "defp": true
       }
     },
     {
@@ -164,19 +212,51 @@
       }
     },
     {
-      "content": "require ${0:Logger}",
-      "doc": "",
-      "label": "require",
+      "content": "defp ${1:name}(${2:args}) do\n  $0\nend",
+      "doc": "Define a private function with arguments",
+      "label": "defpa",
       "matches": {
-        "req": true
+        "defpa": true
       }
     },
     {
-      "content": "test \"${1:name}\" do\n  $0\nend",
+      "content": "~w($0)a",
       "doc": "",
-      "label": "test",
+      "label": "atom list",
       "matches": {
-        "test": true
+        "al": true
+      }
+    },
+    {
+      "content": "def ${1:name}(), do: $0",
+      "doc": "Define a one-liner function",
+      "label": "df",
+      "matches": {
+        "df": true
+      }
+    },
+    {
+      "content": "|> Enum.filter($0)",
+      "doc": "",
+      "label": "pipe into filter",
+      "matches": {
+        ">f": true
+      }
+    },
+    {
+      "content": "|> $0",
+      "doc": "",
+      "label": "pipe char",
+      "matches": {
+        "p": true
+      }
+    },
+    {
+      "content": "do\n  $0\nend",
+      "doc": "",
+      "label": "do",
+      "matches": {
+        "do": true
       }
     },
     {
@@ -196,86 +276,6 @@
       }
     },
     {
-      "content": "@spec ${1:name}(${2:args}) :: ${3:no_return}\ndef $1{4:args} do\n  $0\nend",
-      "doc": "",
-      "label": "def + spec",
-      "matches": {
-        "defs": true
-      }
-    },
-    {
-      "content": "@doc \"\"\"\n${1:doc}\n\"\"\"\n@spec ${2:name}(${3:args}) :: ${4:no_return}\ndef $2{5:args} do\n  $0\nend",
-      "doc": "",
-      "label": "def + doc + spec",
-      "matches": {
-        "defsd": true
-      }
-    },
-    {
-      "content": "~w($0)a",
-      "doc": "",
-      "label": "atom list",
-      "matches": {
-        "al": true
-      }
-    },
-    {
-      "content": "|> Enum.reduce(${1:acc}, fn ${2}, ${3:acc} -> $0 end)",
-      "doc": "",
-      "label": "pipe into reduce",
-      "matches": {
-        ">r": true
-      }
-    },
-    {
-      "content": "|> Enum.filter($0)",
-      "doc": "",
-      "label": "pipe into filter",
-      "matches": {
-        ">f": true
-      }
-    },
-    {
-      "content": "@doc ~S\"\"\"\n$0\n\"\"\"",
-      "doc": "",
-      "label": "doc s",
-      "matches": {
-        "docs": true
-      }
-    },
-    {
-      "content": "do\n  $0\nend",
-      "doc": "",
-      "label": "do",
-      "matches": {
-        "do": true
-      }
-    },
-    {
-      "content": "if ${1:condition} do\n  $0\nend",
-      "doc": "",
-      "label": "if .. do .. end",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "@doc false",
-      "doc": "",
-      "label": "doc false",
-      "matches": {
-        "docf": true
-      }
-    },
-    {
-      "content": "def ${1:name}() do\n  $0\nend",
-      "doc": "Define a function",
-      "label": "def",
-      "matches": {
-        "def": true
-      }
-    },
-    {
       "content": "@doc \"\"\"\n$0\n\"\"\"",
       "doc": "",
       "label": "doc",
@@ -284,11 +284,35 @@
       }
     },
     {
-      "content": "@moduledoc \"\"\"\n$0\n\"\"\"",
+      "content": "IO.inspect($1, label: \"$0\")",
       "doc": "",
-      "label": "moduledoc",
+      "label": "IO.inspect with label",
       "matches": {
-        "mdoc": true
+        "insl": true
+      }
+    },
+    {
+      "content": "for ${1:item} <- ${2:items} do\n  $0\nend",
+      "doc": "",
+      "label": "for",
+      "matches": {
+        "for": true
+      }
+    },
+    {
+      "content": "cond do\n  $1 -> \n  $0\nend",
+      "doc": "",
+      "label": "cond",
+      "matches": {
+        "cond": true
+      }
+    },
+    {
+      "content": "@spec ${1:name}(${2:args}) :: ${3:no_return}\ndef $1(${4:args}) do\n  $0\nend",
+      "doc": "",
+      "label": "def + spec",
+      "matches": {
+        "defs": true
       }
     },
     {

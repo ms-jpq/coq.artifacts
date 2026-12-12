@@ -2,38 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "option \"${1:name}\" \"${2:value}\"\n$0",
-      "doc": "Add option.",
-      "label": "option",
-      "matches": {
-        "option": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} event \"${4:Key}\" \"${5:Value}\"\n$0",
-      "doc": "Add a dated event/variable to track.",
-      "label": "event",
-      "matches": {
-        "event": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} commodity ${4:ISO/Ticker}\n  name: \"${5:FullName}\"\n  asset-class: \"${6|cash,stock|}\"\n$0",
-      "doc": "Add a commodity metadata (optional).",
-      "label": "commoditiy directive",
-      "matches": {
-        "commodity": true
-      }
-    },
-    {
-      "content": "plugin \"${4:PluginName}\" \"${5:ConfigString}\"\n$0",
-      "doc": "Load a plugin.",
-      "label": "plugin",
-      "matches": {
-        "plugin": true
-      }
-    },
-    {
       "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} custom \"${4:TypeName}\" ${5:Value...}\n$0",
       "doc": "Add a custom directive.",
       "label": "custom",
@@ -47,14 +15,6 @@
       "label": "completed transaction directive",
       "matches": {
         "txn*": true
-      }
-    },
-    {
-      "content": "pushtag #${1:TagName}\n$0",
-      "doc": "Push a tag onto the stack.",
-      "label": "pushtag",
-      "matches": {
-        "pushtag": true
       }
     },
     {
@@ -74,11 +34,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} custom \"budget\" ${5:Expenses:} \"${6|daily,weekly,monthly,quaterly,yearly|}\" ${7:Amount}\n$0",
-      "doc": "Add a Fava compatible budget directive.",
-      "label": "budget",
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} event \"${4:Key}\" \"${5:Value}\"\n$0",
+      "doc": "Add a dated event/variable to track.",
+      "label": "event",
       "matches": {
-        "budget": true
+        "event": true
       }
     },
     {
@@ -98,11 +58,11 @@
       }
     },
     {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} pad ${4:AccountTo} ${5:AccountFrom}\n$0",
-      "doc": "Pad balance between two accounts.",
-      "label": "pad",
+      "content": "include \"${4:Filename}\"\n$0",
+      "doc": "Include a beancount file.",
+      "label": "include",
       "matches": {
-        "pad": true
+        "include": true
       }
     },
     {
@@ -114,19 +74,19 @@
       }
     },
     {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} custom \"budget\" ${5:Expenses:} \"${6|daily,weekly,monthly,quaterly,yearly|}\" ${7:Amount}\n$0",
+      "doc": "Add a Fava compatible budget directive.",
+      "label": "budget",
+      "matches": {
+        "budget": true
+      }
+    },
+    {
       "content": "poptag #${1:TagName}\n$0",
       "doc": "Pop a tag from the stack.",
       "label": "poptag",
       "matches": {
         "poptag": true
-      }
-    },
-    {
-      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} close ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|}\n$0",
-      "doc": "Close an account.",
-      "label": "close directive",
-      "matches": {
-        "close": true
       }
     },
     {
@@ -146,11 +106,51 @@
       }
     },
     {
-      "content": "include \"${4:Filename}\"\n$0",
-      "doc": "Include a beancount file.",
-      "label": "include",
+      "content": "pushtag #${1:TagName}\n$0",
+      "doc": "Push a tag onto the stack.",
+      "label": "pushtag",
       "matches": {
-        "include": true
+        "pushtag": true
+      }
+    },
+    {
+      "content": "option \"${1:name}\" \"${2:value}\"\n$0",
+      "doc": "Add option.",
+      "label": "option",
+      "matches": {
+        "option": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} close ${4|Assets:,Liabilities:,Equity:,Income:,Expenses:|}\n$0",
+      "doc": "Close an account.",
+      "label": "close directive",
+      "matches": {
+        "close": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} pad ${4:AccountTo} ${5:AccountFrom}\n$0",
+      "doc": "Pad balance between two accounts.",
+      "label": "pad",
+      "matches": {
+        "pad": true
+      }
+    },
+    {
+      "content": "plugin \"${4:PluginName}\" \"${5:ConfigString}\"\n$0",
+      "doc": "Load a plugin.",
+      "label": "plugin",
+      "matches": {
+        "plugin": true
+      }
+    },
+    {
+      "content": "${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE} commodity ${4:ISO/Ticker}\n  name: \"${5:FullName}\"\n  asset-class: \"${6|cash,stock|}\"\n$0",
+      "doc": "Add a commodity metadata (optional).",
+      "label": "commoditiy directive",
+      "matches": {
+        "commodity": true
       }
     },
     {
