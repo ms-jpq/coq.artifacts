@@ -10,19 +10,19 @@
       }
     },
     {
-      "content": "__import__('ipdb').set_trace()$0",
-      "doc": "Code snippet for ipdb debug",
-      "label": "iPDB set trace",
+      "content": "import rpdb2; rpdb2.start_embedded_debugger('${1:debug_password}')$0",
+      "doc": "",
+      "label": "rPDB set trace",
       "matches": {
-        "ipdb": true
+        "rpdb": true
       }
     },
     {
-      "content": "import debugpy, platform\ndebugpy.listen((platform.node(), ${1:5678}))\nprint(f\"debugpy listening on {platform.node()}:$1\", flush=True)\ndebugpy.wait_for_client()$0",
-      "doc": "Code snippet for debugpy remote attach",
-      "label": "debugpy remote attach",
+      "content": "__import__('pdb').set_trace()$0",
+      "doc": "Code snippet for pdb debug",
+      "label": "PDB set trace",
       "matches": {
-        "debugpy": true
+        "pdb": true
       }
     },
     {
@@ -42,19 +42,19 @@
       }
     },
     {
-      "content": "import rpdb2; rpdb2.start_embedded_debugger('${1:debug_password}')$0",
-      "doc": "",
-      "label": "rPDB set trace",
+      "content": "__import__('ipdb').set_trace()$0",
+      "doc": "Code snippet for ipdb debug",
+      "label": "iPDB set trace",
       "matches": {
-        "rpdb": true
+        "ipdb": true
       }
     },
     {
-      "content": "__import__('pdb').set_trace()$0",
-      "doc": "Code snippet for pdb debug",
-      "label": "PDB set trace",
+      "content": "import debugpy, platform\ndebugpy.listen((platform.node(), ${1:5678}))\nprint(f\"debugpy listening on {platform.node()}:$1\", flush=True)\ndebugpy.wait_for_client()$0",
+      "doc": "Code snippet for debugpy remote attach",
+      "label": "debugpy remote attach",
       "matches": {
-        "pdb": true
+        "debugpy": true
       }
     },
     {

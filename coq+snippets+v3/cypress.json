@@ -2,14 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "cy.route('${1:METHOD}', '${2:url}', ${3:response});",
-      "doc": "Use cy.route() to manage the behavior of network requests.",
-      "label": "cypress-route",
-      "matches": {
-        "cypress route": true
-      }
-    },
-    {
       "content": "cy.scrollTo(${1:x}, ${2:y});",
       "doc": "Scroll to a position defined by the distance in pixels from window/element’s x and y or percentage of the window/element’s width and height.",
       "label": "cypress-scroll-to-coordinates",
@@ -34,11 +26,11 @@
       }
     },
     {
-      "content": "cy.wait(${1:time});",
-      "doc": "Wait for a number of milliseconds or wait for an aliased resource to resolve before moving on to the next command.",
-      "label": "cypress-wait",
+      "content": "cy.clearCookies();",
+      "doc": "Clear all browser cookies for current domain and subdomain.",
+      "label": "cypress-cookies-clear-all",
       "matches": {
-        "cypress wait": true
+        "cypress cookies clear all": true
       }
     },
     {
@@ -50,27 +42,19 @@
       }
     },
     {
+      "content": "cy.request({\n\tmethod: '${1:METHOD}',\n\turl: '${2:url}',\n\tbody: ${3:body}\n});",
+      "doc": "Make an HTTP request.",
+      "label": "cypress-request",
+      "matches": {
+        "cypress request": true
+      }
+    },
+    {
       "content": "cy.get('${1:selector}');",
       "doc": "Get one or more DOM elements by selector or alias",
       "label": "cypress-get",
       "matches": {
         "cypress get": true
-      }
-    },
-    {
-      "content": "cy.visit('${1:url}');",
-      "doc": "Visit a remote URL",
-      "label": "cypress-visit",
-      "matches": {
-        "cypress visit": true
-      }
-    },
-    {
-      "content": "cy.clearCookies();",
-      "doc": "Clear all browser cookies for current domain and subdomain.",
-      "label": "cypress-cookies-clear-all",
-      "matches": {
-        "cypress cookies clear all": true
       }
     },
     {
@@ -82,6 +66,14 @@
       }
     },
     {
+      "content": "cy.wait(${1:time});",
+      "doc": "Wait for a number of milliseconds or wait for an aliased resource to resolve before moving on to the next command.",
+      "label": "cypress-wait",
+      "matches": {
+        "cypress wait": true
+      }
+    },
+    {
       "content": "cy.go('${1:direction}');",
       "doc": "Navigate back or forward to the previous or next URL in the browser’s history.",
       "label": "cypress-go",
@@ -90,19 +82,27 @@
       }
     },
     {
+      "content": "cy.visit('${1:url}');",
+      "doc": "Visit a remote URL",
+      "label": "cypress-visit",
+      "matches": {
+        "cypress visit": true
+      }
+    },
+    {
+      "content": "cy.route('${1:METHOD}', '${2:url}', ${3:response});",
+      "doc": "Use cy.route() to manage the behavior of network requests.",
+      "label": "cypress-route",
+      "matches": {
+        "cypress route": true
+      }
+    },
+    {
       "content": "cy.getCookies();",
       "doc": "Get all of the browser cookies.",
       "label": "cypress-cookies-get-all",
       "matches": {
         "cypress cookies get all": true
-      }
-    },
-    {
-      "content": "cy.request({\n\tmethod: '${1:METHOD}',\n\turl: '${2:url}',\n\tbody: ${3:body}\n});",
-      "doc": "Make an HTTP request.",
-      "label": "cypress-request",
-      "matches": {
-        "cypress request": true
       }
     }
   ]

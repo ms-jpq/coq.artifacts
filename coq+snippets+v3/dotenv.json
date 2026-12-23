@@ -2,6 +2,14 @@
   "extends": [],
   "snippets": [
     {
+      "content": "require('dotenv').config()",
+      "doc": "As early as possible in your application, require and configure dotenv.",
+      "label": "dotenv-require",
+      "matches": {
+        "dotenv require": true
+      }
+    },
+    {
       "content": "require('dotenv').config({ debug: ${1|true,false|} })",
       "doc": "You may turn on logging to help debug why certain keys or values are not being set as you expect.",
       "label": "dotenv-debug",
@@ -15,14 +23,6 @@
       "label": "dotenv-encoding",
       "matches": {
         "dotenv encoding": true
-      }
-    },
-    {
-      "content": "require('dotenv').config()",
-      "doc": "As early as possible in your application, require and configure dotenv.",
-      "label": "dotenv-require",
-      "matches": {
-        "dotenv require": true
       }
     },
     {

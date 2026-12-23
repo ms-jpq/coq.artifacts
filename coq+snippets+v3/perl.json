@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "for (my \\$${1:loop var} = 0; \\$$1 < ${2:count}; \\$$1++) {\n\t${3:body}\n}",
+      "content": "if ( ${1:condition} ) {\n\t${2:body}\n} else {\n\t${3:body}\n}",
       "doc": "",
-      "label": "for loop",
+      "label": "if else statement",
       "matches": {
-        "for": true
+        "ife": true
       }
     },
     {
@@ -18,11 +18,19 @@
       }
     },
     {
-      "content": "mkdir \"${1:dir}\" or die \"Cannot create directory '$1': \\$!\";",
+      "content": "unless ( ${1:condition} ) {\n\t${2:body}\n}",
       "doc": "",
-      "label": "create a directory",
+      "label": "unless",
       "matches": {
-        "mkdir": true
+        "unless": true
+      }
+    },
+    {
+      "content": "for (my \\$${1:loop var} = 0; \\$$1 < ${2:count}; \\$$1++) {\n\t${3:body}\n}",
+      "doc": "",
+      "label": "for loop",
+      "matches": {
+        "for": true
       }
     },
     {
@@ -34,11 +42,11 @@
       }
     },
     {
-      "content": "my @${1:array var} = split(/${2:delimiter pattern}/, \"${3:string}\");",
+      "content": "mkdir \"${1:dir}\" or die \"Cannot create directory '$1': \\$!\";",
       "doc": "",
-      "label": "split a string",
+      "label": "create a directory",
       "matches": {
-        "split": true
+        "mkdir": true
       }
     },
     {
@@ -50,19 +58,27 @@
       }
     },
     {
+      "content": "my @${1:array var} = split(/${2:delimiter pattern}/, \"${3:string}\");",
+      "doc": "",
+      "label": "split a string",
+      "matches": {
+        "split": true
+      }
+    },
+    {
+      "content": "do {\n\t${2:body}\n} while ( ${1:condition} );",
+      "doc": "",
+      "label": "do while Loop",
+      "matches": {
+        "dowhile": true
+      }
+    },
+    {
       "content": "my \\$${1:string var} = join('${2:delimiter pattern}', @${3:array_var});",
       "doc": "",
       "label": "join array",
       "matches": {
         "join": true
-      }
-    },
-    {
-      "content": "if ( ${1:condition} ) {\n\t${2:body}\n}",
-      "doc": "",
-      "label": "if statement",
-      "matches": {
-        "if": true
       }
     },
     {
@@ -82,14 +98,6 @@
       }
     },
     {
-      "content": "################################################################################\n#\n# Author:      ${1:Author}\n# Date:        ${CURRENT_MONTH}/${CURRENT_DATE}/${CURRENT_YEAR}\n# Description: ${2:Description}\n#\n# Arguments:\n# * ${3:argument_name} - ${4:description}\n#\n################################################################################",
-      "doc": "",
-      "label": "Comment block for subroutine",
-      "matches": {
-        "documentation": true
-      }
-    },
-    {
       "content": "use Try::Tiny;\n\ntry {\n\t${1:body}\n} catch {\n\tmy \\$catch_error = shift;\n\tprint \"Error: \\$catch_error\\n\";\n} finally {\n\tif (@_) {\n\t\tprint \"The try block died with error: @_\\n\"\n\t} else {\n\t\tprint \"The try ran successfully.\\n\"\n\t}\n};",
       "doc": "",
       "label": "try catch block",
@@ -98,43 +106,11 @@
       }
     },
     {
-      "content": "if ( ${1:condition} ) {\n\t${2:body}\n} else {\n\t${3:body}\n}",
+      "content": "################################################################################\n#\n# Author:      ${1:Author}\n# Date:        ${CURRENT_MONTH}/${CURRENT_DATE}/${CURRENT_YEAR}\n# Description: ${2:Description}\n#\n# Arguments:\n# * ${3:argument_name} - ${4:description}\n#\n################################################################################",
       "doc": "",
-      "label": "if else statement",
+      "label": "Comment block for subroutine",
       "matches": {
-        "ife": true
-      }
-    },
-    {
-      "content": "else {\n\t${1:body}\n}",
-      "doc": "",
-      "label": "else statement",
-      "matches": {
-        "else": true
-      }
-    },
-    {
-      "content": "unless ( ${1:condition} ) {\n\t${2:body}\n}",
-      "doc": "",
-      "label": "unless",
-      "matches": {
-        "unless": true
-      }
-    },
-    {
-      "content": "open(my \\$${1:fh}, '>', \"${2:file name}\") or die \"Cannot open file '$2' for writing: \\$!\";",
-      "doc": "",
-      "label": "open file to write",
-      "matches": {
-        "openw": true
-      }
-    },
-    {
-      "content": "print \"$1\\n\";",
-      "doc": "",
-      "label": "print statement",
-      "matches": {
-        "print": true
+        "documentation": true
       }
     },
     {
@@ -146,11 +122,19 @@
       }
     },
     {
-      "content": "print \\$${1:fh} \"${2:string}\\n\";",
+      "content": "print \"$1\\n\";",
       "doc": "",
-      "label": "print to file",
+      "label": "print statement",
       "matches": {
-        "file print": true
+        "print": true
+      }
+    },
+    {
+      "content": "open(my \\$${1:fh}, '<', \"${2:file name}\") or die \"Cannot open file '$2' for reading: \\$!\";",
+      "doc": "",
+      "label": "open file to read",
+      "matches": {
+        "openr": true
       }
     },
     {
@@ -170,7 +154,23 @@
       }
     },
     {
-      "content": "if ( ${1:condition} ) {\n\t${2:body}\n} elsif ( ${3:condition} ) {\n\t${3:body}\n}",
+      "content": "open(my \\$${1:fh}, '>', \"${2:file name}\") or die \"Cannot open file '$2' for writing: \\$!\";",
+      "doc": "",
+      "label": "open file to write",
+      "matches": {
+        "openw": true
+      }
+    },
+    {
+      "content": "if ( ${1:condition} ) {\n\t${2:body}\n}",
+      "doc": "",
+      "label": "if statement",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "if ( ${1:condition} ) {\n\t${2:body}\n} elsif ( ${3:condition} ) {\n\t${4:body}\n}",
       "doc": "",
       "label": "if else if statement",
       "matches": {
@@ -178,19 +178,19 @@
       }
     },
     {
-      "content": "do {\n\t${2:body}\n} while ( ${1:condition} );",
+      "content": "print \\$${1:fh} \"${2:string}\\n\";",
       "doc": "",
-      "label": "do while Loop",
+      "label": "print to file",
       "matches": {
-        "dowhile": true
+        "file print": true
       }
     },
     {
-      "content": "open(my \\$${1:fh}, '<', \"${2:file name}\") or die \"Cannot open file '$2' for reading: \\$!\";",
+      "content": "else {\n\t${1:body}\n}",
       "doc": "",
-      "label": "open file to read",
+      "label": "else statement",
       "matches": {
-        "openr": true
+        "else": true
       }
     },
     {

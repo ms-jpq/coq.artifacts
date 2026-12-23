@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "<NuxtErrorBoundary>\n</NuxtErrorBoundary>",
-      "doc": "The <NuxtErrorBoundary> component handles client-side errors happening in its default slot, using Vue's onErrorCaptured hook.",
-      "label": "NuxtErrorBoundary",
+      "content": "<NuxtLink to=\"$1\">$0</NuxtLink>",
+      "doc": "Nuxt provides <NuxtLink> component to handle any kind of links within your application.",
+      "label": "NuxtLink",
       "matches": {
-        "NuxtErrorBoundary": true
+        "NuxtLink": true
       }
     },
     {
@@ -15,14 +15,6 @@
       "label": "NuxtWelcome",
       "matches": {
         "NuxtWelcome": true
-      }
-    },
-    {
-      "content": "<NuxtLink to=\"$1\">$0</NuxtLink>",
-      "doc": "Nuxt provides <NuxtLink> component to handle any kind of links within your application.",
-      "label": "NuxtLink",
-      "matches": {
-        "NuxtLink": true
       }
     },
     {
@@ -55,6 +47,14 @@
       "label": "ClientOnly",
       "matches": {
         "ClientOnly": true
+      }
+    },
+    {
+      "content": "<NuxtErrorBoundary>\n</NuxtErrorBoundary>",
+      "doc": "The <NuxtErrorBoundary> component handles client-side errors happening in its default slot, using Vue's onErrorCaptured hook.",
+      "label": "NuxtErrorBoundary",
+      "matches": {
+        "NuxtErrorBoundary": true
       }
     }
   ]

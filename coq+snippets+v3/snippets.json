@@ -2,27 +2,51 @@
   "extends": [],
   "snippets": [
     {
-      "content": "@for (\\$i = ${1:0}; \\$i < ${2:\\$count}; \\$i++)\n    $3\n@endfor",
-      "doc": "@for block",
-      "label": "For-block",
+      "content": "@section('$1')\n    $2\n@show",
+      "doc": "content section show",
+      "label": "Content Section Show",
       "matches": {
-        "b:for": true
+        "b:section-show": true
       }
     },
     {
-      "content": "@includeIf('${1:view.name}'${2:, ['some' => 'data']})",
-      "doc": "include a view that may or may not be present, you should use the @includeIf directive",
-      "label": "includeIf",
+      "content": "@dd($1)",
+      "doc": "dump and die",
+      "label": "dd",
       "matches": {
-        "b:includeIf": true
+        "b:dd": true
       }
     },
     {
-      "content": "@foreach (${1:\\$collection} as ${2:\\$item})\n    $3\n@endforeach",
-      "doc": "@foreach block",
-      "label": "Foreach-block",
+      "content": "@method($1)",
+      "doc": "form method field",
+      "label": "method",
       "matches": {
-        "b:foreach": true
+        "b:method": true
+      }
+    },
+    {
+      "content": "@include('${1:name}')",
+      "doc": "include view",
+      "label": "Include view",
+      "matches": {
+        "b:include": true
+      }
+    },
+    {
+      "content": "@checked(${1:true})",
+      "doc": "This directive will echo checked if the provided condition evaluates to true (Laravel 9.x)",
+      "label": "checked",
+      "matches": {
+        "b:checked": true
+      }
+    },
+    {
+      "content": "@if ($1)\n    $2\n@endif",
+      "doc": "@if block",
+      "label": "If-block",
+      "matches": {
+        "b:if": true
       }
     },
     {
@@ -34,11 +58,19 @@
       }
     },
     {
-      "content": "@forelse (${1:\\$collection} as ${2:\\$item})\n    $3\n@empty\n    $4\n@endforelse",
-      "doc": "@forelse block",
-      "label": "forelse-block",
+      "content": "@isset(${1:\\$record})\n    $2\n@endisset",
+      "doc": "isset",
+      "label": "isset",
       "matches": {
-        "b:forelse": true
+        "b:isset": true
+      }
+    },
+    {
+      "content": "@if ($1)\n    $2\n@else\n    $3\n@endif",
+      "doc": "if-else block",
+      "label": "If-else-block",
+      "matches": {
+        "b:if-else": true
       }
     },
     {
@@ -50,35 +82,11 @@
       }
     },
     {
-      "content": "@isset(${1:\\$record})\n    $2\n@endisset",
-      "doc": "isset",
-      "label": "isset",
+      "content": "@hasSection ('${1:name}')\n    $2\n@else\n    $3\n@endif",
+      "doc": "@hasSection condition",
+      "label": "Has Section",
       "matches": {
-        "b:isset": true
-      }
-    },
-    {
-      "content": "@while ($1)\n    $2\n@endwhile",
-      "doc": "@while block",
-      "label": "while-block",
-      "matches": {
-        "b:while": true
-      }
-    },
-    {
-      "content": "@lang('${1:messages.welcome}')",
-      "doc": "lang",
-      "label": "lang",
-      "matches": {
-        "b:lang": true
-      }
-    },
-    {
-      "content": "@each('${1:view.name}', ${2:\\$collection}, '${3:variable}', '${4:view.empty}')",
-      "doc": "@each loop",
-      "label": "each loop",
-      "matches": {
-        "b:each": true
+        "b:has-section": true
       }
     },
     {
@@ -90,35 +98,35 @@
       }
     },
     {
-      "content": "@selected(${1:true})",
-      "doc": "The @selected directive may be used to indicate if a given select option should be \"selected\" (Laravel 9.x)",
-      "label": "selected",
+      "content": "@unless ($1)\n    $2\n@endunless",
+      "doc": "@unless block",
+      "label": "Unless-block",
       "matches": {
-        "b:selected": true
+        "b:unless": true
       }
     },
     {
-      "content": "@disabled(${1:true})",
-      "doc": "The @disabled directive may be used to indicate if a given element should be \"disabled\" (Laravel 9.x)",
-      "label": "disabled",
+      "content": "@auth\n    $1\n@endauth",
+      "doc": "auth",
+      "label": "auth",
       "matches": {
-        "b:disabled": true
+        "b:auth": true
       }
     },
     {
-      "content": "{!! ${1:\\$html_data} !!}",
-      "doc": "echo unescaped data (allow html outputs)",
-      "label": "blade echo-unescaped-data",
+      "content": "@for (\\$i = ${1:0}; \\$i < ${2:\\$count}; \\$i++)\n    $3\n@endfor",
+      "doc": "@for block",
+      "label": "For-block",
       "matches": {
-        "b:echo-html": true
+        "b:for": true
       }
     },
     {
-      "content": "@style($1)",
-      "doc": "The @style directive may be used to conditionally add inline CSS styles to an HTML element (Laravel 9.x)",
-      "label": "style",
+      "content": "@guest\n    $1\n@endguest",
+      "doc": "guest",
+      "label": "guest",
       "matches": {
-        "b:style": true
+        "b:guest": true
       }
     },
     {
@@ -130,6 +138,94 @@
       }
     },
     {
+      "content": "@foreach (${1:\\$collection} as ${2:\\$item})\n    $3\n@endforeach",
+      "doc": "@foreach block",
+      "label": "Foreach-block",
+      "matches": {
+        "b:foreach": true
+      }
+    },
+    {
+      "content": "@forelse (${1:\\$collection} as ${2:\\$item})\n    $3\n@empty\n    $4\n@endforelse",
+      "doc": "@forelse block",
+      "label": "forelse-block",
+      "matches": {
+        "b:forelse": true
+      }
+    },
+    {
+      "content": "@component('$1')\n    $2\n@endcomponent",
+      "doc": "component",
+      "label": "component",
+      "matches": {
+        "b:component": true
+      }
+    },
+    {
+      "content": "@includeFirst(['${1:view.name}', '${2:variable}'], [${3:'some' => 'data'}])",
+      "doc": "includeFirst",
+      "label": "includeFirst",
+      "matches": {
+        "b:includeFirst": true
+      }
+    },
+    {
+      "content": "@while ($1)\n    $2\n@endwhile",
+      "doc": "@while block",
+      "label": "while-block",
+      "matches": {
+        "b:while": true
+      }
+    },
+    {
+      "content": "@each('${1:view.name}', ${2:\\$collection}, '${3:variable}', '${4:view.empty}')",
+      "doc": "@each loop",
+      "label": "each loop",
+      "matches": {
+        "b:each": true
+      }
+    },
+    {
+      "content": "{{-- ${1:comment} --}}",
+      "doc": "comment block",
+      "label": "blade comment",
+      "matches": {
+        "b:comment": true
+      }
+    },
+    {
+      "content": "{{ ${1:\\$data} }}",
+      "doc": "echo data",
+      "label": "blade echo-data",
+      "matches": {
+        "b:echo": true
+      }
+    },
+    {
+      "content": "@csrf",
+      "doc": "form csrf field",
+      "label": "csrf",
+      "matches": {
+        "b:csrf": true
+      }
+    },
+    {
+      "content": "{!! ${1:\\$html_data} !!}",
+      "doc": "echo unescaped data (allow html outputs)",
+      "label": "blade echo-unescaped-data",
+      "matches": {
+        "b:echo-html": true
+      }
+    },
+    {
+      "content": "@prepend('${1:scripts}')\n    $2\n@prepend",
+      "doc": "prepend content to a stack",
+      "label": "prepend",
+      "matches": {
+        "b:prepend": true
+      }
+    },
+    {
       "content": "@{{ ${1:variable} }}",
       "doc": "echo untouched data (allow javascript expression)",
       "label": "blade echo-untouch",
@@ -138,11 +234,11 @@
       }
     },
     {
-      "content": "@required(${1:true})",
-      "doc": "The @required directive may be used to indicate if a given element should be \"required\" (Laravel 9.x)",
-      "label": "required",
+      "content": "@js(${1:\\$data})",
+      "doc": "This directive is useful to properly escape JSON within HTML quotes",
+      "label": "js",
       "matches": {
-        "b:required": true
+        "b:js": true
       }
     },
     {
@@ -154,11 +250,19 @@
       }
     },
     {
-      "content": "@pushOnce('${1:scripts}')\n    $2\n@endPushOnce",
-      "doc": "Combine @once and @push for convenience (Laravel 9.x)",
-      "label": "pushOnce",
+      "content": "@style($1)",
+      "doc": "The @style directive may be used to conditionally add inline CSS styles to an HTML element (Laravel 9.x)",
+      "label": "style",
       "matches": {
-        "b:pushOnce": true
+        "b:style": true
+      }
+    },
+    {
+      "content": "@env('${1:staging}')\n    $2\n@endenv",
+      "doc": "env",
+      "label": "env",
+      "matches": {
+        "b:env": true
       }
     },
     {
@@ -178,6 +282,14 @@
       }
     },
     {
+      "content": "@selected(${1:true})",
+      "doc": "The @selected directive may be used to indicate if a given select option should be \"selected\" (Laravel 9.x)",
+      "label": "selected",
+      "matches": {
+        "b:selected": true
+      }
+    },
+    {
       "content": "@inject('${1:name}', '${2:class}')",
       "doc": "@inject Service",
       "label": "inject service",
@@ -186,11 +298,11 @@
       }
     },
     {
-      "content": "@includeUnless(${1:\\$boolean}, '${2:view.name}', [${3:'some' => 'data'}])",
-      "doc": "includeUnless",
-      "label": "includeUnless",
+      "content": "@disabled(${1:true})",
+      "doc": "The @disabled directive may be used to indicate if a given element should be \"disabled\" (Laravel 9.x)",
+      "label": "disabled",
       "matches": {
-        "b:includeUnless": true
+        "b:disabled": true
       }
     },
     {
@@ -202,14 +314,6 @@
       }
     },
     {
-      "content": "@readonly(${1:true})",
-      "doc": "The @readonly directive may be used to indicate if a given element should be \"readonly\" (Laravel 9.x)",
-      "label": "readonly",
-      "matches": {
-        "b:readonly": true
-      }
-    },
-    {
       "content": "@can('${1:update}', ${2:\\$post})\n    $3\n@elsecan('create', App\\Models\\\\${4:Post}::class)\n    $5\n@endcan",
       "doc": "display a portion of the page only if the user is authorized to perform a given action.",
       "label": "can-elsecan",
@@ -218,35 +322,19 @@
       }
     },
     {
-      "content": "@once\n    $1\n@endonce",
-      "doc": "define a portion of template that will only be evaluated once per rendering cycle",
-      "label": "once",
+      "content": "@required(${1:true})",
+      "doc": "The @required directive may be used to indicate if a given element should be \"required\" (Laravel 9.x)",
+      "label": "required",
       "matches": {
-        "b:once": true
+        "b:required": true
       }
     },
     {
-      "content": "@production\n    $1\n@endproduction",
-      "doc": "production",
-      "label": "production",
+      "content": "@pushOnce('${1:scripts}')\n    $2\n@endPushOnce",
+      "doc": "Combine @once and @push for convenience (Laravel 9.x)",
+      "label": "pushOnce",
       "matches": {
-        "b:production": true
-      }
-    },
-    {
-      "content": "@canany(['update', 'view', 'delete'], ${1:\\$post})\n    $2\n@endcanany",
-      "doc": "display a portion of the page only if the user is authorized to perform a given action.",
-      "label": "canany",
-      "matches": {
-        "b:canany": true
-      }
-    },
-    {
-      "content": "@canany(['update', 'view', 'delete'], ${1:\\$post})\n    $2\n@elsecanany(['create'], App\\Models\\\\${3:Post}::class)\n    $4\n@endcanany",
-      "doc": "display a portion of the page only if the user is authorized to perform a given action.",
-      "label": "canany-elsecanany",
-      "matches": {
-        "b:canany-elsecanany": true
+        "b:pushOnce": true
       }
     },
     {
@@ -258,11 +346,11 @@
       }
     },
     {
-      "content": "@dump($1)",
-      "doc": "dump",
-      "label": "dump",
+      "content": "\\$loop->${1:first}",
+      "doc": "$loop->(index|remaining|count|first|last|depth|parent)",
+      "label": "loop",
       "matches": {
-        "b:dump": true
+        "b:loop": true
       }
     },
     {
@@ -274,75 +362,11 @@
       }
     },
     {
-      "content": "@props(['${1:propName}'])",
-      "doc": "Blade component data properties",
-      "label": "props",
+      "content": "@readonly(${1:true})",
+      "doc": "The @readonly directive may be used to indicate if a given element should be \"readonly\" (Laravel 9.x)",
+      "label": "readonly",
       "matches": {
-        "b:props": true
-      }
-    },
-    {
-      "content": "@if (\\$loop->first)\n    ${1:{{-- This is the first iteration --\\}\\}}\n@endif",
-      "doc": "$loop->first",
-      "label": "loop first",
-      "matches": {
-        "b:loop-first": true
-      }
-    },
-    {
-      "content": "@js(${1:\\$data})",
-      "doc": "This directive is useful to properly escape JSON within HTML quotes",
-      "label": "js",
-      "matches": {
-        "b:js": true
-      }
-    },
-    {
-      "content": "@dd($1)",
-      "doc": "dump and die",
-      "label": "dd",
-      "matches": {
-        "b:dd": true
-      }
-    },
-    {
-      "content": "@yield('${1:name}')",
-      "doc": "yield content section",
-      "label": "Yield content",
-      "matches": {
-        "b:yield": true
-      }
-    },
-    {
-      "content": "@if (\\$loop->last)\n    ${1:{{-- This is the last iteration --\\}\\}}\n@endif",
-      "doc": "$loop->last",
-      "label": "loop last",
-      "matches": {
-        "b:loop-last": true
-      }
-    },
-    {
-      "content": "@section('${1:name}')\n    $2\n@endsection",
-      "doc": "content section",
-      "label": "Content Section",
-      "matches": {
-        "b:section": true
-      }
-    },
-    {
-      "content": "@prepend('${1:scripts}')\n    $2\n@prepend",
-      "doc": "prepend content to a stack",
-      "label": "prepend",
-      "matches": {
-        "b:prepend": true
-      }
-    },
-    {
-      "content": "@section('$1')\n    $2\n@show",
-      "doc": "content section show",
-      "label": "Content Section Show",
-      "matches": {
-        "b:section-show": true
+        "b:readonly": true
       }
     },
     {
@@ -354,11 +378,43 @@
       }
     },
     {
+      "content": "@lang('${1:messages.welcome}')",
+      "doc": "lang",
+      "label": "lang",
+      "matches": {
+        "b:lang": true
+      }
+    },
+    {
       "content": "@aware(['${1:propName}'])",
       "doc": "Accessing data from a parent component (Laravel 8.64)",
       "label": "aware",
       "matches": {
         "b:aware": true
+      }
+    },
+    {
+      "content": "@yield('${1:name}')",
+      "doc": "yield content section",
+      "label": "Yield content",
+      "matches": {
+        "b:yield": true
+      }
+    },
+    {
+      "content": "@includeIf('${1:view.name}'${2:, ['some' => 'data']})",
+      "doc": "include a view that may or may not be present, you should use the @includeIf directive",
+      "label": "includeIf",
+      "matches": {
+        "b:includeIf": true
+      }
+    },
+    {
+      "content": "@if (\\$loop->first)\n    ${1:{{-- This is the first iteration --\\}\\}}\n@endif",
+      "doc": "$loop->first",
+      "label": "loop first",
+      "matches": {
+        "b:loop-first": true
       }
     },
     {
@@ -370,59 +426,35 @@
       }
     },
     {
-      "content": "@include('${1:name}')",
-      "doc": "include view",
-      "label": "Include view",
+      "content": "@canany(['update', 'view', 'delete'], ${1:\\$post})\n    $2\n@elsecanany(['create'], App\\Models\\\\${3:Post}::class)\n    $4\n@endcanany",
+      "doc": "display a portion of the page only if the user is authorized to perform a given action.",
+      "label": "canany-elsecanany",
       "matches": {
-        "b:include": true
+        "b:canany-elsecanany": true
       }
     },
     {
-      "content": "{{-- ${1:comment} --}}",
-      "doc": "comment block",
-      "label": "blade comment",
+      "content": "@dump($1)",
+      "doc": "dump",
+      "label": "dump",
       "matches": {
-        "b:comment": true
+        "b:dump": true
       }
     },
     {
-      "content": "@env('${1:staging}')\n    $2\n@endenv",
-      "doc": "env",
-      "label": "env",
+      "content": "@includeUnless(${1:\\$boolean}, '${2:view.name}', [${3:'some' => 'data'}])",
+      "doc": "includeUnless",
+      "label": "includeUnless",
       "matches": {
-        "b:env": true
+        "b:includeUnless": true
       }
     },
     {
-      "content": "@if ($1)\n    $2\n@endif",
-      "doc": "@if block",
-      "label": "If-block",
+      "content": "@if (\\$loop->last)\n    ${1:{{-- This is the last iteration --\\}\\}}\n@endif",
+      "doc": "$loop->last",
+      "label": "loop last",
       "matches": {
-        "b:if": true
-      }
-    },
-    {
-      "content": "@method($1)",
-      "doc": "form method field",
-      "label": "method",
-      "matches": {
-        "b:method": true
-      }
-    },
-    {
-      "content": "@includeFirst(['${1:view.name}', '${2:variable}'], [${3:'some' => 'data'}])",
-      "doc": "includeFirst",
-      "label": "includeFirst",
-      "matches": {
-        "b:includeFirst": true
-      }
-    },
-    {
-      "content": "@component('$1')\n    $2\n@endcomponent",
-      "doc": "component",
-      "label": "component",
-      "matches": {
-        "b:component": true
+        "b:loop-last": true
       }
     },
     {
@@ -434,51 +466,11 @@
       }
     },
     {
-      "content": "@if ($1)\n    $2\n@else\n    $3\n@endif",
-      "doc": "if-else block",
-      "label": "If-else-block",
+      "content": "@once\n    $1\n@endonce",
+      "doc": "define a portion of template that will only be evaluated once per rendering cycle",
+      "label": "once",
       "matches": {
-        "b:if-else": true
-      }
-    },
-    {
-      "content": "@guest\n    $1\n@endguest",
-      "doc": "guest",
-      "label": "guest",
-      "matches": {
-        "b:guest": true
-      }
-    },
-    {
-      "content": "@auth\n    $1\n@endauth",
-      "doc": "auth",
-      "label": "auth",
-      "matches": {
-        "b:auth": true
-      }
-    },
-    {
-      "content": "@csrf",
-      "doc": "form csrf field",
-      "label": "csrf",
-      "matches": {
-        "b:csrf": true
-      }
-    },
-    {
-      "content": "@hasSection ('${1:name}')\n    $2\n@else\n    $3\n@endif",
-      "doc": "@hasSection condition",
-      "label": "Has Section",
-      "matches": {
-        "b:has-section": true
-      }
-    },
-    {
-      "content": "{{ ${1:\\$data} }}",
-      "doc": "echo data",
-      "label": "blade echo-data",
-      "matches": {
-        "b:echo": true
+        "b:once": true
       }
     },
     {
@@ -490,6 +482,14 @@
       }
     },
     {
+      "content": "@section('${1:name}')\n    $2\n@endsection",
+      "doc": "content section",
+      "label": "Content Section",
+      "matches": {
+        "b:section": true
+      }
+    },
+    {
       "content": "@empty(${1:\\$record})\n    $2\n@endempty",
       "doc": "empty",
       "label": "empty",
@@ -498,27 +498,27 @@
       }
     },
     {
-      "content": "@unless ($1)\n    $2\n@endunless",
-      "doc": "@unless block",
-      "label": "Unless-block",
+      "content": "@props(['${1:propName}'])",
+      "doc": "Blade component data properties",
+      "label": "props",
       "matches": {
-        "b:unless": true
+        "b:props": true
       }
     },
     {
-      "content": "@checked(${1:true})",
-      "doc": "This directive will echo checked if the provided condition evaluates to true (Laravel 9.x)",
-      "label": "checked",
+      "content": "@canany(['update', 'view', 'delete'], ${1:\\$post})\n    $2\n@endcanany",
+      "doc": "display a portion of the page only if the user is authorized to perform a given action.",
+      "label": "canany",
       "matches": {
-        "b:checked": true
+        "b:canany": true
       }
     },
     {
-      "content": "\\$loop->${1:first}",
-      "doc": "$loop->(index|remaining|count|first|last|depth|parent)",
-      "label": "loop",
+      "content": "@production\n    $1\n@endproduction",
+      "doc": "production",
+      "label": "production",
       "matches": {
-        "b:loop": true
+        "b:production": true
       }
     },
     {
@@ -538,11 +538,195 @@
       }
     },
     {
-      "content": "console.warn(${1:object});",
-      "doc": "Displays a message in the console but also displays a yellow warning icon along with the logged message",
-      "label": "consoleWarn",
+      "content": "import ${2:moduleName} from '${1:module}';$0",
+      "doc": "Imports entire module statement in ES6 syntax",
+      "label": "import",
       "matches": {
-        "cwa": true
+        "imp": true
+      }
+    },
+    {
+      "content": "set ${1:propertyName}(${2:value}) {\n\t${0};\n}",
+      "doc": "Creates a setter property inside a class in ES6 syntax",
+      "label": "propertyset",
+      "matches": {
+        "pse": true
+      }
+    },
+    {
+      "content": "${1:methodName}(${2:params}) {\n\t${0}\n}",
+      "doc": "Creates a method inside a class in ES6 syntax",
+      "label": "method",
+      "matches": {
+        "met": true
+      }
+    },
+    {
+      "content": "console.assert(${1:expression}, ${2:object});",
+      "doc": "If the specified expression is false, the message is written to the console along with a stack trace",
+      "label": "consoleAssert",
+      "matches": {
+        "cas": true
+      }
+    },
+    {
+      "content": "get ${1:propertyName}() {\n\treturn this.${0};\n}",
+      "doc": "Creates a getter property inside a class in ES6 syntax",
+      "label": "propertyGet",
+      "matches": {
+        "pge": true
+      }
+    },
+    {
+      "content": "console.clear();",
+      "doc": "Clears the console",
+      "label": "consoleClear",
+      "matches": {
+        "ccl": true
+      }
+    },
+    {
+      "content": "console.count(${1:label});",
+      "doc": "Writes the the number of times that count() has been invoked at the same line and with the same label",
+      "label": "consoleCount",
+      "matches": {
+        "cco": true
+      }
+    },
+    {
+      "content": "${1:array}.forEach(${2:currentItem} => {\n\t${0}\n});",
+      "doc": "Creates a forEach statement in ES6 syntax",
+      "label": "forEach",
+      "matches": {
+        "fre": true
+      }
+    },
+    {
+      "content": "console.dir(${1:object});",
+      "doc": "Prints a JavaScript representation of the specified object",
+      "label": "consoleDir",
+      "matches": {
+        "cdi": true
+      }
+    },
+    {
+      "content": ".then((${1:result}) => {\n\t${2}\n}).catch((${3:err}) => {\n\t${4}\n});",
+      "doc": "Add the .then and .catch methods to handle promises",
+      "label": "thenCatch",
+      "matches": {
+        "thenc": true
+      }
+    },
+    {
+      "content": "constructor(${1:params}) {\n\t${0}\n}",
+      "doc": "Add default constructor in a class in ES6 syntax",
+      "label": "constructor",
+      "matches": {
+        "con": true
+      }
+    },
+    {
+      "content": "console.debug(${1:object});",
+      "doc": "Displays a message in the console. Also display a blue right arrow icon along with the logged message in Safari",
+      "label": "consoleDebug",
+      "matches": {
+        "cdb": true
+      }
+    },
+    {
+      "content": "console.groupEnd();",
+      "doc": "Closes out the corresponding console.group().",
+      "label": "consoleGroupEnd",
+      "matches": {
+        "cge": true
+      }
+    },
+    {
+      "content": "(${1:params}) => {\n\t${2}\n}",
+      "doc": "Creates an anonymous function in ES6 syntax",
+      "label": "anonymousFunction",
+      "matches": {
+        "anfn": true
+      }
+    },
+    {
+      "content": "console.log(${1:object});",
+      "doc": "Displays a message in the console",
+      "label": "consoleLog",
+      "matches": {
+        "clg": true
+      }
+    },
+    {
+      "content": "const ${1:name} = (${2:params}) => {\n\t${3}\n}",
+      "doc": "Creates a named function in ES6 syntax",
+      "label": "namedFunction",
+      "matches": {
+        "nfn": true
+      }
+    },
+    {
+      "content": "var ${1:variable} = ${2:value};",
+      "doc": "Declare a variable.",
+      "label": "DeclareVariable",
+      "matches": {
+        "var": true
+      }
+    },
+    {
+      "content": "console.trace(${1:object});",
+      "doc": "Prints a stack trace from the point where the method was called",
+      "label": "consoleTrace",
+      "matches": {
+        "ctr": true
+      }
+    },
+    {
+      "content": "const {${2:propertyName}} = ${1:objectToDestruct};",
+      "doc": "Creates and assigns a local variable using object destructing",
+      "label": "destructingObject",
+      "matches": {
+        "dob": true
+      }
+    },
+    {
+      "content": "import { $2 } from '${1:module}';$0",
+      "doc": "Imports only a portion of the module in ES6 syntax",
+      "label": "importDestructing",
+      "matches": {
+        "imd": true
+      }
+    },
+    {
+      "content": "console.log('${1:object} :>> ', ${1:object});",
+      "doc": "Displays an object in the console with its name",
+      "label": "consoleLogObject",
+      "matches": {
+        "clo": true
+      }
+    },
+    {
+      "content": "const [${2:propertyName}] = ${1:arrayToDestruct};",
+      "doc": "Creates and assigns a local variable using array destructing",
+      "label": "destructingArray",
+      "matches": {
+        "dar": true
+      }
+    },
+    {
+      "content": "import * as ${2:alias} from '${1:module}';$0",
+      "doc": "Imports everything as alias from the module in ES6 syntax",
+      "label": "importEverything",
+      "matches": {
+        "ime": true
+      }
+    },
+    {
+      "content": "console.group('${1:label}');",
+      "doc": "Groups and indents all following output by an additional level, until console.groupEnd() is called.",
+      "label": "consoleGroup",
+      "matches": {
+        "cgr": true
       }
     },
     {
@@ -554,43 +738,19 @@
       }
     },
     {
-      "content": "console.info(${1:object});",
-      "doc": "Displays a message in the console but also displays a blue information icon along with the logged message",
-      "label": "consoleInfo",
+      "content": "import '${1:module}';$0",
+      "doc": "Imports entire module in ES6 syntax without module name",
+      "label": "importNoModuleName",
       "matches": {
-        "cin": true
+        "imn": true
       }
     },
     {
-      "content": "setTimeout(() => {\n\t${2}\n}, ${1:delayInms});",
-      "doc": "Executes the given function after the specified delay in ES6 syntax",
-      "label": "setTimeOut",
+      "content": "console.time(${1:object});",
+      "doc": "Sets starting point for execution time measurement",
+      "label": "consoleTime",
       "matches": {
-        "sto": true
-      }
-    },
-    {
-      "content": "console.table(${1:object});",
-      "doc": "Displays tabular data as a table.",
-      "label": "consoleTable",
-      "matches": {
-        "clt": true
-      }
-    },
-    {
-      "content": "return new Promise((resolve, reject) => {\n\t${1}\n});",
-      "doc": "Creates and returns a new Promise in the standard ES6 syntax",
-      "label": "promise",
-      "matches": {
-        "prom": true
-      }
-    },
-    {
-      "content": "const ${1:packageName} = require('${1:package}');$0",
-      "doc": "Require a package to const",
-      "label": "requireToConst",
-      "matches": {
-        "req": true
+        "cti": true
       }
     },
     {
@@ -610,59 +770,11 @@
       }
     },
     {
-      "content": "set ${1:propertyName}(${2:value}) {\n\t${0};\n}",
-      "doc": "Creates a setter property inside a class in ES6 syntax",
-      "label": "propertyset",
+      "content": "for (const ${1:item} of ${2:object}) {\n\t${0}\n}",
+      "doc": "Iterating over property names of iterable objects",
+      "label": "forOf",
       "matches": {
-        "pse": true
-      }
-    },
-    {
-      "content": "export default function ${1:${TM_FILENAME_BASE}}(${2:params}) {\n\t$0\n};",
-      "doc": "Export default function in ES6 syntax",
-      "label": "exportDefaultFunction",
-      "matches": {
-        "edf": true
-      }
-    },
-    {
-      "content": "export const ${1:exportVariable} = ${2:localVariable};",
-      "doc": "Export named variable in ES6 syntax",
-      "label": "exportNamedVariable",
-      "matches": {
-        "env": true
-      }
-    },
-    {
-      "content": "export default class ${1:className} {\n\t$0\n};",
-      "doc": "Export default class in ES6 syntax",
-      "label": "exportClass",
-      "matches": {
-        "ecl": true
-      }
-    },
-    {
-      "content": "get ${1:propertyName}() {\n\treturn this.${0};\n}",
-      "doc": "Creates a getter property inside a class in ES6 syntax",
-      "label": "propertyGet",
-      "matches": {
-        "pge": true
-      }
-    },
-    {
-      "content": "console.group('${1:label}');",
-      "doc": "Groups and indents all following output by an additional level, until console.groupEnd() is called.",
-      "label": "consoleGroup",
-      "matches": {
-        "cgr": true
-      }
-    },
-    {
-      "content": "require('${1:package}');",
-      "doc": "Require a package",
-      "label": "require",
-      "matches": {
-        "rqr": true
+        "fof": true
       }
     },
     {
@@ -674,19 +786,27 @@
       }
     },
     {
-      "content": "import { $2 } from '${1:module}';$0",
-      "doc": "Imports only a portion of the module in ES6 syntax",
-      "label": "importDestructing",
+      "content": "return new Promise((resolve, reject) => {\n\t${1}\n});",
+      "doc": "Creates and returns a new Promise in the standard ES6 syntax",
+      "label": "promise",
       "matches": {
-        "imd": true
+        "prom": true
       }
     },
     {
-      "content": ".then((${1:result}) => {\n\t${2}\n}).catch((${3:err}) => {\n\t${4}\n});",
-      "doc": "Add the .then and .catch methods to handle promises",
-      "label": "thenCatch",
+      "content": "export const ${1:exportVariable} = ${2:localVariable};",
+      "doc": "Export named variable in ES6 syntax",
+      "label": "exportNamedVariable",
       "matches": {
-        "thenc": true
+        "env": true
+      }
+    },
+    {
+      "content": "console.warn(${1:object});",
+      "doc": "Displays a message in the console but also displays a yellow warning icon along with the logged message",
+      "label": "consoleWarn",
+      "matches": {
+        "cwa": true
       }
     },
     {
@@ -698,59 +818,27 @@
       }
     },
     {
-      "content": "console.groupEnd();",
-      "doc": "Closes out the corresponding console.group().",
-      "label": "consoleGroupEnd",
+      "content": "require('${1:package}');",
+      "doc": "Require a package",
+      "label": "require",
       "matches": {
-        "cge": true
+        "rqr": true
       }
     },
     {
-      "content": "${1:array}.forEach(${2:currentItem} => {\n\t${0}\n});",
-      "doc": "Creates a forEach statement in ES6 syntax",
-      "label": "forEach",
+      "content": "export default class ${1:className} {\n\t$0\n};",
+      "doc": "Export default class in ES6 syntax",
+      "label": "exportClass",
       "matches": {
-        "fre": true
+        "ecl": true
       }
     },
     {
-      "content": "console.debug(${1:object});",
-      "doc": "Displays a message in the console. Also display a blue right arrow icon along with the logged message in Safari",
-      "label": "consoleDebug",
+      "content": "console.info(${1:object});",
+      "doc": "Displays a message in the console but also displays a blue information icon along with the logged message",
+      "label": "consoleInfo",
       "matches": {
-        "cdb": true
-      }
-    },
-    {
-      "content": "const [${2:propertyName}] = ${1:arrayToDestruct};",
-      "doc": "Creates and assigns a local variable using array destructing",
-      "label": "destructingArray",
-      "matches": {
-        "dar": true
-      }
-    },
-    {
-      "content": "console.log(${1:object});",
-      "doc": "Displays a message in the console",
-      "label": "consoleLog",
-      "matches": {
-        "clg": true
-      }
-    },
-    {
-      "content": "for (const ${1:item} of ${2:object}) {\n\t${0}\n}",
-      "doc": "Iterating over property names of iterable objects",
-      "label": "forOf",
-      "matches": {
-        "fof": true
-      }
-    },
-    {
-      "content": "var ${1:variable} = ${2:value};",
-      "doc": "Declare a variable.",
-      "label": "DeclareVariable",
-      "matches": {
-        "var": true
+        "cin": true
       }
     },
     {
@@ -762,11 +850,27 @@
       }
     },
     {
-      "content": "console.trace(${1:object});",
-      "doc": "Prints a stack trace from the point where the method was called",
-      "label": "consoleTrace",
+      "content": "export default class ${1:className} extends ${2:baseclassName} {\n\t$0\n};",
+      "doc": "Export default class which extends a base one in ES6 syntax",
+      "label": "exportClassExtends",
       "matches": {
-        "ctr": true
+        "ece": true
+      }
+    },
+    {
+      "content": "const ${1:packageName} = require('${1:package}');$0",
+      "doc": "Require a package to const",
+      "label": "requireToConst",
+      "matches": {
+        "req": true
+      }
+    },
+    {
+      "content": "console.table(${1:object});",
+      "doc": "Displays tabular data as a table.",
+      "label": "consoleTable",
+      "matches": {
+        "clt": true
       }
     },
     {
@@ -778,595 +882,19 @@
       }
     },
     {
-      "content": "${1:methodName}(${2:params}) {\n\t${0}\n}",
-      "doc": "Creates a method inside a class in ES6 syntax",
-      "label": "method",
+      "content": "export default function ${1:${TM_FILENAME_BASE}}(${2:params}) {\n\t$0\n};",
+      "doc": "Export default function in ES6 syntax",
+      "label": "exportDefaultFunction",
       "matches": {
-        "met": true
+        "edf": true
       }
     },
     {
-      "content": "console.dir(${1:object});",
-      "doc": "Prints a JavaScript representation of the specified object",
-      "label": "consoleDir",
+      "content": "setTimeout(() => {\n\t${2}\n}, ${1:delayInms});",
+      "doc": "Executes the given function after the specified delay in ES6 syntax",
+      "label": "setTimeOut",
       "matches": {
-        "cdi": true
-      }
-    },
-    {
-      "content": "console.log('${1:object} :>> ', ${1:object});",
-      "doc": "Displays an object in the console with its name",
-      "label": "consoleLogObject",
-      "matches": {
-        "clo": true
-      }
-    },
-    {
-      "content": "(${1:params}) => {\n\t${2}\n}",
-      "doc": "Creates an anonymous function in ES6 syntax",
-      "label": "anonymousFunction",
-      "matches": {
-        "anfn": true
-      }
-    },
-    {
-      "content": "import ${2:moduleName} from '${1:module}';$0",
-      "doc": "Imports entire module statement in ES6 syntax",
-      "label": "import",
-      "matches": {
-        "imp": true
-      }
-    },
-    {
-      "content": "constructor(${1:params}) {\n\t${0}\n}",
-      "doc": "Add default constructor in a class in ES6 syntax",
-      "label": "constructor",
-      "matches": {
-        "con": true
-      }
-    },
-    {
-      "content": "console.assert(${1:expression}, ${2:object});",
-      "doc": "If the specified expression is false, the message is written to the console along with a stack trace",
-      "label": "consoleAssert",
-      "matches": {
-        "cas": true
-      }
-    },
-    {
-      "content": "const ${1:name} = (${2:params}) => {\n\t${3}\n}",
-      "doc": "Creates a named function in ES6 syntax",
-      "label": "namedFunction",
-      "matches": {
-        "nfn": true
-      }
-    },
-    {
-      "content": "console.time(${1:object});",
-      "doc": "Sets starting point for execution time measurement",
-      "label": "consoleTime",
-      "matches": {
-        "cti": true
-      }
-    },
-    {
-      "content": "import * as ${2:alias} from '${1:module}';$0",
-      "doc": "Imports everything as alias from the module in ES6 syntax",
-      "label": "importEverything",
-      "matches": {
-        "ime": true
-      }
-    },
-    {
-      "content": "console.clear();",
-      "doc": "Clears the console",
-      "label": "consoleClear",
-      "matches": {
-        "ccl": true
-      }
-    },
-    {
-      "content": "const {${2:propertyName}} = ${1:objectToDestruct};",
-      "doc": "Creates and assigns a local variable using object destructing",
-      "label": "destructingObject",
-      "matches": {
-        "dob": true
-      }
-    },
-    {
-      "content": "import '${1:module}';$0",
-      "doc": "Imports entire module in ES6 syntax without module name",
-      "label": "importNoModuleName",
-      "matches": {
-        "imn": true
-      }
-    },
-    {
-      "content": "export default class ${1:className} extends ${2:baseclassName} {\n\t$0\n};",
-      "doc": "Export default class which extends a base one in ES6 syntax",
-      "label": "exportClassExtends",
-      "matches": {
-        "ece": true
-      }
-    },
-    {
-      "content": "console.count(${1:label});",
-      "doc": "Writes the the number of times that count() has been invoked at the same line and with the same label",
-      "label": "consoleCount",
-      "matches": {
-        "cco": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOf(['$0']),",
-      "doc": "Prop type limited to specific values by treating it as an enum",
-      "label": "propTypeEnum",
-      "matches": {
-        "pte": true
-      }
-    },
-    {
-      "content": "import React, { Component } from 'react';\nimport PropTypes from 'prop-types';\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\tconstructor(props) {\n\t\tsuper(props);\n\t\tthis.state = {\n\t\t\t\n\t\t}\n\t}\n\n\tstatic getDerivedStateFromProps() {\n\t\treturn null\n\t}\n\n\tcomponentDidMount() {\n\t\t\n\t}\n\n\t// shouldComponentUpdate(nextProps, nextState) {}\n\n\tgetSnapshotBeforeUpdate(prevProps, prevState) {\n\t\treturn null\n\t}\n\n\tcomponentDidUpdate(prevProps, prevState, snapshot) {\n\t\t\n\t}\n\n\tcomponentWillUnmount() {\n\t\t\n\t}\n\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a React component class with PropTypes and all lifecycle methods and ES6 module system",
-      "label": "reactClassComponentWithMethods",
-      "matches": {
-        "rcfc": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOf(['$0']).isRequired,",
-      "doc": "Prop type limited to specific values by treating it as an enum required",
-      "label": "propTypeEnumRequired",
-      "matches": {
-        "pter": true
-      }
-    },
-    {
-      "content": "import React, { PureComponent } from 'react';\nimport PropTypes from 'prop-types';\n\nclass ${1:${TM_FILENAME_BASE}} extends PureComponent {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a React pure component class with PropTypes and ES6 module system",
-      "label": "reactPureComponent",
-      "matches": {
-        "rpc": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOfType([\n\t$0\n]),",
-      "doc": "An object that could be one of many types",
-      "label": "propTypeOneOfType",
-      "matches": {
-        "ptet": true
-      }
-    },
-    {
-      "content": "PropTypes.any,",
-      "doc": "Any prop type",
-      "label": "propTypeAny",
-      "matches": {
-        "ptan": true
-      }
-    },
-    {
-      "content": "PropTypes.oneOfType([\n\t$0\n]).isRequired,",
-      "doc": "An object that could be one of many types required",
-      "label": "propTypeOneOfTypeRequired",
-      "matches": {
-        "ptetr": true
-      }
-    },
-    {
-      "content": "import React,{ useState } from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = props => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component with PropTypes and ES6 module system",
-      "label": "reactHookProps",
-      "matches": {
-        "rhc": true
-      }
-    },
-    {
-      "content": "PropTypes.arrayOf($0),",
-      "doc": "An array of a certain type",
-      "label": "propTypeArrayOf",
-      "matches": {
-        "ptao": true
-      }
-    },
-    {
-      "content": "import React, { memo } from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = memo(() => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n});\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a memoized stateless React component without PropTypes and ES6 module system",
-      "label": "reactMemo",
-      "matches": {
-        "rscm": true
-      }
-    },
-    {
-      "content": "import React from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = props => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component with PropTypes and ES6 module system",
-      "label": "reactStatelessProps",
-      "matches": {
-        "rscp": true
-      }
-    },
-    {
-      "content": "shouldComponentUpdate(nextProps, nextState) {\n\t$0\n}",
-      "doc": "Invoked before rendering when new props or state are being received.",
-      "label": "shouldComponentUpdate",
-      "matches": {
-        "scu": true
-      }
-    },
-    {
-      "content": "PropTypes.arrayOf($0).isRequired,",
-      "doc": "An array of a certain type required",
-      "label": "propTypeArrayOfRequired",
-      "matches": {
-        "ptaor": true
-      }
-    },
-    {
-      "content": "import React, { memo } from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = memo((props) => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n});\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a memoized stateless React component with PropTypes and ES6 module system",
-      "label": "reactMemoProps",
-      "matches": {
-        "rscpm": true
-      }
-    },
-    {
-      "content": "constructor(props) {\n\tsuper(props);\n\t$0\n}",
-      "doc": "Adds a default constructor for the class that contains props as arguments",
-      "label": "classConstructor",
-      "matches": {
-        "con": true
-      }
-    },
-    {
-      "content": "componentWillUpdate(nextProps, nextState) {\n\t$0\n}",
-      "doc": "Invoked immediately before rendering when new props or state are being received. [DEPRECATION NOTE]: This method is deprecated in React 16.3",
-      "label": "componentWillUpdate",
-      "matches": {
-        "cwup": true
-      }
-    },
-    {
-      "content": "PropTypes.objectOf($0),",
-      "doc": "An object with property values of a certain type",
-      "label": "propTypeObjectOf",
-      "matches": {
-        "ptoo": true
-      }
-    },
-    {
-      "content": "constructor(props, context) {\n\tsuper(props, context);\n\t$0\n}",
-      "doc": "Adds a default constructor for the class that contains props and context as arguments",
-      "label": "classConstructorContext",
-      "matches": {
-        "conc": true
-      }
-    },
-    {
-      "content": "componentDidUpdate(prevProps, prevState) {\n\t$0\n}",
-      "doc": "Invoked immediately after the component's updates are flushed to the DOM.",
-      "label": "componentDidUpdate",
-      "matches": {
-        "cdup": true
-      }
-    },
-    {
-      "content": "PropTypes.objectOf($0).isRequired,",
-      "doc": "An object with property values of a certain type required",
-      "label": "propTypeObjectOfRequired",
-      "matches": {
-        "ptoor": true
-      }
-    },
-    {
-      "content": "// @flow\nimport * as React from 'react';\ntype Props = {\n  $0\n};\nexport function ${1:${TM_FILENAME_BASE}}(props: Props) {\n  return (\n    <div>\n      \n    </div>\n  );\n};",
-      "doc": "Creates a stateless React component as a named function with FlowTypes",
-      "label": "flowStatelessFunction",
-      "matches": {
-        "fsf": true
-      }
-    },
-    {
-      "content": "componentWillUnmount() {\n\t$0\n}",
-      "doc": "Invoked immediately before a component is unmounted from the DOM.",
-      "label": "componentWillUnmount",
-      "matches": {
-        "cwun": true
-      }
-    },
-    {
-      "content": "PropTypes.shape({\n\t$0\n}),",
-      "doc": "An object taking on a particular shape",
-      "label": "propTypeShape",
-      "matches": {
-        "ptsh": true
-      }
-    },
-    {
-      "content": "componentDidMount() {\n\t$0\n}",
-      "doc": "Invoked once, only on the client (not on the server), immediately after the initial rendering occurs.",
-      "label": "componentDidMount",
-      "matches": {
-        "cdm": true
-      }
-    },
-    {
-      "content": "render() {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n}",
-      "doc": "When called, it should examine this.props and this.state and return a single child element.",
-      "label": "componentRender",
-      "matches": {
-        "ren": true
-      }
-    },
-    {
-      "content": "PropTypes.shape({\n\t$0\n}).isRequired,",
-      "doc": "An object taking on a particular shape required",
-      "label": "propTypeShapeRequired",
-      "matches": {
-        "ptshr": true
-      }
-    },
-    {
-      "content": "componentWillReceiveProps(nextProps) {\n\t$0\n}",
-      "doc": "Invoked when a component is receiving new props. This method is not called for the initial render. [DEPRECATION NOTE]: This method is deprecated in React 16.3",
-      "label": "componentWillReceiveProps",
-      "matches": {
-        "cwr": true
-      }
-    },
-    {
-      "content": "this.setState($0);",
-      "doc": "Performs a shallow merge of nextState into current state",
-      "label": "componentSetStateObject",
-      "matches": {
-        "sst": true
-      }
-    },
-    {
-      "content": "// @flow\nimport * as React from 'react';\ntype Props = {\n  $0\n};\ntype State = {\n  $1\n};\nexport class ${2:${TM_FILENAME_BASE}} extends React.Component<Props, State>{\n  render() {\n    return (\n      <div>\n        \n      </div>\n    );\n  };\n};",
-      "doc": "Creates a React component class with FlowTypes",
-      "label": "flowClassComponent",
-      "matches": {
-        "fcc": true
-      }
-    },
-    {
-      "content": "this.setState((state, props) => { return { $0 }});",
-      "doc": "Performs a shallow merge of nextState into current state",
-      "label": "componentSetStateFunc",
-      "matches": {
-        "ssf": true
-      }
-    },
-    {
-      "content": "this.props.$0",
-      "doc": "Access component's props",
-      "label": "componentProps",
-      "matches": {
-        "props": true
-      }
-    },
-    {
-      "content": "this.state.$0",
-      "doc": "Access component's state",
-      "label": "componentState",
-      "matches": {
-        "state": true
-      }
-    },
-    {
-      "content": "import React from 'react';\n\nfunction ${1:${TM_FILENAME_BASE}}(props) {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component as a named function without PropTypes",
-      "label": "reactStatelessFunction",
-      "matches": {
-        "rsf": true
-      }
-    },
-    {
-      "content": "${1:$TM_FILENAME_BASE}.propTypes = {\n\t$2\n};",
-      "doc": "Creates empty propTypes declaration",
-      "label": "propTypes",
-      "matches": {
-        "rpt": true
-      }
-    },
-    {
-      "content": "import React from 'react';\nimport PropTypes from 'prop-types';\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nfunction ${1:${TM_FILENAME_BASE}}(props) {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component as a named function with PropTypes",
-      "label": "reactStatelessFunctionProps",
-      "matches": {
-        "rsfp": true
-      }
-    },
-    {
-      "content": "PropTypes.array,",
-      "doc": "Array prop type",
-      "label": "propTypeArray",
-      "matches": {
-        "pta": true
-      }
-    },
-    {
-      "content": "import React, { Component } from 'react';\nimport { connect } from 'react-redux';\n\nfunction mapStateToProps(state) {\n\treturn {\n\n\t};\n}\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default connect(\n\tmapStateToProps,\n)(${1:${TM_FILENAME_BASE}});",
-      "doc": "Creates a React component class connected to redux",
-      "label": "reactReduxComponent",
-      "matches": {
-        "rrc": true
-      }
-    },
-    {
-      "content": "import React from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = (props) => (\n\t\t\t$0\n\t);\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component without PropTypes and ES6 module system but with Implicit Return and props",
-      "label": "reactStatelessImplicitReturn",
-      "matches": {
-        "rsi": true
-      }
-    },
-    {
-      "content": "PropTypes.array.isRequired,",
-      "doc": "Array prop type required",
-      "label": "propTypeArrayRequired",
-      "matches": {
-        "ptar": true
-      }
-    },
-    {
-      "content": "import React, { Component } from 'react';\nimport { connect } from 'react-redux';\n\nfunction mapStateToProps(state) {\n\treturn {\n\n\t};\n}\n\nfunction mapDispatchToProps(dispatch) {\n\treturn {\n\n\t};\n}\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default connect(\n\tmapStateToProps,\n)(${1:${TM_FILENAME_BASE}});",
-      "doc": "Creates a React component class connected to redux with dispatch",
-      "label": "reactReduxDispatchComponent",
-      "matches": {
-        "rrdc": true
-      }
-    },
-    {
-      "content": "PropTypes.bool,",
-      "doc": "Bool prop type",
-      "label": "propTypeBool",
-      "matches": {
-        "ptb": true
-      }
-    },
-    {
-      "content": "static getDerivedStateFromProps(nextProps, prevState) {\n\t$0\n}",
-      "doc": "Invoked after a component is instantiated as well as when it receives new props.",
-      "label": "getDerivedStateFromProps",
-      "matches": {
-        "gdsfp": true
-      }
-    },
-    {
-      "content": "useEffect(() => {\n$0\n})",
-      "doc": "Adds use effect",
-      "label": "useEffect",
-      "matches": {
-        "usf": true
-      }
-    },
-    {
-      "content": "PropTypes.bool.isRequired,",
-      "doc": "Bool prop type required",
-      "label": "propTypeBoolRequired",
-      "matches": {
-        "ptbr": true
-      }
-    },
-    {
-      "content": "getSnapshotBeforeUpdate(prevProps, prevState) {\n\t$0\n}",
-      "doc": "Invoked right before the most recently rendered output is committed to e.g. the DOM. It enables your component to capture current values",
-      "label": "getSnapshotBeforeUpdate",
-      "matches": {
-        "gsbu": true
-      }
-    },
-    {
-      "content": "class ${1:${TM_FILENAME_BASE}} extends React.Component {\n\tconstructor(props) {\n\t\tsuper(props);\n\n\t\tthis.state = {};\n\n\t}\n\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a React component class with constructor, empty state, proptypes and export in ES6 module system without imports. (Mostly used when React, Proptypes are provided by webpack provide plugin)",
-      "label": "reactWithWebpackDefaults",
-      "matches": {
-        "rwwd": true
-      }
-    },
-    {
-      "content": "PropTypes.func,",
-      "doc": "Func prop type",
-      "label": "propTypeFunc",
-      "matches": {
-        "ptf": true
-      }
-    },
-    {
-      "content": "PropTypes.func.isRequired,",
-      "doc": "Func prop type required",
-      "label": "propTypeFuncRequired",
-      "matches": {
-        "ptfr": true
-      }
-    },
-    {
-      "content": "useEffect(() => {\n$0 return () => {\n$0\n\t}\n})",
-      "doc": "Adds use effect",
-      "label": "useEffectUnMount",
-      "matches": {
-        "usfu": true
-      }
-    },
-    {
-      "content": "${1:$TM_FILENAME_BASE}.defaultProps = {\n\t$2\n};",
-      "doc": "Creates empty defaultProps declaration",
-      "label": "defaultProps",
-      "matches": {
-        "rdp": true
-      }
-    },
-    {
-      "content": "PropTypes.number.isRequired,",
-      "doc": "Number prop type required",
-      "label": "propTypeNumberRequired",
-      "matches": {
-        "ptnr": true
-      }
-    },
-    {
-      "content": "this.$1 = this.$1.bind(this);$0",
-      "doc": "Binds the this of a method. To be used inside a constructor",
-      "label": "bindThis",
-      "matches": {
-        "bnd": true
-      }
-    },
-    {
-      "content": "PropTypes.object,",
-      "doc": "Object prop type",
-      "label": "propTypeObject",
-      "matches": {
-        "pto": true
-      }
-    },
-    {
-      "content": "PropTypes.object.isRequired,",
-      "doc": "Object prop type required",
-      "label": "propTypeObjectRequired",
-      "matches": {
-        "ptor": true
-      }
-    },
-    {
-      "content": "PropTypes.any.isRequired,",
-      "doc": "Any prop type required",
-      "label": "propTypeAnyRequired",
-      "matches": {
-        "ptanr": true
-      }
-    },
-    {
-      "content": "PropTypes.string,",
-      "doc": "String prop type",
-      "label": "propTypeString",
-      "matches": {
-        "pts": true
-      }
-    },
-    {
-      "content": "PropTypes.objectOf(PropTypes.shape($0)),",
-      "doc": "An object whose keys are known ahead of time",
-      "label": "propTypeObjectOfShape",
-      "matches": {
-        "ptoos": true
-      }
-    },
-    {
-      "content": "PropTypes.string.isRequired,",
-      "doc": "String prop type required",
-      "label": "propTypeStringRequired",
-      "matches": {
-        "ptsr": true
-      }
-    },
-    {
-      "content": "PropTypes.objectOf(PropTypes.shape($0)).isRequired,",
-      "doc": "An object whose keys are known ahead of time required",
-      "label": "propTypeObjectOfShapeRequired",
-      "matches": {
-        "ptoosr": true
+        "sto": true
       }
     },
     {
@@ -1378,70 +906,6 @@
       }
     },
     {
-      "content": "PropTypes.node.isRequired,",
-      "doc": "Anything that can be rendered: numbers, strings, elements or an array required",
-      "label": "propTypeNodeRequired",
-      "matches": {
-        "ptndr": true
-      }
-    },
-    {
-      "content": "componentDidCatch(error, info) {\n\t$0\n}",
-      "doc": "Error boundaries catch errors during rendering, in lifecycle methods, and in constructors of the whole tree below them.",
-      "label": "componentDidCatch",
-      "matches": {
-        "cdc": true
-      }
-    },
-    {
-      "content": "useEffect(() => {\n$0\n},[])",
-      "doc": "Adds use effect",
-      "label": "useEffectDidMount",
-      "matches": {
-        "usfd": true
-      }
-    },
-    {
-      "content": "PropTypes.element,",
-      "doc": "React element prop type",
-      "label": "propTypeElement",
-      "matches": {
-        "ptel": true
-      }
-    },
-    {
-      "content": "function mapDispatchToProps(dispatch) {\n\treturn {\n\t}\n\n}",
-      "doc": "Adds the redux mapDispatchToProps function",
-      "label": "dispatchRedux",
-      "matches": {
-        "disp": true
-      }
-    },
-    {
-      "content": "import React from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = () => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a stateless React component without PropTypes and ES6 module system",
-      "label": "reactStateless",
-      "matches": {
-        "rsc": true
-      }
-    },
-    {
-      "content": "PropTypes.number,",
-      "doc": "Number prop type",
-      "label": "propTypeNumber",
-      "matches": {
-        "ptn": true
-      }
-    },
-    {
-      "content": "PropTypes.element.isRequired,",
-      "doc": "React element prop type required",
-      "label": "propTypeElementRequired",
-      "matches": {
-        "ptelr": true
-      }
-    },
-    {
       "content": "this.state = {\n\t$1\n};",
       "doc": "Creates empty state object. To be used in a constructor.",
       "label": "emptyState",
@@ -1450,43 +914,19 @@
       }
     },
     {
-      "content": "// @flow \nimport * as React from 'react';\ntype Props = {\n\t$0\n};\nexport const ${1:${TM_FILENAME_BASE}} = (props: Props) => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};",
-      "doc": "Creates a stateless React component with FlowTypes and ES6 module system",
-      "label": "flowStatelessComponent",
+      "content": "// @flow\nimport * as React from 'react';\ntype Props = {\n  $0\n};\ntype State = {\n  $1\n};\nexport class ${2:${TM_FILENAME_BASE}} extends React.Component<Props, State>{\n  render() {\n    return (\n      <div>\n        \n      </div>\n    );\n  };\n};",
+      "doc": "Creates a React component class with FlowTypes",
+      "label": "flowClassComponent",
       "matches": {
-        "fsc": true
+        "fcc": true
       }
     },
     {
-      "content": "import React, { Component } from 'react';\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
-      "doc": "Creates a React component class with ES6 module system",
-      "label": "reactClassComponent",
+      "content": "PropTypes.node.isRequired,",
+      "doc": "Anything that can be rendered: numbers, strings, elements or an array required",
+      "label": "propTypeNodeRequired",
       "matches": {
-        "rcc": true
-      }
-    },
-    {
-      "content": "PropTypes.instanceOf($0),",
-      "doc": "Is an instance of a class prop type",
-      "label": "propTypeInstanceOf",
-      "matches": {
-        "pti": true
-      }
-    },
-    {
-      "content": "PropTypes.symbol,",
-      "doc": "Symbol prop type",
-      "label": "propTypeSymbol",
-      "matches": {
-        "ptsm": true
-      }
-    },
-    {
-      "content": "PropTypes.symbol.isRequired,",
-      "doc": "Symbol prop type required",
-      "label": "propTypeSymbolRequired",
-      "matches": {
-        "ptsmr": true
+        "ptndr": true
       }
     },
     {
@@ -1498,11 +938,75 @@
       }
     },
     {
+      "content": "PropTypes.element,",
+      "doc": "React element prop type",
+      "label": "propTypeElement",
+      "matches": {
+        "ptel": true
+      }
+    },
+    {
+      "content": "import React, { Component } from 'react';\nimport PropTypes from 'prop-types';\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\tconstructor(props) {\n\t\tsuper(props);\n\t\tthis.state = {\n\t\t\t\n\t\t}\n\t}\n\n\tstatic getDerivedStateFromProps() {\n\t\treturn null\n\t}\n\n\tcomponentDidMount() {\n\t\t\n\t}\n\n\t// shouldComponentUpdate(nextProps, nextState) {}\n\n\tgetSnapshotBeforeUpdate(prevProps, prevState) {\n\t\treturn null\n\t}\n\n\tcomponentDidUpdate(prevProps, prevState, snapshot) {\n\t\t\n\t}\n\n\tcomponentWillUnmount() {\n\t\t\n\t}\n\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a React component class with PropTypes and all lifecycle methods and ES6 module system",
+      "label": "reactClassComponentWithMethods",
+      "matches": {
+        "rcfc": true
+      }
+    },
+    {
+      "content": "PropTypes.element.isRequired,",
+      "doc": "React element prop type required",
+      "label": "propTypeElementRequired",
+      "matches": {
+        "ptelr": true
+      }
+    },
+    {
+      "content": "PropTypes.instanceOf($0),",
+      "doc": "Is an instance of a class prop type",
+      "label": "propTypeInstanceOf",
+      "matches": {
+        "pti": true
+      }
+    },
+    {
       "content": "PropTypes.instanceOf($0).isRequired,",
       "doc": "Is an instance of a class prop type required",
       "label": "propTypeInstanceOfRequired",
       "matches": {
         "ptir": true
+      }
+    },
+    {
+      "content": "PropTypes.oneOf(['$0']),",
+      "doc": "Prop type limited to specific values by treating it as an enum",
+      "label": "propTypeEnum",
+      "matches": {
+        "pte": true
+      }
+    },
+    {
+      "content": "import React from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = props => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component with PropTypes and ES6 module system",
+      "label": "reactStatelessProps",
+      "matches": {
+        "rscp": true
+      }
+    },
+    {
+      "content": "PropTypes.oneOf(['$0']).isRequired,",
+      "doc": "Prop type limited to specific values by treating it as an enum required",
+      "label": "propTypeEnumRequired",
+      "matches": {
+        "pter": true
+      }
+    },
+    {
+      "content": "PropTypes.oneOfType([\n\t$0\n]),",
+      "doc": "An object that could be one of many types",
+      "label": "propTypeOneOfType",
+      "matches": {
+        "ptet": true
       }
     },
     {
@@ -1514,11 +1018,507 @@
       }
     },
     {
+      "content": "import React from 'react';\n\nfunction ${1:${TM_FILENAME_BASE}}(props) {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component as a named function without PropTypes",
+      "label": "reactStatelessFunction",
+      "matches": {
+        "rsf": true
+      }
+    },
+    {
+      "content": "PropTypes.oneOfType([\n\t$0\n]).isRequired,",
+      "doc": "An object that could be one of many types required",
+      "label": "propTypeOneOfTypeRequired",
+      "matches": {
+        "ptetr": true
+      }
+    },
+    {
+      "content": "componentWillReceiveProps(nextProps) {\n\t$0\n}",
+      "doc": "Invoked when a component is receiving new props. This method is not called for the initial render. [DEPRECATION NOTE]: This method is deprecated in React 16.3",
+      "label": "componentWillReceiveProps",
+      "matches": {
+        "cwr": true
+      }
+    },
+    {
+      "content": "PropTypes.arrayOf($0),",
+      "doc": "An array of a certain type",
+      "label": "propTypeArrayOf",
+      "matches": {
+        "ptao": true
+      }
+    },
+    {
+      "content": "import React from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = (props) => (\n\t\t\t$0\n\t);\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component without PropTypes and ES6 module system but with Implicit Return and props",
+      "label": "reactStatelessImplicitReturn",
+      "matches": {
+        "rsi": true
+      }
+    },
+    {
+      "content": "shouldComponentUpdate(nextProps, nextState) {\n\t$0\n}",
+      "doc": "Invoked before rendering when new props or state are being received.",
+      "label": "shouldComponentUpdate",
+      "matches": {
+        "scu": true
+      }
+    },
+    {
+      "content": "componentDidUpdate(prevProps, prevState) {\n\t$0\n}",
+      "doc": "Invoked immediately after the component's updates are flushed to the DOM.",
+      "label": "componentDidUpdate",
+      "matches": {
+        "cdup": true
+      }
+    },
+    {
+      "content": "componentWillUpdate(nextProps, nextState) {\n\t$0\n}",
+      "doc": "Invoked immediately before rendering when new props or state are being received. [DEPRECATION NOTE]: This method is deprecated in React 16.3",
+      "label": "componentWillUpdate",
+      "matches": {
+        "cwup": true
+      }
+    },
+    {
+      "content": "componentWillUnmount() {\n\t$0\n}",
+      "doc": "Invoked immediately before a component is unmounted from the DOM.",
+      "label": "componentWillUnmount",
+      "matches": {
+        "cwun": true
+      }
+    },
+    {
+      "content": "render() {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n}",
+      "doc": "When called, it should examine this.props and this.state and return a single child element.",
+      "label": "componentRender",
+      "matches": {
+        "ren": true
+      }
+    },
+    {
+      "content": "PropTypes.shape({\n\t$0\n}),",
+      "doc": "An object taking on a particular shape",
+      "label": "propTypeShape",
+      "matches": {
+        "ptsh": true
+      }
+    },
+    {
+      "content": "PropTypes.shape({\n\t$0\n}).isRequired,",
+      "doc": "An object taking on a particular shape required",
+      "label": "propTypeShapeRequired",
+      "matches": {
+        "ptshr": true
+      }
+    },
+    {
+      "content": "${1:$TM_FILENAME_BASE}.propTypes = {\n\t$2\n};",
+      "doc": "Creates empty propTypes declaration",
+      "label": "propTypes",
+      "matches": {
+        "rpt": true
+      }
+    },
+    {
+      "content": "${1:$TM_FILENAME_BASE}.defaultProps = {\n\t$2\n};",
+      "doc": "Creates empty defaultProps declaration",
+      "label": "defaultProps",
+      "matches": {
+        "rdp": true
+      }
+    },
+    {
+      "content": "useEffect(() => {\n$0\n})",
+      "doc": "Adds use effect",
+      "label": "useEffect",
+      "matches": {
+        "usf": true
+      }
+    },
+    {
+      "content": "PropTypes.symbol,",
+      "doc": "Symbol prop type",
+      "label": "propTypeSymbol",
+      "matches": {
+        "ptsm": true
+      }
+    },
+    {
+      "content": "PropTypes.any,",
+      "doc": "Any prop type",
+      "label": "propTypeAny",
+      "matches": {
+        "ptan": true
+      }
+    },
+    {
+      "content": "this.setState($0);",
+      "doc": "Performs a shallow merge of nextState into current state",
+      "label": "componentSetStateObject",
+      "matches": {
+        "sst": true
+      }
+    },
+    {
+      "content": "import React, { Component } from 'react';\nimport { connect } from 'react-redux';\n\nfunction mapStateToProps(state) {\n\treturn {\n\n\t};\n}\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default connect(\n\tmapStateToProps,\n)(${1:${TM_FILENAME_BASE}});",
+      "doc": "Creates a React component class connected to redux",
+      "label": "reactReduxComponent",
+      "matches": {
+        "rrc": true
+      }
+    },
+    {
+      "content": "this.setState((state, props) => { return { $0 }});",
+      "doc": "Performs a shallow merge of nextState into current state",
+      "label": "componentSetStateFunc",
+      "matches": {
+        "ssf": true
+      }
+    },
+    {
+      "content": "import React, { Component } from 'react';\nimport { connect } from 'react-redux';\n\nfunction mapStateToProps(state) {\n\treturn {\n\n\t};\n}\n\nfunction mapDispatchToProps(dispatch) {\n\treturn {\n\n\t};\n}\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default connect(\n\tmapStateToProps,\n)(${1:${TM_FILENAME_BASE}});",
+      "doc": "Creates a React component class connected to redux with dispatch",
+      "label": "reactReduxDispatchComponent",
+      "matches": {
+        "rrdc": true
+      }
+    },
+    {
+      "content": "PropTypes.any.isRequired,",
+      "doc": "Any prop type required",
+      "label": "propTypeAnyRequired",
+      "matches": {
+        "ptanr": true
+      }
+    },
+    {
+      "content": "this.state.$0",
+      "doc": "Access component's state",
+      "label": "componentState",
+      "matches": {
+        "state": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf(PropTypes.shape($0)),",
+      "doc": "An object whose keys are known ahead of time",
+      "label": "propTypeObjectOfShape",
+      "matches": {
+        "ptoos": true
+      }
+    },
+    {
+      "content": "this.$1 = this.$1.bind(this);$0",
+      "doc": "Binds the this of a method. To be used inside a constructor",
+      "label": "bindThis",
+      "matches": {
+        "bnd": true
+      }
+    },
+    {
+      "content": "PropTypes.bool,",
+      "doc": "Bool prop type",
+      "label": "propTypeBool",
+      "matches": {
+        "ptb": true
+      }
+    },
+    {
+      "content": "class ${1:${TM_FILENAME_BASE}} extends React.Component {\n\tconstructor(props) {\n\t\tsuper(props);\n\n\t\tthis.state = {};\n\n\t}\n\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a React component class with constructor, empty state, proptypes and export in ES6 module system without imports. (Mostly used when React, Proptypes are provided by webpack provide plugin)",
+      "label": "reactWithWebpackDefaults",
+      "matches": {
+        "rwwd": true
+      }
+    },
+    {
+      "content": "import React, { memo } from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = memo((props) => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n});\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a memoized stateless React component with PropTypes and ES6 module system",
+      "label": "reactMemoProps",
+      "matches": {
+        "rscpm": true
+      }
+    },
+    {
+      "content": "constructor(props, context) {\n\tsuper(props, context);\n\t$0\n}",
+      "doc": "Adds a default constructor for the class that contains props and context as arguments",
+      "label": "classConstructorContext",
+      "matches": {
+        "conc": true
+      }
+    },
+    {
+      "content": "PropTypes.bool.isRequired,",
+      "doc": "Bool prop type required",
+      "label": "propTypeBoolRequired",
+      "matches": {
+        "ptbr": true
+      }
+    },
+    {
+      "content": "import React, { PureComponent } from 'react';\nimport PropTypes from 'prop-types';\n\nclass ${1:${TM_FILENAME_BASE}} extends PureComponent {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a React pure component class with PropTypes and ES6 module system",
+      "label": "reactPureComponent",
+      "matches": {
+        "rpc": true
+      }
+    },
+    {
+      "content": "function mapDispatchToProps(dispatch) {\n\treturn {\n\t}\n\n}",
+      "doc": "Adds the redux mapDispatchToProps function",
+      "label": "dispatchRedux",
+      "matches": {
+        "disp": true
+      }
+    },
+    {
+      "content": "static getDerivedStateFromProps(nextProps, prevState) {\n\t$0\n}",
+      "doc": "Invoked after a component is instantiated as well as when it receives new props.",
+      "label": "getDerivedStateFromProps",
+      "matches": {
+        "gdsfp": true
+      }
+    },
+    {
+      "content": "import React from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = () => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component without PropTypes and ES6 module system",
+      "label": "reactStateless",
+      "matches": {
+        "rsc": true
+      }
+    },
+    {
+      "content": "componentDidCatch(error, info) {\n\t$0\n}",
+      "doc": "Error boundaries catch errors during rendering, in lifecycle methods, and in constructors of the whole tree below them.",
+      "label": "componentDidCatch",
+      "matches": {
+        "cdc": true
+      }
+    },
+    {
+      "content": "getSnapshotBeforeUpdate(prevProps, prevState) {\n\t$0\n}",
+      "doc": "Invoked right before the most recently rendered output is committed to e.g. the DOM. It enables your component to capture current values",
+      "label": "getSnapshotBeforeUpdate",
+      "matches": {
+        "gsbu": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf(PropTypes.shape($0)).isRequired,",
+      "doc": "An object whose keys are known ahead of time required",
+      "label": "propTypeObjectOfShapeRequired",
+      "matches": {
+        "ptoosr": true
+      }
+    },
+    {
+      "content": "PropTypes.func.isRequired,",
+      "doc": "Func prop type required",
+      "label": "propTypeFuncRequired",
+      "matches": {
+        "ptfr": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf($0).isRequired,",
+      "doc": "An object with property values of a certain type required",
+      "label": "propTypeObjectOfRequired",
+      "matches": {
+        "ptoor": true
+      }
+    },
+    {
+      "content": "import React,{ useState } from 'react';\nimport PropTypes from 'prop-types';\n\nconst ${1:${TM_FILENAME_BASE}} = props => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component with PropTypes and ES6 module system",
+      "label": "reactHookProps",
+      "matches": {
+        "rhc": true
+      }
+    },
+    {
+      "content": "PropTypes.objectOf($0),",
+      "doc": "An object with property values of a certain type",
+      "label": "propTypeObjectOf",
+      "matches": {
+        "ptoo": true
+      }
+    },
+    {
+      "content": "PropTypes.number,",
+      "doc": "Number prop type",
+      "label": "propTypeNumber",
+      "matches": {
+        "ptn": true
+      }
+    },
+    {
+      "content": "import React, { memo } from 'react';\n\nconst ${1:${TM_FILENAME_BASE}} = memo(() => {\n\treturn (\n\t\t<div>\n\t\t\t$0\n\t\t</div>\n\t);\n});\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a memoized stateless React component without PropTypes and ES6 module system",
+      "label": "reactMemo",
+      "matches": {
+        "rscm": true
+      }
+    },
+    {
+      "content": "PropTypes.arrayOf($0).isRequired,",
+      "doc": "An array of a certain type required",
+      "label": "propTypeArrayOfRequired",
+      "matches": {
+        "ptaor": true
+      }
+    },
+    {
+      "content": "useEffect(() => {\n$0 return () => {\n$0\n\t}\n})",
+      "doc": "Adds use effect",
+      "label": "useEffectUnMount",
+      "matches": {
+        "usfu": true
+      }
+    },
+    {
+      "content": "PropTypes.number.isRequired,",
+      "doc": "Number prop type required",
+      "label": "propTypeNumberRequired",
+      "matches": {
+        "ptnr": true
+      }
+    },
+    {
+      "content": "import React, { Component } from 'react';\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a React component class with ES6 module system",
+      "label": "reactClassComponent",
+      "matches": {
+        "rcc": true
+      }
+    },
+    {
+      "content": "useEffect(() => {\n$0\n},[])",
+      "doc": "Adds use effect",
+      "label": "useEffectDidMount",
+      "matches": {
+        "usfd": true
+      }
+    },
+    {
+      "content": "PropTypes.func,",
+      "doc": "Func prop type",
+      "label": "propTypeFunc",
+      "matches": {
+        "ptf": true
+      }
+    },
+    {
+      "content": "PropTypes.object,",
+      "doc": "Object prop type",
+      "label": "propTypeObject",
+      "matches": {
+        "pto": true
+      }
+    },
+    {
       "content": "import React, { Component } from 'react';\nimport PropTypes from 'prop-types';\n\nclass ${1:${TM_FILENAME_BASE}} extends Component {\n\trender() {\n\t\treturn (\n\t\t\t<div>\n\t\t\t\t$0\n\t\t\t</div>\n\t\t);\n\t}\n}\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\n};\n\nexport default ${1:${TM_FILENAME_BASE}};",
       "doc": "Creates a React component class with PropTypes and ES6 module system",
       "label": "reactClassComponentPropTypes",
       "matches": {
         "rccp": true
+      }
+    },
+    {
+      "content": "PropTypes.array,",
+      "doc": "Array prop type",
+      "label": "propTypeArray",
+      "matches": {
+        "pta": true
+      }
+    },
+    {
+      "content": "import React from 'react';\nimport PropTypes from 'prop-types';\n\n${1:${TM_FILENAME_BASE}}.propTypes = {\n\t$0\n};\n\nfunction ${1:${TM_FILENAME_BASE}}(props) {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n}\n\nexport default ${1:${TM_FILENAME_BASE}};",
+      "doc": "Creates a stateless React component as a named function with PropTypes",
+      "label": "reactStatelessFunctionProps",
+      "matches": {
+        "rsfp": true
+      }
+    },
+    {
+      "content": "PropTypes.object.isRequired,",
+      "doc": "Object prop type required",
+      "label": "propTypeObjectRequired",
+      "matches": {
+        "ptor": true
+      }
+    },
+    {
+      "content": "// @flow\nimport * as React from 'react';\ntype Props = {\n  $0\n};\nexport function ${1:${TM_FILENAME_BASE}}(props: Props) {\n  return (\n    <div>\n      \n    </div>\n  );\n};",
+      "doc": "Creates a stateless React component as a named function with FlowTypes",
+      "label": "flowStatelessFunction",
+      "matches": {
+        "fsf": true
+      }
+    },
+    {
+      "content": "// @flow \nimport * as React from 'react';\ntype Props = {\n\t$0\n};\nexport const ${1:${TM_FILENAME_BASE}} = (props: Props) => {\n\treturn (\n\t\t<div>\n\t\t\t\n\t\t</div>\n\t);\n};",
+      "doc": "Creates a stateless React component with FlowTypes and ES6 module system",
+      "label": "flowStatelessComponent",
+      "matches": {
+        "fsc": true
+      }
+    },
+    {
+      "content": "this.props.$0",
+      "doc": "Access component's props",
+      "label": "componentProps",
+      "matches": {
+        "props": true
+      }
+    },
+    {
+      "content": "PropTypes.string,",
+      "doc": "String prop type",
+      "label": "propTypeString",
+      "matches": {
+        "pts": true
+      }
+    },
+    {
+      "content": "componentDidMount() {\n\t$0\n}",
+      "doc": "Invoked once, only on the client (not on the server), immediately after the initial rendering occurs.",
+      "label": "componentDidMount",
+      "matches": {
+        "cdm": true
+      }
+    },
+    {
+      "content": "constructor(props) {\n\tsuper(props);\n\t$0\n}",
+      "doc": "Adds a default constructor for the class that contains props as arguments",
+      "label": "classConstructor",
+      "matches": {
+        "con": true
+      }
+    },
+    {
+      "content": "PropTypes.array.isRequired,",
+      "doc": "Array prop type required",
+      "label": "propTypeArrayRequired",
+      "matches": {
+        "ptar": true
+      }
+    },
+    {
+      "content": "PropTypes.string.isRequired,",
+      "doc": "String prop type required",
+      "label": "propTypeStringRequired",
+      "matches": {
+        "ptsr": true
+      }
+    },
+    {
+      "content": "PropTypes.symbol.isRequired,",
+      "doc": "Symbol prop type required",
+      "label": "propTypeSymbolRequired",
+      "matches": {
+        "ptsmr": true
       }
     },
     {

@@ -8,11 +8,51 @@
   ],
   "snippets": [
     {
-      "content": "* @param ${1:Type} ${2:var} ${3:Description}$0",
-      "doc": "Paramater documentation",
-      "label": "PHPDoc param …",
+      "content": "\\$${1:retVal} = (${2:condition}) ? ${3:a} : ${4:b} ;",
+      "doc": "Ternary conditional assignment",
+      "label": "$… = ( … ) ? … : …",
       "matches": {
-        "param": true
+        "if?": true
+      }
+    },
+    {
+      "content": "elseif (${1:condition}) {\n\t${0:# code...}\n}",
+      "doc": "Elseif block",
+      "label": "elseif …",
+      "matches": {
+        "elseif": true
+      }
+    },
+    {
+      "content": "for (\\$${1:i}=${2:0}; \\$${1:i} < $3; \\$${1:i}++) { \n\t${0:# code...}\n}",
+      "doc": "For-loop",
+      "label": "for …",
+      "matches": {
+        "for": true
+      }
+    },
+    {
+      "content": "public function __construct(${1: priarg}) {\n}",
+      "doc": "Create __construct method using the last php syntax.",
+      "label": "function __construct",
+      "matches": {
+        "con": true
+      }
+    },
+    {
+      "content": "\\$${1:arrayName} = array('$2' => $3${4:,} $0);",
+      "doc": "Array initializer",
+      "label": "$… = array (…)",
+      "matches": {
+        "array": true
+      }
+    },
+    {
+      "content": "case '${1:value}':\n\t${0:# code...}\n\tbreak;",
+      "doc": "Case Block",
+      "label": "case …",
+      "matches": {
+        "case": true
       }
     },
     {
@@ -24,67 +64,11 @@
       }
     },
     {
-      "content": "/**\n * $1\n */\ntrait ${2:TraitName}\n{\n\t$0\n}",
-      "doc": "Trait",
-      "label": "trait …",
+      "content": "echo \\$this->$0;",
+      "doc": "Echo this",
+      "label": "echo $this->…",
       "matches": {
-        "trait": true
-      }
-    },
-    {
-      "content": "var_dump($0);",
-      "doc": "var_dump",
-      "label": "Variable Dump",
-      "matches": {
-        "vd": true
-      }
-    },
-    {
-      "content": "if (${1:condition}) {\n\t${0:# code...}\n}",
-      "doc": "If block",
-      "label": "if …",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "enum ${1:EnumName}\n{\n\tcase $0;\n}",
-      "doc": "Enum definition",
-      "label": "enum …",
-      "matches": {
-        "enum": true
-      }
-    },
-    {
-      "content": "if (${1:condition}) {\n\t${2:# code...}\n} else {\n\t${3:# code...}\n}\n$0",
-      "doc": "If Else block",
-      "label": "if … else …",
-      "matches": {
-        "ifelse": true
-      }
-    },
-    {
-      "content": "\\$${1:retVal} = (${2:condition}) ? ${3:a} : ${4:b} ;",
-      "doc": "Ternary conditional assignment",
-      "label": "$… = ( … ) ? … : …",
-      "matches": {
-        "if?": true
-      }
-    },
-    {
-      "content": "else {\n\t${0:# code...}\n}",
-      "doc": "Else block",
-      "label": "else …",
-      "matches": {
-        "else": true
-      }
-    },
-    {
-      "content": "elseif (${1:condition}) {\n\t${0:# code...}\n}",
-      "doc": "Elseif block",
-      "label": "elseif …",
-      "matches": {
-        "elseif": true
+        "ethis": true
       }
     },
     {
@@ -104,43 +88,35 @@
       }
     },
     {
-      "content": "\\$${1:arrayName} = array('$2' => $3${4:,} $0);",
-      "doc": "Array initializer",
-      "label": "$… = array (…)",
+      "content": "* @param ${1:Type} ${2:var} ${3:Description}$0",
+      "doc": "Paramater documentation",
+      "label": "PHPDoc param …",
       "matches": {
-        "array": true
+        "param": true
       }
     },
     {
-      "content": "'$1' => $2${3:,} $0",
-      "doc": "Key-Value initializer",
-      "label": "… => …",
+      "content": "var_dump($0);",
+      "doc": "var_dump",
+      "label": "Variable Dump",
       "matches": {
-        "keyval": true
+        "vd": true
       }
     },
     {
-      "content": "echo \\$this->$0;",
-      "doc": "Echo this",
-      "label": "echo $this->…",
+      "content": "/**\n * $1\n */\ntrait ${2:TraitName}\n{\n\t$0\n}",
+      "doc": "Trait",
+      "label": "trait …",
       "matches": {
-        "ethis": true
+        "trait": true
       }
     },
     {
-      "content": "public function __construct(${1: priarg}) {\n}",
-      "doc": "Create __construct method using the last php syntax.",
-      "label": "function __construct",
+      "content": "enum ${1:EnumName}\n{\n\tcase $0;\n}",
+      "doc": "Enum definition",
+      "label": "enum …",
       "matches": {
-        "con": true
-      }
-    },
-    {
-      "content": "switch (\\$${1:variable}) {\n\tcase '${2:value}':\n\t\t${3:# code...}\n\t\tbreak;\n\t$0\n\tdefault:\n\t\t${4:# code...}\n\t\tbreak;\n}",
-      "doc": "Switch block",
-      "label": "switch …",
-      "matches": {
-        "switch": true
+        "enum": true
       }
     },
     {
@@ -152,19 +128,43 @@
       }
     },
     {
-      "content": "for (\\$${1:i}=${2:0}; \\$${1:i} < $3; \\$${1:i}++) { \n\t${0:# code...}\n}",
-      "doc": "For-loop",
-      "label": "for …",
+      "content": "'$1' => $2${3:,} $0",
+      "doc": "Key-Value initializer",
+      "label": "… => …",
       "matches": {
-        "for": true
+        "keyval": true
       }
     },
     {
-      "content": "case '${1:value}':\n\t${0:# code...}\n\tbreak;",
-      "doc": "Case Block",
-      "label": "case …",
+      "content": "if (${1:condition}) {\n\t${0:# code...}\n}",
+      "doc": "If block",
+      "label": "if …",
       "matches": {
-        "case": true
+        "if": true
+      }
+    },
+    {
+      "content": "else {\n\t${0:# code...}\n}",
+      "doc": "Else block",
+      "label": "else …",
+      "matches": {
+        "else": true
+      }
+    },
+    {
+      "content": "if (${1:condition}) {\n\t${2:# code...}\n} else {\n\t${3:# code...}\n}\n$0",
+      "doc": "If Else block",
+      "label": "if … else …",
+      "matches": {
+        "ifelse": true
+      }
+    },
+    {
+      "content": "switch (\\$${1:variable}) {\n\tcase '${2:value}':\n\t\t${3:# code...}\n\t\tbreak;\n\t$0\n\tdefault:\n\t\t${4:# code...}\n\t\tbreak;\n}",
+      "doc": "Switch block",
+      "label": "switch …",
+      "matches": {
+        "switch": true
       }
     },
     {

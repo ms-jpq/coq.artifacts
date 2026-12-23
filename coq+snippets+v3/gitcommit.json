@@ -2,27 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "refactor(${1:scope}): ${2:title}\n\n$0",
+      "content": "build(${1:scope}): ${2:title}\n\n$0",
       "doc": "",
-      "label": "refactor conventional commit",
+      "label": "build conventional commit",
       "matches": {
-        "refactor": true
-      }
-    },
-    {
-      "content": "feat(${1:scope}): ${2:title}\n\n$0",
-      "doc": "",
-      "label": "feat conventional commit",
-      "matches": {
-        "feat": true
-      }
-    },
-    {
-      "content": "perf(${1:scope}): ${2:title}\n\n$0",
-      "doc": "",
-      "label": "perf conventional commit",
-      "matches": {
-        "perf": true
+        "build": true
       }
     },
     {
@@ -34,35 +18,11 @@
       }
     },
     {
-      "content": "build(${1:scope}): ${2:title}\n\n$0",
-      "doc": "",
-      "label": "build conventional commit",
-      "matches": {
-        "build": true
-      }
-    },
-    {
-      "content": "test(${1:scope}): ${2:title}\n\n$0",
-      "doc": "",
-      "label": "test conventional commit",
-      "matches": {
-        "test": true
-      }
-    },
-    {
       "content": "chore(${1:scope}): ${2:title}\n\n$0",
       "doc": "",
       "label": "chore conventional commit",
       "matches": {
         "chore": true
-      }
-    },
-    {
-      "content": "BREAKING CHANGE: $0",
-      "doc": "",
-      "label": "breaking change conventional commit footer",
-      "matches": {
-        "BREAK": true
       }
     },
     {
@@ -74,14 +34,6 @@
       }
     },
     {
-      "content": "ci(${1:scope}): ${2:title}\n\n$0",
-      "doc": "",
-      "label": "ci conventional commit",
-      "matches": {
-        "ci": true
-      }
-    },
-    {
       "content": "Co-authored-by: ${1:name} <${2:email}>\n$0",
       "doc": "",
       "label": "co-authored by",
@@ -90,19 +42,19 @@
       }
     },
     {
-      "content": "fix(${1:scope}): ${2:title}\n\n$0",
+      "content": "ci(${1:scope}): ${2:title}\n\n$0",
       "doc": "",
-      "label": "fix conventional commit",
+      "label": "ci conventional commit",
       "matches": {
-        "fix": true
+        "ci": true
       }
     },
     {
-      "content": "docs(${1:scope}): ${2:title}\n\n$0",
+      "content": "BREAKING CHANGE: $0",
       "doc": "",
-      "label": "docs conventional commit",
+      "label": "breaking change conventional commit footer",
       "matches": {
-        "docs": true
+        "BREAK": true
       }
     },
     {
@@ -114,11 +66,59 @@
       }
     },
     {
+      "content": "docs(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "docs conventional commit",
+      "matches": {
+        "docs": true
+      }
+    },
+    {
+      "content": "fix(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "fix conventional commit",
+      "matches": {
+        "fix": true
+      }
+    },
+    {
+      "content": "test(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "test conventional commit",
+      "matches": {
+        "test": true
+      }
+    },
+    {
       "content": "style(${1:scope}): ${2:title}\n\n$0",
       "doc": "",
       "label": "style conventional commit",
       "matches": {
         "style": true
+      }
+    },
+    {
+      "content": "feat(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "feat conventional commit",
+      "matches": {
+        "feat": true
+      }
+    },
+    {
+      "content": "refactor(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "refactor conventional commit",
+      "matches": {
+        "refactor": true
+      }
+    },
+    {
+      "content": "perf(${1:scope}): ${2:title}\n\n$0",
+      "doc": "",
+      "label": "perf conventional commit",
+      "matches": {
+        "perf": true
       }
     },
     {

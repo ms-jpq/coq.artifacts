@@ -10,19 +10,19 @@
       }
     },
     {
+      "content": "nuxtServerInit ({ commit }, { req }) {\n\t${1:data}\n}",
+      "doc": "In universal mode, useful to fetch data on the server and give directly to the client-side.",
+      "label": "nuxt-serverinit",
+      "matches": {
+        "nuxt serverinit": true
+      }
+    },
+    {
       "content": "<nuxt-child $1/>$0",
       "doc": "",
       "label": "nuxt-child",
       "matches": {
         "nuxt child": true
-      }
-    },
-    {
-      "content": "asyncData ({isDev, route, store, env, params, query, req, res, redirect, error}) {\n\treturn { ${1:data} }\n\n},",
-      "doc": "Fetch and pre-render data on the server without using a store. The result from asyncData will be merged with data",
-      "label": "nuxt-async-data",
-      "matches": {
-        "nuxt asyncdata": true
       }
     },
     {
@@ -34,11 +34,19 @@
       }
     },
     {
-      "content": "validate({ params, query, store }) {\n\t${1:data}\n},",
-      "doc": "Validate is called every time before navigating to a new route.",
-      "label": "nuxt-validate",
+      "content": "asyncData ({isDev, route, store, env, params, query, req, res, redirect, error}) {\n\treturn { ${1:data} }\n\n},",
+      "doc": "Fetch and pre-render data on the server without using a store. The result from asyncData will be merged with data",
+      "label": "nuxt-async-data",
       "matches": {
-        "nuxt validate": true
+        "nuxt asyncdata": true
+      }
+    },
+    {
+      "content": "<nuxt-link to=\"$1\">$2</nuxt-link>$0",
+      "doc": "",
+      "label": "nuxt-linkto",
+      "matches": {
+        "nuxt linkto": true
       }
     },
     {
@@ -50,11 +58,11 @@
       }
     },
     {
-      "content": "nuxtServerInit ({ commit }, { req }) {\n\t${1:data}\n}",
-      "doc": "In universal mode, useful to fetch data on the server and give directly to the client-side.",
-      "label": "nuxt-serverinit",
+      "content": "validate({ params, query, store }) {\n\t${1:data}\n},",
+      "doc": "Validate is called every time before navigating to a new route.",
+      "label": "nuxt-validate",
       "matches": {
-        "nuxt serverinit": true
+        "nuxt validate": true
       }
     },
     {
@@ -79,14 +87,6 @@
       "label": "nuxt-watch-query",
       "matches": {
         "nuxt watchquery": true
-      }
-    },
-    {
-      "content": "<nuxt-link to=\"$1\">$2</nuxt-link>$0",
-      "doc": "",
-      "label": "nuxt-linkto",
-      "matches": {
-        "nuxt linkto": true
       }
     }
   ]

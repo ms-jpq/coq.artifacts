@@ -2,6 +2,15 @@
   "extends": [],
   "snippets": [
     {
+      "content": "foreign import ${1:name} ∷ ${2:type}",
+      "doc": "Foreign import",
+      "label": "foreign-import",
+      "matches": {
+        "foreign": true,
+        "fri": true
+      }
+    },
+    {
       "content": "ado\n  ${1:binder} ← ${2:expression}\n\n  in ${3:experssion}",
       "doc": "Ado-block",
       "label": "ado",
@@ -19,21 +28,22 @@
       }
     },
     {
+      "content": "type ${1:type} r =\n  ( ${2:field} ∷ ${3:type}\n  , ${4:field} ∷ ${5:type}\n  | r\n  )",
+      "doc": "Type alias for an open row",
+      "label": "open-row-type-alias",
+      "matches": {
+        "open-row-type-alias": true,
+        "row": true,
+        "rta": true
+      }
+    },
+    {
       "content": "derive instance ${1:type}",
       "doc": "Derive instance",
       "label": "derive-instance",
       "matches": {
         "derive": true,
         "drv": true
-      }
-    },
-    {
-      "content": "foreign import ${1:name} ∷ ${2:type}",
-      "doc": "Foreign import",
-      "label": "foreign-import",
-      "matches": {
-        "foreign": true,
-        "fri": true
       }
     },
     {
@@ -60,16 +70,6 @@
         "derive-newtype": true,
         "dni": true,
         "drvnt": true
-      }
-    },
-    {
-      "content": "type ${1:type} r =\n  ( ${2:field} ∷ ${3:type}\n  , ${4:field} ∷ ${5:type}\n  | r\n  )",
-      "doc": "Type alias for an open row",
-      "label": "open-row-type-alias",
-      "matches": {
-        "open-row-type-alias": true,
-        "row": true,
-        "rta": true
       }
     },
     {

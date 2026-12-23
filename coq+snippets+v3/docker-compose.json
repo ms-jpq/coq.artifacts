@@ -2,219 +2,35 @@
   "extends": [],
   "snippets": [
     {
-      "content": "user: ${1:value}",
+      "content": "cpuset: ${1:value}",
       "doc": "",
-      "label": "User",
+      "label": "CPU Set",
       "matches": {
-        "us": true
+        "cpus": true
       }
     },
     {
-      "content": "working_dir: ${1:dir}",
+      "content": "domainname: ${1:name}",
       "doc": "",
-      "label": "Working Directory",
+      "label": "Domain Name",
       "matches": {
-        "wo": true
+        "dom": true
       }
     },
     {
-      "content": "read_only: ${1:boolean}",
+      "content": "hostname: ${1:name}",
       "doc": "",
-      "label": "Read Only",
+      "label": "Hostname",
       "matches": {
-        "rea": true
+        "ho": true
       }
     },
     {
-      "content": "shm_size: ${1:value}",
+      "content": "ipc: ${1:host}",
       "doc": "",
-      "label": "SHM Size",
+      "label": "IPC",
       "matches": {
-        "sh": true
-      }
-    },
-    {
-      "content": "stdin_open: ${1:boolean}",
-      "doc": "",
-      "label": "Stdin Open",
-      "matches": {
-        "std": true
-      }
-    },
-    {
-      "content": "tty: ${1:boolean}",
-      "doc": "",
-      "label": "TTY",
-      "matches": {
-        "tt": true
-      }
-    },
-    {
-      "content": "driver: ${1:value}",
-      "doc": "",
-      "label": "Driver",
-      "matches": {
-        "driver": true
-      }
-    },
-    {
-      "content": "driver_opts:\n\t\t${1:key}: ${2:value}",
-      "doc": "",
-      "label": "Driver Opts",
-      "matches": {
-        "driver_": true
-      }
-    },
-    {
-      "content": "ipam:\n\t\t${1:value}",
-      "doc": "",
-      "label": "IPAM",
-      "matches": {
-        "ipa": true
-      }
-    },
-    {
-      "content": "healthcheck:\n\t\ttest: ${1:command}",
-      "doc": "",
-      "label": "Health Check",
-      "matches": {
-        "hc": true
-      }
-    },
-    {
-      "content": "version: '3'\nservices:\n\t$1:\n\t\timage: ${2:image}\n\t\tcontainer_name: ${3:container_name}\n\t\tports:\n\t\t\t- \"${4:host_port}:${5:container_port}\"\n\t\tvolumes:\n\t\t\t- ${6:host_volume}:${7:container_volume}\n\t\tenvironment:\n\t\t\t- ${8:env_var}=${9:env_value}",
-      "doc": "A full Docker Compose example snippet",
-      "label": "DockerCompose",
-      "matches": {
-        "docker-compose": true
-      }
-    },
-    {
-      "content": "expose:\n\t\t- ${1:port}",
-      "doc": "",
-      "label": "Expose",
-      "matches": {
-        "exp": true
-      }
-    },
-    {
-      "content": "extends:\n\t\tfile: ${1:file}\n\t\tservice: ${2:name}",
-      "doc": "",
-      "label": "Extends",
-      "matches": {
-        "exten": true
-      }
-    },
-    {
-      "content": "extra_hosts:\n\t\t- ${1:host}:${2:ip}",
-      "doc": "",
-      "label": "Extra Hosts",
-      "matches": {
-        "extr": true
-      }
-    },
-    {
-      "content": "jenkins:\n\timage: jenkins/jenkins:lts\n\tcontainer_name: jenkins\n\tports:\n\t\t- \"8080:8080\"\n\t\t- \"50000:50000\"\n\tvolumes:\n\t\t- jenkins_home:/var/jenkins_home\n\tenvironment:\n\t\t- JENKINS_OPTS=--prefix=/Jenkins",
-      "doc": "A Jenkins Docker Compose example snippet",
-      "label": "JenkinsCompose",
-      "matches": {
-        "jenkins-compose": true
-      }
-    },
-    {
-      "content": "dockerfile: ${1:file}",
-      "doc": "",
-      "label": "Dockerfile",
-      "matches": {
-        "doc": true
-      }
-    },
-    {
-      "content": "volumes:\n\t\t- ${1:value}",
-      "doc": "",
-      "label": "Volumes",
-      "matches": {
-        "volumes": true
-      }
-    },
-    {
-      "content": "labels:\n\t\t${1:dns}: ${2:label}",
-      "doc": "",
-      "label": "Labels",
-      "matches": {
-        "la": true
-      }
-    },
-    {
-      "content": "volume_driver: ${1:driver}",
-      "doc": "",
-      "label": "Volume Driver",
-      "matches": {
-        "volume_": true
-      }
-    },
-    {
-      "content": "links:\n\t\t- ${1:name}",
-      "doc": "",
-      "label": "Links",
-      "matches": {
-        "links": true
-      }
-    },
-    {
-      "content": "volumes_from:\n\t\t- ${1:name}",
-      "doc": "",
-      "label": "Volumes From",
-      "matches": {
-        "volumes_": true
-      }
-    },
-    {
-      "content": "logging:\n\t\tdriver: ${1:driver}\n\t\toptions:\n\t\t\t${2:value}",
-      "doc": "",
-      "label": "Logging",
-      "matches": {
-        "logg": true
-      }
-    },
-    {
-      "content": "external: ${1:boolean}",
-      "doc": "",
-      "label": "External",
-      "matches": {
-        "exter": true
-      }
-    },
-    {
-      "content": "services:\n\t\t${1:name}",
-      "doc": "",
-      "label": "Services",
-      "matches": {
-        "ser": true
-      }
-    },
-    {
-      "content": "log_driver: ${1:driver}",
-      "doc": "",
-      "label": "Log Driver",
-      "matches": {
-        "log_d": true
-      }
-    },
-    {
-      "content": "build:\n\t\t${1:value}",
-      "doc": "",
-      "label": "Build",
-      "matches": {
-        "bu": true
-      }
-    },
-    {
-      "content": "net: ${1:value}",
-      "doc": "",
-      "label": "Net",
-      "matches": {
-        "net": true
+        "ipc": true
       }
     },
     {
@@ -223,22 +39,6 @@
       "label": "Context",
       "matches": {
         "conte": true
-      }
-    },
-    {
-      "content": "network_mode: ${1:value}",
-      "doc": "",
-      "label": "Network Mode",
-      "matches": {
-        "network_": true
-      }
-    },
-    {
-      "content": "networks:\n\t\t- ${1:value}",
-      "doc": "",
-      "label": "Networks",
-      "matches": {
-        "networks": true
       }
     },
     {
@@ -266,27 +66,11 @@
       }
     },
     {
-      "content": "link_local_ips:\n\t\t- ${1:ip}",
-      "doc": "",
-      "label": "Link Local IPs",
-      "matches": {
-        "link_": true
-      }
-    },
-    {
       "content": "args:\n\t\t${1:name}: ${2:value}",
       "doc": "",
       "label": "Args",
       "matches": {
         "ar": true
-      }
-    },
-    {
-      "content": "pid: ${1:host}",
-      "doc": "",
-      "label": "PID",
-      "matches": {
-        "pi": true
       }
     },
     {
@@ -298,27 +82,11 @@
       }
     },
     {
-      "content": "ports:\n\t\t- ${1:value}",
-      "doc": "",
-      "label": "Ports",
-      "matches": {
-        "po": true
-      }
-    },
-    {
       "content": "cap_drop:\n\t\t- ${1:value}",
       "doc": "",
       "label": "Cap Drop",
       "matches": {
         "cap_d": true
-      }
-    },
-    {
-      "content": "stop_signal: ${1:signal}",
-      "doc": "",
-      "label": "Stop Signal",
-      "matches": {
-        "sto": true
       }
     },
     {
@@ -330,27 +98,11 @@
       }
     },
     {
-      "content": "ulimits:\n\t\t${1:value}",
-      "doc": "",
-      "label": "Ulimits",
-      "matches": {
-        "ul": true
-      }
-    },
-    {
       "content": "container_name: ${1:name}",
       "doc": "",
       "label": "Container Name",
       "matches": {
         "conta": true
-      }
-    },
-    {
-      "content": "cpu_shares: ${1:value}",
-      "doc": "",
-      "label": "CPU Shares",
-      "matches": {
-        "cpu_s": true
       }
     },
     {
@@ -362,27 +114,11 @@
       }
     },
     {
-      "content": "cpu_quota: ${1:value}",
-      "doc": "",
-      "label": "CPU Quota",
-      "matches": {
-        "cpu_q": true
-      }
-    },
-    {
       "content": "dns:\n\t\t- ${1:ip}",
       "doc": "",
       "label": "DNS",
       "matches": {
         "dn": true
-      }
-    },
-    {
-      "content": "cpuset: ${1:value}",
-      "doc": "",
-      "label": "CPU Set",
-      "matches": {
-        "cpus": true
       }
     },
     {
@@ -394,27 +130,11 @@
       }
     },
     {
-      "content": "domainname: ${1:name}",
-      "doc": "",
-      "label": "Domain Name",
-      "matches": {
-        "dom": true
-      }
-    },
-    {
       "content": "tmpfs:\n\t\t- ${1:dir}",
       "doc": "",
       "label": "tmpfs",
       "matches": {
         "tm": true
-      }
-    },
-    {
-      "content": "hostname: ${1:name}",
-      "doc": "",
-      "label": "Hostname",
-      "matches": {
-        "ho": true
       }
     },
     {
@@ -426,14 +146,6 @@
       }
     },
     {
-      "content": "ipc: ${1:host}",
-      "doc": "",
-      "label": "IPC",
-      "matches": {
-        "ipc": true
-      }
-    },
-    {
       "content": "env_file:\n\t\t- ${1:file}",
       "doc": "",
       "label": "Env File",
@@ -442,27 +154,27 @@
       }
     },
     {
-      "content": "mem_limit: ${1:value}",
+      "content": "expose:\n\t\t- ${1:port}",
       "doc": "",
-      "label": "Memory Limit",
+      "label": "Expose",
       "matches": {
-        "mem_": true
+        "exp": true
       }
     },
     {
-      "content": "image: ${1:image}",
+      "content": "extends:\n\t\tfile: ${1:file}\n\t\tservice: ${2:name}",
       "doc": "",
-      "label": "Image",
+      "label": "Extends",
       "matches": {
-        "im": true
+        "exten": true
       }
     },
     {
-      "content": "memswap_limit: ${1:value}",
+      "content": "extra_hosts:\n\t\t- ${1:host}:${2:ip}",
       "doc": "",
-      "label": "Mem swap Limit",
+      "label": "Extra Hosts",
       "matches": {
-        "mems": true
+        "extr": true
       }
     },
     {
@@ -474,27 +186,35 @@
       }
     },
     {
-      "content": "version: '${1:3}'",
+      "content": "image: ${1:image}",
       "doc": "",
-      "label": "Version",
+      "label": "Image",
       "matches": {
-        "ver": true
+        "im": true
       }
     },
     {
-      "content": "privileged: ${1:boolean}",
+      "content": "labels:\n\t\t${1:dns}: ${2:label}",
       "doc": "",
-      "label": "Privileged",
+      "label": "Labels",
       "matches": {
-        "pr": true
+        "la": true
       }
     },
     {
-      "content": "log_opt:\n\t\t${1:value}",
+      "content": "dockerfile: ${1:file}",
       "doc": "",
-      "label": "Log Options",
+      "label": "Dockerfile",
       "matches": {
-        "log_o": true
+        "doc": true
+      }
+    },
+    {
+      "content": "logging:\n\t\tdriver: ${1:driver}\n\t\toptions:\n\t\t\t${2:value}",
+      "doc": "",
+      "label": "Logging",
+      "matches": {
+        "logg": true
       }
     },
     {
@@ -506,11 +226,99 @@
       }
     },
     {
-      "content": "ipv4_address: ${1:ip}",
+      "content": "restart: ${1:value}",
       "doc": "",
-      "label": "Ipv4 Address",
+      "label": "Restart",
       "matches": {
-        "ipv4": true
+        "res": true
+      }
+    },
+    {
+      "content": "log_driver: ${1:driver}",
+      "doc": "",
+      "label": "Log Driver",
+      "matches": {
+        "log_d": true
+      }
+    },
+    {
+      "content": "user: ${1:value}",
+      "doc": "",
+      "label": "User",
+      "matches": {
+        "us": true
+      }
+    },
+    {
+      "content": "working_dir: ${1:dir}",
+      "doc": "",
+      "label": "Working Directory",
+      "matches": {
+        "wo": true
+      }
+    },
+    {
+      "content": "read_only: ${1:boolean}",
+      "doc": "",
+      "label": "Read Only",
+      "matches": {
+        "rea": true
+      }
+    },
+    {
+      "content": "net: ${1:value}",
+      "doc": "",
+      "label": "Net",
+      "matches": {
+        "net": true
+      }
+    },
+    {
+      "content": "jenkins:\n\timage: jenkins/jenkins:lts\n\tcontainer_name: jenkins\n\tports:\n\t\t- \"8080:8080\"\n\t\t- \"50000:50000\"\n\tvolumes:\n\t\t- jenkins_home:/var/jenkins_home\n\tenvironment:\n\t\t- JENKINS_OPTS=--prefix=/Jenkins",
+      "doc": "A Jenkins Docker Compose example snippet",
+      "label": "JenkinsCompose",
+      "matches": {
+        "jenkins-compose": true
+      }
+    },
+    {
+      "content": "shm_size: ${1:value}",
+      "doc": "",
+      "label": "SHM Size",
+      "matches": {
+        "sh": true
+      }
+    },
+    {
+      "content": "links:\n\t\t- ${1:name}",
+      "doc": "",
+      "label": "Links",
+      "matches": {
+        "links": true
+      }
+    },
+    {
+      "content": "stdin_open: ${1:boolean}",
+      "doc": "",
+      "label": "Stdin Open",
+      "matches": {
+        "std": true
+      }
+    },
+    {
+      "content": "networks:\n\t\t- ${1:value}",
+      "doc": "",
+      "label": "Networks",
+      "matches": {
+        "networks": true
+      }
+    },
+    {
+      "content": "tty: ${1:boolean}",
+      "doc": "",
+      "label": "TTY",
+      "matches": {
+        "tt": true
       }
     },
     {
@@ -522,11 +330,107 @@
       }
     },
     {
-      "content": "restart: ${1:value}",
+      "content": "driver: ${1:value}",
       "doc": "",
-      "label": "Restart",
+      "label": "Driver",
       "matches": {
-        "res": true
+        "driver": true
+      }
+    },
+    {
+      "content": "volumes:\n\t\t- ${1:value}",
+      "doc": "",
+      "label": "Volumes",
+      "matches": {
+        "volumes": true
+      }
+    },
+    {
+      "content": "version: '${1:3}'",
+      "doc": "",
+      "label": "Version",
+      "matches": {
+        "ver": true
+      }
+    },
+    {
+      "content": "driver_opts:\n\t\t${1:key}: ${2:value}",
+      "doc": "",
+      "label": "Driver Opts",
+      "matches": {
+        "driver_": true
+      }
+    },
+    {
+      "content": "ipv4_address: ${1:ip}",
+      "doc": "",
+      "label": "Ipv4 Address",
+      "matches": {
+        "ipv4": true
+      }
+    },
+    {
+      "content": "volume_driver: ${1:driver}",
+      "doc": "",
+      "label": "Volume Driver",
+      "matches": {
+        "volume_": true
+      }
+    },
+    {
+      "content": "link_local_ips:\n\t\t- ${1:ip}",
+      "doc": "",
+      "label": "Link Local IPs",
+      "matches": {
+        "link_": true
+      }
+    },
+    {
+      "content": "ipam:\n\t\t${1:value}",
+      "doc": "",
+      "label": "IPAM",
+      "matches": {
+        "ipa": true
+      }
+    },
+    {
+      "content": "volumes_from:\n\t\t- ${1:name}",
+      "doc": "",
+      "label": "Volumes From",
+      "matches": {
+        "volumes_": true
+      }
+    },
+    {
+      "content": "pid: ${1:host}",
+      "doc": "",
+      "label": "PID",
+      "matches": {
+        "pi": true
+      }
+    },
+    {
+      "content": "healthcheck:\n\t\ttest: ${1:command}",
+      "doc": "",
+      "label": "Health Check",
+      "matches": {
+        "hc": true
+      }
+    },
+    {
+      "content": "ports:\n\t\t- ${1:value}",
+      "doc": "",
+      "label": "Ports",
+      "matches": {
+        "po": true
+      }
+    },
+    {
+      "content": "external: ${1:boolean}",
+      "doc": "",
+      "label": "External",
+      "matches": {
+        "exter": true
       }
     },
     {
@@ -535,6 +439,102 @@
       "label": "Security Opt",
       "matches": {
         "sec": true
+      }
+    },
+    {
+      "content": "version: '3'\nservices:\n\t$1:\n\t\timage: ${2:image}\n\t\tcontainer_name: ${3:container_name}\n\t\tports:\n\t\t\t- \"${4:host_port}:${5:container_port}\"\n\t\tvolumes:\n\t\t\t- ${6:host_volume}:${7:container_volume}\n\t\tenvironment:\n\t\t\t- ${8:env_var}=${9:env_value}",
+      "doc": "A full Docker Compose example snippet",
+      "label": "DockerCompose",
+      "matches": {
+        "docker-compose": true
+      }
+    },
+    {
+      "content": "services:\n\t\t${1:name}",
+      "doc": "",
+      "label": "Services",
+      "matches": {
+        "ser": true
+      }
+    },
+    {
+      "content": "stop_signal: ${1:signal}",
+      "doc": "",
+      "label": "Stop Signal",
+      "matches": {
+        "sto": true
+      }
+    },
+    {
+      "content": "mem_limit: ${1:value}",
+      "doc": "",
+      "label": "Memory Limit",
+      "matches": {
+        "mem_": true
+      }
+    },
+    {
+      "content": "ulimits:\n\t\t${1:value}",
+      "doc": "",
+      "label": "Ulimits",
+      "matches": {
+        "ul": true
+      }
+    },
+    {
+      "content": "build:\n\t\t${1:value}",
+      "doc": "",
+      "label": "Build",
+      "matches": {
+        "bu": true
+      }
+    },
+    {
+      "content": "cpu_shares: ${1:value}",
+      "doc": "",
+      "label": "CPU Shares",
+      "matches": {
+        "cpu_s": true
+      }
+    },
+    {
+      "content": "network_mode: ${1:value}",
+      "doc": "",
+      "label": "Network Mode",
+      "matches": {
+        "network_": true
+      }
+    },
+    {
+      "content": "log_opt:\n\t\t${1:value}",
+      "doc": "",
+      "label": "Log Options",
+      "matches": {
+        "log_o": true
+      }
+    },
+    {
+      "content": "cpu_quota: ${1:value}",
+      "doc": "",
+      "label": "CPU Quota",
+      "matches": {
+        "cpu_q": true
+      }
+    },
+    {
+      "content": "privileged: ${1:boolean}",
+      "doc": "",
+      "label": "Privileged",
+      "matches": {
+        "pr": true
+      }
+    },
+    {
+      "content": "memswap_limit: ${1:value}",
+      "doc": "",
+      "label": "Mem swap Limit",
+      "matches": {
+        "mems": true
       }
     }
   ]

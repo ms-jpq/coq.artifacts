@@ -11,6 +11,23 @@
       }
     },
     {
+      "content": "import { connect } from 'react-redux'",
+      "doc": "Import connect from Redux",
+      "label": "redux-import-connect",
+      "matches": {
+        "redux import connect": true
+      }
+    },
+    {
+      "content": "const dispatch = useDispatch();",
+      "doc": "Redux useDispatch() hook",
+      "label": "redux-usedispatch-hook",
+      "matches": {
+        "redux usedispatch": true,
+        "rxusdh": true
+      }
+    },
+    {
       "content": "export const ${1:constantName} = '${1:constantName}'",
       "doc": "",
       "label": "redux-const",
@@ -20,12 +37,11 @@
       }
     },
     {
-      "content": "import { useSelector, useDispatch } from 'react-redux';",
-      "doc": "Import Redux hooks (useSelector, useDispatch)",
-      "label": "redux-import-hooks",
+      "content": "const mapStateToProps = (state) => ({\n\t${1}\n})\n\nconst mapDispatchToProps = {\n\t\n}",
+      "doc": "Creates mapStateToProps function.",
+      "label": "redux-map-to-props",
       "matches": {
-        "irrh": true,
-        "redux import hooks": true
+        "redux map props": true
       }
     },
     {
@@ -38,23 +54,6 @@
       }
     },
     {
-      "content": "const $1 = useSelector(state => state.$1);",
-      "doc": "Redux useSelector() hook",
-      "label": "redux-useselector",
-      "matches": {
-        "redux useselector": true,
-        "uss": true
-      }
-    },
-    {
-      "content": "import { connect } from 'react-redux'",
-      "doc": "Import connect from Redux",
-      "label": "redux-import-connect",
-      "matches": {
-        "redux import connect": true
-      }
-    },
-    {
       "content": "const $1 = $2 => dispatch($3);",
       "doc": "Redux dispatch hook",
       "label": "redux-dispatch-hook",
@@ -64,20 +63,21 @@
       }
     },
     {
-      "content": "const mapStateToProps = (state) => ({\n\t${1}\n})\n\nconst mapDispatchToProps = {\n\t\n}",
-      "doc": "Creates mapStateToProps function.",
-      "label": "redux-map-to-props",
+      "content": "import { useSelector, useDispatch } from 'react-redux';",
+      "doc": "Import Redux hooks (useSelector, useDispatch)",
+      "label": "redux-import-hooks",
       "matches": {
-        "redux map props": true
+        "irrh": true,
+        "redux import hooks": true
       }
     },
     {
-      "content": "const dispatch = useDispatch();",
-      "doc": "Redux useDispatch() hook",
-      "label": "redux-usedispatch-hook",
+      "content": "const $1 = useSelector(state => state.$1);",
+      "doc": "Redux useSelector() hook",
+      "label": "redux-useselector",
       "matches": {
-        "redux usedispatch": true,
-        "rxusdh": true
+        "redux useselector": true,
+        "uss": true
       }
     }
   ]

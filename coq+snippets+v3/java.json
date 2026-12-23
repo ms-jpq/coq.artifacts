@@ -5,11 +5,11 @@
   ],
   "snippets": [
     {
-      "content": "public static ${1:void} ${2:name}(${3}) {\n\t$0\n}",
-      "doc": "public static method",
-      "label": "Public static method",
+      "content": "import ${1:PackageName}",
+      "doc": "Import statement",
+      "label": "import",
       "matches": {
-        "public_static_method": true
+        "import": true
       }
     },
     {
@@ -21,27 +21,11 @@
       }
     },
     {
-      "content": "for (${1:type} ${2:var} : ${3:iterable}) {\n\t$0\n}",
-      "doc": "Enhanced for loop",
-      "label": "foreach",
+      "content": "protected ${1:void} ${2:name}(${3}) {\n\t$0\n}",
+      "doc": "Protected method",
+      "label": "Protected Method",
       "matches": {
-        "foreach": true
-      }
-    },
-    {
-      "content": "public class ${1:TM_FILENAME_BASE} {\n\t$0\n}",
-      "doc": "Public class",
-      "label": "class",
-      "matches": {
-        "class": true
-      }
-    },
-    {
-      "content": "System.out.println($0);",
-      "doc": "Print to standard out",
-      "label": "sysout",
-      "matches": {
-        "sysout": true
+        "protected_method": true
       }
     },
     {
@@ -53,11 +37,11 @@
       }
     },
     {
-      "content": "System.err.println($0);",
-      "doc": "Print to standard err",
-      "label": "syserr",
+      "content": "for (${1:type} ${2:var} : ${3:iterable}) {\n\t$0\n}",
+      "doc": "Enhanced for loop",
+      "label": "foreach",
       "matches": {
-        "syserr": true
+        "foreach": true
       }
     },
     {
@@ -69,11 +53,35 @@
       }
     },
     {
-      "content": "import ${1:PackageName}",
-      "doc": "Import statement",
-      "label": "import",
+      "content": "/**\n * ${1:A one-line summary.}\n *\n * ${2:Description.}$0\n */",
+      "doc": "A simple Java comment block with short summary and description. Useful when the user prefers to manually add the other documentation tags.",
+      "label": "comment_simple",
       "matches": {
-        "import": true
+        "/*": true
+      }
+    },
+    {
+      "content": "/**\n * ${1:A one-line summary.}\n *\n * ${2:Description.}$0\n *\n * @param ${4:name}  ${5:Type and description of the parameter.}\n * @return ${6:Type and description of the returned object.}\n *\n * @example\n * ```\n * ${7:Write me later}\n * ```\n */",
+      "doc": "A Java comment block including short summary, description, param, return, and examples.",
+      "label": "comment",
+      "matches": {
+        "/**": true
+      }
+    },
+    {
+      "content": "while (${1:condition}) {\n\t$0\n}",
+      "doc": "While Statement",
+      "label": "While Statement",
+      "matches": {
+        "while": true
+      }
+    },
+    {
+      "content": "package ${1:PackageName}",
+      "doc": "Package statement",
+      "label": "package",
+      "matches": {
+        "package": true
       }
     },
     {
@@ -82,6 +90,86 @@
       "label": "Do-While Statement",
       "matches": {
         "dowhile": true
+      }
+    },
+    {
+      "content": "System.out.println($0);",
+      "doc": "Print to standard out",
+      "label": "sysout",
+      "matches": {
+        "sysout": true
+      }
+    },
+    {
+      "content": "try ($1) {\n\t$2\n} catch (${3:Exception} ${4:e}) {\n\t$5//${0:TODO}: handle exception\n}",
+      "doc": "",
+      "label": "tryresources",
+      "matches": {
+        "try_resources": true
+      }
+    },
+    {
+      "content": "${1:Object} ${2:foo} = new ${1:Object}();",
+      "doc": "Create new Object",
+      "label": "newObject",
+      "matches": {
+        "new": true
+      }
+    },
+    {
+      "content": "try {\n\t$1\n} catch (${2:Exception} ${3:e}) {\n\t$4//${0:TODO}: handle exception\n}",
+      "doc": "try/catch block",
+      "label": "trycatch",
+      "matches": {
+        "try_catch": true
+      }
+    },
+    {
+      "content": "if (${1:condition}) {\n\t$0\n}",
+      "doc": "if statement",
+      "label": "if",
+      "matches": {
+        "if": true
+      }
+    },
+    {
+      "content": "public ${1:String} ${2:name};",
+      "doc": "Public field",
+      "label": "Public field",
+      "matches": {
+        "public_field": true
+      }
+    },
+    {
+      "content": "private ${1:void} ${2:name}($3) {\n\t$0\n}",
+      "doc": "private method",
+      "label": "private_method",
+      "matches": {
+        "private_method": true
+      }
+    },
+    {
+      "content": "private ${1:String} ${2:name};",
+      "doc": "Private field",
+      "label": "Private field",
+      "matches": {
+        "private_field": true
+      }
+    },
+    {
+      "content": "switch (${1:key}) {\n\tcase ${2:value}:\n\t\t$0\n\t\tbreak;\n\n\tdefault:\n\t\tbreak;\n}",
+      "doc": "Switch Statement",
+      "label": "Switch Statement",
+      "matches": {
+        "switch": true
+      }
+    },
+    {
+      "content": "public ${1:void} ${2:name}(${3}) {\n\t$0\n}",
+      "doc": "public method",
+      "label": "Public method",
+      "matches": {
+        "public_method": true
       }
     },
     {
@@ -101,107 +189,11 @@
       }
     },
     {
-      "content": "package ${1:PackageName}",
-      "doc": "Package statement",
-      "label": "package",
+      "content": "System.err.println($0);",
+      "doc": "Print to standard err",
+      "label": "syserr",
       "matches": {
-        "package": true
-      }
-    },
-    {
-      "content": "switch (${1:key}) {\n\tcase ${2:value}:\n\t\t$0\n\t\tbreak;\n\n\tdefault:\n\t\tbreak;\n}",
-      "doc": "Switch Statement",
-      "label": "Switch Statement",
-      "matches": {
-        "switch": true
-      }
-    },
-    {
-      "content": "${1:Object} ${2:foo} = new ${1:Object}();",
-      "doc": "Create new Object",
-      "label": "newObject",
-      "matches": {
-        "new": true
-      }
-    },
-    {
-      "content": "try ($1) {\n\t$2\n} catch (${3:Exception} ${4:e}) {\n\t$5//${0:TODO}: handle exception\n}",
-      "doc": "",
-      "label": "tryresources",
-      "matches": {
-        "try_resources": true
-      }
-    },
-    {
-      "content": "public ${1:String} ${2:name};",
-      "doc": "Public field",
-      "label": "Public field",
-      "matches": {
-        "public_field": true
-      }
-    },
-    {
-      "content": "protected ${1:void} ${2:name}(${3}) {\n\t$0\n}",
-      "doc": "Protected method",
-      "label": "Protected Method",
-      "matches": {
-        "protected_method": true
-      }
-    },
-    {
-      "content": "while (${1:condition}) {\n\t$0\n}",
-      "doc": "While Statement",
-      "label": "While Statement",
-      "matches": {
-        "while": true
-      }
-    },
-    {
-      "content": "private ${1:String} ${2:name};",
-      "doc": "Private field",
-      "label": "Private field",
-      "matches": {
-        "private_field": true
-      }
-    },
-    {
-      "content": "private ${1:void} ${2:name}($3) {\n\t$0\n}",
-      "doc": "private method",
-      "label": "private_method",
-      "matches": {
-        "private_method": true
-      }
-    },
-    {
-      "content": "if (${1:condition}) {\n\t$0\n}",
-      "doc": "if statement",
-      "label": "if",
-      "matches": {
-        "if": true
-      }
-    },
-    {
-      "content": "public ${1:void} ${2:name}(${3}) {\n\t$0\n}",
-      "doc": "public method",
-      "label": "Public method",
-      "matches": {
-        "public_method": true
-      }
-    },
-    {
-      "content": "if (${1:condition}) {\n\t$2\n} else {\n\t$0\n}",
-      "doc": "if/else statement",
-      "label": "ifelse",
-      "matches": {
-        "ifelse": true
-      }
-    },
-    {
-      "content": "for (${1:int} ${2:i} = ${3:0}; $2 < ${4:max}; $2++) {\n\t$0\n}",
-      "doc": "Indexed for loop",
-      "label": "fori",
-      "matches": {
-        "fori": true
+        "syserr": true
       }
     },
     {
@@ -213,11 +205,35 @@
       }
     },
     {
-      "content": "try {\n\t$1\n} catch (${2:Exception} ${3:e}) {\n\t$4//${0:TODO}: handle exception\n}",
-      "doc": "try/catch block",
-      "label": "trycatch",
+      "content": "for (${1:int} ${2:i} = ${3:0}; $2 < ${4:max}; $2++) {\n\t$0\n}",
+      "doc": "Indexed for loop",
+      "label": "fori",
       "matches": {
-        "try_catch": true
+        "fori": true
+      }
+    },
+    {
+      "content": "if (${1:condition}) {\n\t$2\n} else {\n\t$0\n}",
+      "doc": "if/else statement",
+      "label": "ifelse",
+      "matches": {
+        "ifelse": true
+      }
+    },
+    {
+      "content": "public class ${1:${TM_FILENAME_BASE}} {\n\t$0\n}",
+      "doc": "Public class",
+      "label": "class",
+      "matches": {
+        "class": true
+      }
+    },
+    {
+      "content": "public static ${1:void} ${2:name}(${3}) {\n\t$0\n}",
+      "doc": "public static method",
+      "label": "Public static method",
+      "matches": {
+        "public_static_method": true
       }
     },
     {

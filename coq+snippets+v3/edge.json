@@ -2,22 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "@can('${1:ability}', ${2:args})\n  $3\n@end",
-      "doc": "Edge: can tag from @adonisjs/bouncer allows you write conditionals around the bouncer permissions.",
-      "label": "edge: Bouncer can guard",
-      "matches": {
-        "@can": true
-      }
-    },
-    {
-      "content": "await driveSignedUrl('${1:location}'${2:, 'optionalDiskName'})",
-      "doc": "Get signed URL to a file using AdonisJS drive",
-      "label": "edge: driveSignedUrl",
-      "matches": {
-        "driveSignedUrl": true
-      }
-    },
-    {
       "content": "@cannot('${1:ability}', ${2:args})\n  $3\n@end",
       "doc": "Edge: cannot tag from @adonisjs/bouncer allows you write conditionals around the bouncer permissions.",
       "label": "edge: Bouncer cannot guard",
@@ -26,11 +10,11 @@
       }
     },
     {
-      "content": "await driveUrl('${1:location}'${2:, 'optionalDiskName'})",
-      "doc": "Get URL to a file using AdonisJS drive",
-      "label": "edge: driveUrl",
+      "content": "signedRoute('${1:routeName}', ${2:[args]})",
+      "doc": "Make signed URL for a route",
+      "label": "edge: signedRoute",
       "matches": {
-        "driveUrl": true
+        "signedRoute": true
       }
     },
     {
@@ -42,27 +26,11 @@
       }
     },
     {
-      "content": "{{ $1 }}",
-      "doc": "Edge: block tag",
-      "label": "edge: Block",
-      "matches": {
-        "block": true
-      }
-    },
-    {
       "content": "@debugger",
       "doc": "Edge: debugger tag is an inline tag. It drops the debugger keyword to the template output. You can use the chrome devtools to debug the compiled templates.",
       "label": "edge: Debugger",
       "matches": {
         "@debugger": true
-      }
-    },
-    {
-      "content": "{{-- $1 --}}",
-      "doc": "Edge: comment tag",
-      "label": "edge: Comment",
-      "matches": {
-        "comment": true
       }
     },
     {
@@ -74,11 +42,11 @@
       }
     },
     {
-      "content": "@if($1)\n  $2\n@end",
-      "doc": "Edge: if tag accepts the expression to evaluate as the only argument.",
-      "label": "edge: Conditional",
+      "content": "toBytes(${1:'1MB'})",
+      "doc": "Convert human readable expression to bytes",
+      "label": "edge: toBytes",
       "matches": {
-        "@if": true
+        "toBytes": true
       }
     },
     {
@@ -90,11 +58,11 @@
       }
     },
     {
-      "content": "flashMessages.get('$1', $2)",
-      "doc": "Get flash message value",
-      "label": "edge: flashMessages.get",
+      "content": "toMs(${1:'1min'})",
+      "doc": "Convert human readable expression to milliseconds",
+      "label": "edge: toMs",
       "matches": {
-        "flashMessages.get": true
+        "toMs": true
       }
     },
     {
@@ -106,11 +74,11 @@
       }
     },
     {
-      "content": "flashMessages.has('$1')",
-      "doc": "Check if a flash message exists",
-      "label": "edge: flashMessages.has",
+      "content": "toSentence([${1:'car'}, ${2: 'truck'}, ${3: 'van'}], { separator: ', ', lastSeparator: ', or ' })",
+      "doc": "Convert an array to a sentence",
+      "label": "edge: toSentence",
       "matches": {
-        "flashMessages.has": true
+        "toSentence": true
       }
     },
     {
@@ -127,14 +95,6 @@
       "label": "edge: app.nodeEnvironment",
       "matches": {
         "app.nodeEnvironment": true
-      }
-    },
-    {
-      "content": "inspect($1)",
-      "doc": "inspect global helper to inspect a value or the entire state of the template. The helper method can pretty print the following JavaScript primitives.",
-      "label": "edge: inspect",
-      "matches": {
-        "inspect": true
       }
     },
     {
@@ -162,19 +122,27 @@
       }
     },
     {
-      "content": "ordinalize(${1:value})",
-      "doc": "Ordinalize a string or a number value",
-      "label": "edge: ordinalize",
+      "content": "t('${1:value}')",
+      "doc": "The t helper is an alias for the i18n.formatMessage method",
+      "label": "edge: t",
       "matches": {
-        "ordinalize": true
+        "t": true
       }
     },
     {
-      "content": "pluralize(${1:value}${2:, optionalCount})",
-      "doc": "Pluralize a word",
-      "label": "edge: pluralize",
+      "content": "{{ getDefaultLocale() }}",
+      "doc": "Returns the default locale for the application",
+      "label": "edge: getDefaultLocale",
       "matches": {
-        "pluralize": true
+        "getDefaultLocale()": true
+      }
+    },
+    {
+      "content": "{{ getSupportedLocales() }}",
+      "doc": "Returns an array of the supported locales",
+      "label": "edge: getSupportedLocales",
+      "matches": {
+        "getSupportedLocales()": true
       }
     },
     {
@@ -186,11 +154,19 @@
       }
     },
     {
-      "content": "prettyBytes(${1:1024})",
-      "doc": "Pretty print bytes to human readable string",
-      "label": "edge: prettyBytes",
+      "content": "cspNonce",
+      "doc": "Use csp nonce on script tag",
+      "label": "edge: cspNonce",
       "matches": {
-        "prettyBytes": true
+        "cspNonce": true
+      }
+    },
+    {
+      "content": "{{ $1 }}",
+      "doc": "Edge: block tag",
+      "label": "edge: Block",
+      "matches": {
+        "block": true
       }
     },
     {
@@ -202,27 +178,27 @@
       }
     },
     {
-      "content": "prettyMs(${1:60000})",
-      "doc": "Pretty print milliseconds to human readable string",
-      "label": "edge: prettyMs",
+      "content": "{{-- $1 --}}",
+      "doc": "Edge: comment tag",
+      "label": "edge: Comment",
       "matches": {
-        "prettyMs": true
+        "comment": true
       }
     },
     {
-      "content": "\\$props.serialize(${1:optionalObjectToMerge})",
-      "doc": "Serialize component props to HTML attributes",
-      "label": "edge: props.serialize",
+      "content": "{{ csrfToken }}",
+      "doc": "Add inline csrf token as content",
+      "label": "edge: csrfToken",
       "matches": {
-        "psl": true
+        "csrfToken": true
       }
     },
     {
-      "content": "\\$props.serializeExcept([$1], ${2:optionalObjectToMerge})",
-      "doc": "Serialize selected component props to HTML attributes",
-      "label": "edge: props.serializeExcept",
+      "content": "@if($1)\n  $2\n@end",
+      "doc": "Edge: if tag accepts the expression to evaluate as the only argument.",
+      "label": "edge: Conditional",
       "matches": {
-        "psle": true
+        "@if": true
       }
     },
     {
@@ -234,19 +210,11 @@
       }
     },
     {
-      "content": "\\$props.serializeOnly([$1], ${2:optionalObjectToMerge})",
-      "doc": "Serialize selected component props to HTML attributes",
-      "label": "edge: props.serializeOnly",
+      "content": "inspect(flashMessages.all())",
+      "doc": "Inspect all messages",
+      "label": "edge: flashMessages.all",
       "matches": {
-        "pslo": true
-      }
-    },
-    {
-      "content": "route('${1:routeName}', ${2:[args]})",
-      "doc": "Make URL for a route",
-      "label": "edge: route",
-      "matches": {
-        "route": true
+        "inspect(flashMessages.all())": true
       }
     },
     {
@@ -258,11 +226,43 @@
       }
     },
     {
+      "content": "flashMessages.get('$1', $2)",
+      "doc": "Get flash message value",
+      "label": "edge: flashMessages.get",
+      "matches": {
+        "flashMessages.get": true
+      }
+    },
+    {
+      "content": "await driveUrl('${1:location}'${2:, 'optionalDiskName'})",
+      "doc": "Get URL to a file using AdonisJS drive",
+      "label": "edge: driveUrl",
+      "matches": {
+        "driveUrl": true
+      }
+    },
+    {
+      "content": "flashMessages.has('$1')",
+      "doc": "Check if a flash message exists",
+      "label": "edge: flashMessages.has",
+      "matches": {
+        "flashMessages.has": true
+      }
+    },
+    {
       "content": "@unless($1)\n  $2\n@else\n  $3\n@end",
       "doc": "Edge: unless tag inverse if statement.",
       "label": "edge: Inverse conditional",
       "matches": {
         "@unless": true
+      }
+    },
+    {
+      "content": "inspect($1)",
+      "doc": "inspect global helper to inspect a value or the entire state of the template. The helper method can pretty print the following JavaScript primitives.",
+      "label": "edge: inspect",
+      "matches": {
+        "inspect": true
       }
     },
     {
@@ -274,11 +274,11 @@
       }
     },
     {
-      "content": "signedRoute('${1:routeName}', ${2:[args]})",
-      "doc": "Make signed URL for a route",
-      "label": "edge: signedRoute",
+      "content": "env('${1:key}')",
+      "doc": "Get environment variable value",
+      "label": "edge: env",
       "matches": {
-        "signedRoute": true
+        "env": true
       }
     },
     {
@@ -298,19 +298,19 @@
       }
     },
     {
+      "content": "ordinalize(${1:value})",
+      "doc": "Ordinalize a string or a number value",
+      "label": "edge: ordinalize",
+      "matches": {
+        "ordinalize": true
+      }
+    },
+    {
       "content": "@!component('${1:name}')",
       "doc": "Edge: inline component tag allows you to use an Edge template as a component.",
       "label": "edge: Inline component",
       "matches": {
         "@!component": true
-      }
-    },
-    {
-      "content": "toBytes(${1:'1MB'})",
-      "doc": "Convert human readable expression to bytes",
-      "label": "edge: toBytes",
-      "matches": {
-        "toBytes": true
       }
     },
     {
@@ -322,11 +322,11 @@
       }
     },
     {
-      "content": "toMs(${1:'1min'})",
-      "doc": "Convert human readable expression to milliseconds",
-      "label": "edge: toMs",
+      "content": "pluralize(${1:value}${2:, optionalCount})",
+      "doc": "Pluralize a word",
+      "label": "edge: pluralize",
       "matches": {
-        "toMs": true
+        "pluralize": true
       }
     },
     {
@@ -338,11 +338,11 @@
       }
     },
     {
-      "content": "toSentence([${1:'car'}, ${2: 'truck'}, ${3: 'van'}], { separator: ', ', lastSeparator: ', or ' })",
-      "doc": "Convert an array to a sentence",
-      "label": "edge: toSentence",
+      "content": "prettyBytes(${1:1024})",
+      "doc": "Pretty print bytes to human readable string",
+      "label": "edge: prettyBytes",
       "matches": {
-        "toSentence": true
+        "prettyBytes": true
       }
     },
     {
@@ -354,11 +354,11 @@
       }
     },
     {
-      "content": "truncate(${1:value}, ${2:100})",
-      "doc": "Truncate string after given characters count",
-      "label": "edge: truncate",
+      "content": "prettyMs(${1:60000})",
+      "doc": "Pretty print milliseconds to human readable string",
+      "label": "edge: prettyMs",
       "matches": {
-        "truncate": true
+        "prettyMs": true
       }
     },
     {
@@ -370,19 +370,11 @@
       }
     },
     {
-      "content": "{{ i18n.locale }}",
-      "doc": "An instance of i18n for the default locale is shared with the templates as a global property",
-      "label": "edge: i18n.locale",
+      "content": "\\$props.serialize(${1:optionalObjectToMerge})",
+      "doc": "Serialize component props to HTML attributes",
+      "label": "edge: props.serialize",
       "matches": {
-        "i18n.locale": true
-      }
-    },
-    {
-      "content": "inspect(flashMessages.all())",
-      "doc": "Inspect all messages",
-      "label": "edge: flashMessages.all",
-      "matches": {
-        "inspect(flashMessages.all())": true
+        "psl": true
       }
     },
     {
@@ -394,27 +386,11 @@
       }
     },
     {
-      "content": "{{ csrfToken }}",
-      "doc": "Add inline csrf token as content",
-      "label": "edge: csrfToken",
+      "content": "\\$props.serializeExcept([$1], ${2:optionalObjectToMerge})",
+      "doc": "Serialize selected component props to HTML attributes",
+      "label": "edge: props.serializeExcept",
       "matches": {
-        "csrfToken": true
-      }
-    },
-    {
-      "content": "{{ i18n.formatNumber(${1:value}) }}",
-      "doc": "An instance of i18n and set formatNumber",
-      "label": "edge: i18n.formatNumber()",
-      "matches": {
-        "i18n.formatNumber()": true
-      }
-    },
-    {
-      "content": "cspNonce",
-      "doc": "Use csp nonce on script tag",
-      "label": "edge: cspNonce",
-      "matches": {
-        "cspNonce": true
+        "psle": true
       }
     },
     {
@@ -426,35 +402,43 @@
       }
     },
     {
-      "content": "@super",
-      "doc": "Edge: super tag allows you to inherit the existing content of the section. It is an inline tag and does not accept any arguments.",
-      "label": "edge: Super",
+      "content": "\\$props.serializeOnly([$1], ${2:optionalObjectToMerge})",
+      "doc": "Serialize selected component props to HTML attributes",
+      "label": "edge: props.serializeOnly",
       "matches": {
-        "@super": true
+        "pslo": true
       }
     },
     {
-      "content": "t('${1:value}')",
-      "doc": "The t helper is an alias for the i18n.formatMessage method",
-      "label": "edge: t",
+      "content": "{{ i18n.formatNumber(${1:value}) }}",
+      "doc": "An instance of i18n and set formatNumber",
+      "label": "edge: i18n.formatNumber()",
       "matches": {
-        "t": true
+        "i18n.formatNumber()": true
       }
     },
     {
-      "content": "@!section('${1:name}')",
-      "doc": "Edge: section inline tag use the layout must define all the markup inside the sections exported by the layout",
-      "label": "edge: Inline section",
+      "content": "{{ i18n.locale }}",
+      "doc": "An instance of i18n for the default locale is shared with the templates as a global property",
+      "label": "edge: i18n.locale",
       "matches": {
-        "@!section": true
+        "i18n.locale": true
       }
     },
     {
-      "content": "{{ getDefaultLocale() }}",
-      "doc": "Returns the default locale for the application",
-      "label": "edge: getDefaultLocale",
+      "content": "route('${1:routeName}', ${2:[args]})",
+      "doc": "Make URL for a route",
+      "label": "edge: route",
       "matches": {
-        "getDefaultLocale()": true
+        "route": true
+      }
+    },
+    {
+      "content": "truncate(${1:value}, ${2:100})",
+      "doc": "Truncate string after given characters count",
+      "label": "edge: truncate",
+      "matches": {
+        "truncate": true
       }
     },
     {
@@ -466,19 +450,35 @@
       }
     },
     {
-      "content": "env('${1:key}')",
-      "doc": "Get environment variable value",
-      "label": "edge: env",
+      "content": "@super",
+      "doc": "Edge: super tag allows you to inherit the existing content of the section. It is an inline tag and does not accept any arguments.",
+      "label": "edge: Super",
       "matches": {
-        "env": true
+        "@super": true
       }
     },
     {
-      "content": "{{ getSupportedLocales() }}",
-      "doc": "Returns an array of the supported locales",
-      "label": "edge: getSupportedLocales",
+      "content": "@!section('${1:name}')",
+      "doc": "Edge: section inline tag use the layout must define all the markup inside the sections exported by the layout",
+      "label": "edge: Inline section",
       "matches": {
-        "getSupportedLocales()": true
+        "@!section": true
+      }
+    },
+    {
+      "content": "await driveSignedUrl('${1:location}'${2:, 'optionalDiskName'})",
+      "doc": "Get signed URL to a file using AdonisJS drive",
+      "label": "edge: driveSignedUrl",
+      "matches": {
+        "driveSignedUrl": true
+      }
+    },
+    {
+      "content": "@can('${1:ability}', ${2:args})\n  $3\n@end",
+      "doc": "Edge: can tag from @adonisjs/bouncer allows you write conditionals around the bouncer permissions.",
+      "label": "edge: Bouncer can guard",
+      "matches": {
+        "@can": true
       }
     }
   ]

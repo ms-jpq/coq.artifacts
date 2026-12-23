@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "#######################################\n# ${1:Description of the function.}$0\n# Globals:\n#   ${3:MY_VAR}\n# Arguments:\n#   ${4:None}\n# Outputs:\n#   ${5:Output to STDOUT or STDERR.}\n# Returns:\n#   ${2: Description of the returned value.}\n#######################################",
-      "doc": "A shell comment block for functions, including description, globals, arguments, outputs, and returns. For functions without I/O, use the simple version of this snippet instead.\n\nYou can delete 'Globals'/'Arguments'/'Outputs' in functions with no input/output.\n\nIt doesn't includes, but accepts the optional keywords:\n  'See'\n  'Raises'",
-      "label": "comment",
+      "content": "#######################################\n# ${1:Description of the function.}$0\n#######################################",
+      "doc": "A simple shell comment block for functions, with a description. Useful when the user prefers to add the other documentation tags manually.",
+      "label": "comment_simple",
       "matches": {
-        "###": true
+        "##": true
       }
     },
     {
@@ -18,11 +18,11 @@
       }
     },
     {
-      "content": "#######################################\n# ${1:Description of the function.}$0\n#######################################",
-      "doc": "A simple shell comment block for functions, with a description. Useful when the user prefers to add the other documentation tags manually.",
-      "label": "comment_simple",
+      "content": "#######################################\n# ${1:Description of the function.}$0\n# Globals:\n#   ${3:MY_VAR}\n# Arguments:\n#   ${4:None}\n# Outputs:\n#   ${5:Output to STDOUT or STDERR.}\n# Returns:\n#   ${2: Description of the returned value.}\n#######################################",
+      "doc": "A shell comment block for functions, including description, globals, arguments, outputs, and returns. For functions without I/O, use the simple version of this snippet instead.\n\nYou can delete 'Globals'/'Arguments'/'Outputs' in functions with no input/output.\n\nIt doesn't includes, but accepts the optional keywords:\n  'See'\n  'Raises'",
+      "label": "comment",
       "matches": {
-        "##": true
+        "###": true
       }
     }
   ]

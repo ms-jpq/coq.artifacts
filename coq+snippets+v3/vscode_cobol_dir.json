@@ -2,11 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "copypath\"\\$COBCPY;$1\"\n$0",
+      "content": "ilgen\"${2|sub|}\"\n$0",
       "doc": "",
-      "label": "copypath",
+      "label": "ilgen",
       "matches": {
-        "copypath": true
+        "ilgen": true
       }
     },
     {
@@ -26,14 +26,6 @@
       }
     },
     {
-      "content": "jvmgen\"${2|sub|}\"\n$0",
-      "doc": "",
-      "label": "jvmgen",
-      "matches": {
-        "jvmgen": true
-      }
-    },
-    {
       "content": "sourceformat\"${2|free,variable,fixed|}\"\n$0",
       "doc": "",
       "label": "sourceformat",
@@ -42,11 +34,19 @@
       }
     },
     {
-      "content": "ilgen\"${2|sub|}\"\n$0",
+      "content": "copypath\"\\$COBCPY;$1\"\n$0",
       "doc": "",
-      "label": "ilgen",
+      "label": "copypath",
       "matches": {
-        "ilgen": true
+        "copypath": true
+      }
+    },
+    {
+      "content": "jvmgen\"${2|sub|}\"\n$0",
+      "doc": "",
+      "label": "jvmgen",
+      "matches": {
+        "jvmgen": true
       }
     }
   ]

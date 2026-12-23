@@ -4,6 +4,22 @@
   ],
   "snippets": [
     {
+      "content": "<%= link \"${1:Submit}\", to: ${2:\"/users\"}, method: ${3::delete} %>",
+      "doc": "",
+      "label": "lin",
+      "matches": {
+        "lin": true
+      }
+    },
+    {
+      "content": "<%= $0 %>",
+      "doc": "",
+      "label": "=",
+      "matches": {
+        "=": true
+      }
+    },
+    {
       "content": "<% $0 %>",
       "doc": "",
       "label": "%",
@@ -17,22 +33,6 @@
       "label": "gettext",
       "matches": {
         "gt": true
-      }
-    },
-    {
-      "content": "<%= for ${1:item} <- ${2:items} do %>\n  $0\n<% end %>",
-      "doc": "",
-      "label": "for",
-      "matches": {
-        "for": true
-      }
-    },
-    {
-      "content": "<%= link \"${1:Submit}\", to: ${2:\"/users\"}, method: ${3::delete} %>",
-      "doc": "",
-      "label": "lin",
-      "matches": {
-        "lin": true
       }
     },
     {
@@ -52,11 +52,11 @@
       }
     },
     {
-      "content": "<%= $0 %>",
+      "content": "<%= for ${1:item} <- ${2:items} do %>\n  $0\n<% end %>",
       "doc": "",
-      "label": "=",
+      "label": "for",
       "matches": {
-        "=": true
+        "for": true
       }
     },
     {

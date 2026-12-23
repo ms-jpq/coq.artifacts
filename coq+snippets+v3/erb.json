@@ -2,20 +2,11 @@
   "extends": [],
   "snippets": [
     {
-      "content": "<% if ${1:truevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
-      "doc": "if .. else .. end",
-      "label": "ife",
+      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
+      "doc": "if .. end",
+      "label": "if",
       "matches": {
-        "ife": true
-      }
-    },
-    {
-      "content": "<%= $1 %>",
-      "doc": "render block pe",
-      "label": "render",
-      "matches": {
-        "=": true,
-        "pe": true
+        "if": true
       }
     },
     {
@@ -28,11 +19,11 @@
       }
     },
     {
-      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% end %>",
+      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
       "doc": "unless .. end",
-      "label": "unless",
+      "label": "unlesse",
       "matches": {
-        "unless": true
+        "unlesse": true
       }
     },
     {
@@ -44,27 +35,12 @@
       }
     },
     {
-      "content": "<%= link_to $1, $2 %>",
-      "doc": "link_to helper",
-      "label": "link_to",
+      "content": "<%= $1 %>",
+      "doc": "render block pe",
+      "label": "render",
       "matches": {
-        "lt": true
-      }
-    },
-    {
-      "content": "<% ${1:items}.each do |${2:item}| %>\n  $3\n<% end %>",
-      "doc": "each do",
-      "label": "each",
-      "matches": {
-        "each": true
-      }
-    },
-    {
-      "content": "<% else %>",
-      "doc": "else",
-      "label": "else",
-      "matches": {
-        "else": true
+        "=": true,
+        "pe": true
       }
     },
     {
@@ -76,6 +52,30 @@
       }
     },
     {
+      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% end %>",
+      "doc": "unless .. end",
+      "label": "unless",
+      "matches": {
+        "unless": true
+      }
+    },
+    {
+      "content": "<% else %>",
+      "doc": "else",
+      "label": "else",
+      "matches": {
+        "else": true
+      }
+    },
+    {
+      "content": "<% ${1:items}.each do |${2:item}| %>\n  $3\n<% end %>",
+      "doc": "each do",
+      "label": "each",
+      "matches": {
+        "each": true
+      }
+    },
+    {
       "content": "<% end %>",
       "doc": "end",
       "label": "end",
@@ -84,19 +84,19 @@
       }
     },
     {
-      "content": "<% if ${1:truevalue} %>\n  $2\n<% end %>",
-      "doc": "if .. end",
-      "label": "if",
+      "content": "<%= link_to $1, $2 %>",
+      "doc": "link_to helper",
+      "label": "link_to",
       "matches": {
-        "if": true
+        "lt": true
       }
     },
     {
-      "content": "<% unless ${1:falsevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
-      "doc": "unless .. end",
-      "label": "unlesse",
+      "content": "<% if ${1:truevalue} %>\n  $2\n<% else %>\n  $3\n<% end %>",
+      "doc": "if .. else .. end",
+      "label": "ife",
       "matches": {
-        "unlesse": true
+        "ife": true
       }
     }
   ]

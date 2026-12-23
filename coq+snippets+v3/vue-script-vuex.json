@@ -2,19 +2,19 @@
   "extends": [],
   "snippets": [
     {
-      "content": "import Vue from 'vue';\nimport Vuex from 'vuex';\n\nVue.use(Vuex);\n\nexport const store = new Vuex.Store({\n\tstate: {\n\t\t${1:key}: ${2:value}\n\t}\n});",
-      "doc": "Base for Vuex store",
-      "label": "Vuex Store",
-      "matches": {
-        "vstore": true
-      }
-    },
-    {
       "content": "export const state = () => ({\n\tvalue: 'myvalue'\n})\n\nexport const getters = {\n\tgetterValue: state => {\n\t\treturn state.value\n\t}\n}\n\nexport const mutations = {\n\tupdateValue: (state, payload) => {\n\t\tstate.value = payload\n\t}\n}\n\nexport const actions = {\n\tupdateActionValue({ commit }) {\n\t\tcommit('updateValue', payload)\n\t}\n}",
       "doc": "vuex store 2",
       "label": "Vuex Store 2",
       "matches": {
         "vstore2": true
+      }
+    },
+    {
+      "content": "import Vue from 'vue';\nimport Vuex from 'vuex';\n\nVue.use(Vuex);\n\nexport const store = new Vuex.Store({\n\tstate: {\n\t\t${1:key}: ${2:value}\n\t}\n});",
+      "doc": "Base for Vuex store",
+      "label": "Vuex Store",
+      "matches": {
+        "vstore": true
       }
     },
     {

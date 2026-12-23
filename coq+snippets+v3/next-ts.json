@@ -2,38 +2,6 @@
   "extends": [],
   "snippets": [
     {
-      "content": "${1:${TM_FILENAME_BASE}}.getInitialProps = async ({ req }) => {\n\treturn $2\n}",
-      "doc": "Next.js Get initial props outside Component",
-      "label": "Next.js Get initial props outside Component",
-      "matches": {
-        "gip": true
-      }
-    },
-    {
-      "content": "import { InferGetServerSidePropsType } from 'next'",
-      "doc": "Next.js InferGetServerSidePropsType import",
-      "label": "import Next.js InferGetServerSidePropsType",
-      "matches": {
-        "ifgss": true
-      }
-    },
-    {
-      "content": "static async getInitialProps() {\n\treturn { $1 };\n}",
-      "doc": "Next.js static async getInitialProps() inside Class Component",
-      "label": "Next.js getInitialProps() inside Class Component",
-      "matches": {
-        "cgip": true
-      }
-    },
-    {
-      "content": "import { GetStaticPaths } from 'next'",
-      "doc": "Next.js GetStaticPaths type import",
-      "label": "import Next.js GetStaticPaths type",
-      "matches": {
-        "igspt": true
-      }
-    },
-    {
       "content": "import { InferGetStaticPropsType } from 'next'",
       "doc": "Next.js InferGetStaticPropsType import",
       "label": "import Next.js InferGetStaticPropsType",
@@ -47,22 +15,6 @@
       "label": "Next.js getStaticProps() export",
       "matches": {
         "gsp": true
-      }
-    },
-    {
-      "content": "export const getServerSideProps: GetServerSideProps = async (context) => {\n\treturn {\n\t\tprops: {$1}\n\t};\n}",
-      "doc": "Next.js getServerSideProps() export https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering",
-      "label": "Next.js getServerSideProps() export",
-      "matches": {
-        "gssp": true
-      }
-    },
-    {
-      "content": "function ${1:${TM_FILENAME_BASE}}({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) {\n\treturn $2\n}",
-      "doc": "use InferGetServerSidePropsType snippet",
-      "label": "use Next.js InferGetServerSidePropsType",
-      "matches": {
-        "ufgss": true
       }
     },
     {
@@ -87,6 +39,54 @@
       "label": "Next.js getStaticPaths() export",
       "matches": {
         "gspt": true
+      }
+    },
+    {
+      "content": "function ${1:${TM_FILENAME_BASE}}({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) {\n\treturn $2\n}",
+      "doc": "use InferGetServerSidePropsType snippet",
+      "label": "use Next.js InferGetServerSidePropsType",
+      "matches": {
+        "ufgss": true
+      }
+    },
+    {
+      "content": "${1:${TM_FILENAME_BASE}}.getInitialProps = async ({ req }) => {\n\treturn $2\n}",
+      "doc": "Next.js Get initial props outside Component",
+      "label": "Next.js Get initial props outside Component",
+      "matches": {
+        "gip": true
+      }
+    },
+    {
+      "content": "import { InferGetServerSidePropsType } from 'next'",
+      "doc": "Next.js InferGetServerSidePropsType import",
+      "label": "import Next.js InferGetServerSidePropsType",
+      "matches": {
+        "ifgss": true
+      }
+    },
+    {
+      "content": "export const getServerSideProps: GetServerSideProps = async (context) => {\n\treturn {\n\t\tprops: {$1}\n\t};\n}",
+      "doc": "Next.js getServerSideProps() export https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering",
+      "label": "Next.js getServerSideProps() export",
+      "matches": {
+        "gssp": true
+      }
+    },
+    {
+      "content": "static async getInitialProps() {\n\treturn { $1 };\n}",
+      "doc": "Next.js static async getInitialProps() inside Class Component",
+      "label": "Next.js getInitialProps() inside Class Component",
+      "matches": {
+        "cgip": true
+      }
+    },
+    {
+      "content": "import { GetStaticPaths } from 'next'",
+      "doc": "Next.js GetStaticPaths type import",
+      "label": "import Next.js GetStaticPaths type",
+      "matches": {
+        "igspt": true
       }
     },
     {

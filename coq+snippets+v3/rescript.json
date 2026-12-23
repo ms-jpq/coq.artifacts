@@ -2,6 +2,92 @@
   "extends": [],
   "snippets": [
     {
+      "content": "Belt.Int.toString(${1:10})",
+      "doc": "",
+      "label": "Belt. toString",
+      "matches": {
+        "bts": true,
+        "btstr": true
+      }
+    },
+    {
+      "content": "try {\n\t${1:expression}\n} catch {\n| ${2:MyException} => ${3:expression}\n}",
+      "doc": "",
+      "label": "Try",
+      "matches": {
+        "try": true
+      }
+    },
+    {
+      "content": "if ${1:a} {${2:b}} else {${3:c}}",
+      "doc": "",
+      "label": "if inline",
+      "matches": {
+        "ifi": true
+      }
+    },
+    {
+      "content": "@val external ${1:setTimeout}: ${2:(unit => unit, int) => float} = \"${3:setTimeout}\"",
+      "doc": "",
+      "label": "Global External Object",
+      "matches": {
+        "@bs": true,
+        "external": true
+      }
+    },
+    {
+      "content": "let {${1:a}} = ${2:data}",
+      "doc": "",
+      "label": "Object destructuring",
+      "matches": {
+        "dob": true
+      }
+    },
+    {
+      "content": "let [${1:a}] = ${2:data}",
+      "doc": "",
+      "label": "Array destructuring",
+      "matches": {
+        "dar": true
+      }
+    },
+    {
+      "content": "type ${1:x} = ${2:int}",
+      "doc": "",
+      "label": "type",
+      "matches": {
+        "t": true,
+        "tp": true,
+        "type": true
+      }
+    },
+    {
+      "content": "raise(${1:SomeError}(${2:// write your text}))",
+      "doc": "",
+      "label": "Raise exception",
+      "matches": {
+        "raise": true,
+        "rs": true
+      }
+    },
+    {
+      "content": "@module external ${1:leftPad}: ${2:(string, int) => string} = \"${3:leftPad}\"",
+      "doc": "",
+      "label": "JS Module Default External",
+      "matches": {
+        "@bs": true,
+        "external": true
+      }
+    },
+    {
+      "content": "@genType",
+      "doc": "",
+      "label": "@genType",
+      "matches": {
+        "gt": true
+      }
+    },
+    {
       "content": "let ${1:x} = ref(${2:\"hello\"})",
       "doc": "",
       "label": "mutable variable",
@@ -12,29 +98,37 @@
       }
     },
     {
-      "content": "@deprecated(\"${1:This field deprecated}. Use ${2:something} instead\")",
+      "content": "@genType.as(\"${1:CB}\")",
       "doc": "",
-      "label": "compiler deprecation warn",
+      "label": "@genType alias",
       "matches": {
-        "@dw": true
+        "gta": true
       }
     },
     {
-      "content": "type ${1:x}<'${2:a}> = ${3:int}",
+      "content": "@@warning(\"${1:-27}\")",
       "doc": "",
-      "label": "type with generic",
+      "label": "@@warning",
       "matches": {
-        "tpg": true,
-        "typeg": true
+        "@w": true
       }
     },
     {
-      "content": "%%raw(`\n\t${1://js code}\n`)",
+      "content": "module ${1:Name} = {\n\t${2:// Module contents}\n}",
       "doc": "",
-      "label": "Top level js embed",
+      "label": "Module",
       "matches": {
-        "tle": true,
-        "tlr": true
+        "module": true
+      }
+    },
+    {
+      "content": "let ${1:x} = ${2:\"hello\"}",
+      "doc": "",
+      "label": "variable",
+      "matches": {
+        "l": true,
+        "let": true,
+        "var": true
       }
     },
     {
@@ -47,13 +141,12 @@
       }
     },
     {
-      "content": "%raw(\"${1://js expression}\")",
+      "content": "%%raw(`\n\t${1://js code}\n`)",
       "doc": "",
-      "label": "expression level js embed",
+      "label": "Top level js embed",
       "matches": {
-        "ele": true,
-        "elr": true,
-        "exe": true
+        "tle": true,
+        "tlr": true
       }
     },
     {
@@ -75,71 +168,13 @@
       }
     },
     {
-      "content": "@react.component\nlet make = (${1}) => {\n\t${2}\n}",
+      "content": "%raw(\"${1://js expression}\")",
       "doc": "",
-      "label": "React Component",
+      "label": "expression level js embed",
       "matches": {
-        "@react": true,
-        "react.component": true
-      }
-    },
-    {
-      "content": "Js.info(${1:something})",
-      "doc": "",
-      "label": "console.info",
-      "matches": {
-        "ci": true,
-        "coi": true
-      }
-    },
-    {
-      "content": "@as(\"${1:aria-label}\")",
-      "doc": "",
-      "label": "alias",
-      "matches": {
-        "@a": true
-      }
-    },
-    {
-      "content": "let ${1:doSomeStuff} = (${2}) => {\n\t${0}\n}",
-      "doc": "",
-      "label": "function",
-      "matches": {
-        "function": true
-      }
-    },
-    {
-      "content": "Js.trace(${1:something})",
-      "doc": "",
-      "label": "console.trace",
-      "matches": {
-        "ct": true,
-        "ctr": true
-      }
-    },
-    {
-      "content": "Js.timeStart(${1:something})",
-      "doc": "",
-      "label": "console.timeStart",
-      "matches": {
-        "cts": true
-      }
-    },
-    {
-      "content": "Js.timeEnd(${1:something})",
-      "doc": "",
-      "label": "console.timeEnd",
-      "matches": {
-        "cte": true
-      }
-    },
-    {
-      "content": "Belt.Int.fromString(${1:10})",
-      "doc": "",
-      "label": "Belt. fromString",
-      "matches": {
-        "bfs": true,
-        "bfstr": true
+        "ele": true,
+        "elr": true,
+        "exe": true
       }
     },
     {
@@ -160,158 +195,37 @@
       }
     },
     {
-      "content": "Belt.Int.toString(${1:10})",
+      "content": "let ${1:doSomeStuff} = (${2}) => {\n\t${0}\n}",
       "doc": "",
-      "label": "Belt. toString",
+      "label": "function",
       "matches": {
-        "bts": true,
-        "btstr": true
+        "function": true
       }
     },
     {
-      "content": "@@warning(\"${1:-27}\")",
+      "content": "Js.info(${1:something})",
       "doc": "",
-      "label": "@@warning",
+      "label": "console.info",
       "matches": {
-        "@w": true
+        "ci": true,
+        "coi": true
       }
     },
     {
-      "content": "if ${1:a} {${2:b}} else {${3:c}}",
+      "content": "@react.component\nlet make = (${1}) => {\n\t${2}\n}",
       "doc": "",
-      "label": "if inline",
+      "label": "React Component",
       "matches": {
-        "ifi": true
+        "@react": true,
+        "react.component": true
       }
     },
     {
-      "content": "try {\n\t${1:expression}\n} catch {\n| ${2:MyException} => ${3:expression}\n}",
+      "content": "@deprecated(\"${1:This field deprecated}. Use ${2:something} instead\")",
       "doc": "",
-      "label": "Try",
+      "label": "compiler deprecation warn",
       "matches": {
-        "try": true
-      }
-    },
-    {
-      "content": "${1:a} ? ${2:b} : ${3:c}",
-      "doc": "",
-      "label": "Ternary operator",
-      "matches": {
-        "to": true
-      }
-    },
-    {
-      "content": "@genType.import(\"${1:./MyMath}\")",
-      "doc": "",
-      "label": "@genType import",
-      "matches": {
-        "gti": true
-      }
-    },
-    {
-      "content": "let {${1:a}} = ${2:data}",
-      "doc": "",
-      "label": "Object destructuring",
-      "matches": {
-        "dob": true
-      }
-    },
-    {
-      "content": "Js.error(${1:something})",
-      "doc": "",
-      "label": "console.error",
-      "matches": {
-        "ce": true,
-        "cer": true
-      }
-    },
-    {
-      "content": "let [${1:a}] = ${2:data}",
-      "doc": "",
-      "label": "Array destructuring",
-      "matches": {
-        "dar": true
-      }
-    },
-    {
-      "content": "raise(${1:SomeError}(${2:// write your text}))",
-      "doc": "",
-      "label": "Raise exception",
-      "matches": {
-        "raise": true,
-        "rs": true
-      }
-    },
-    {
-      "content": "@val external ${1:setTimeout}: ${2:(unit => unit, int) => float} = \"${3:setTimeout}\"",
-      "doc": "",
-      "label": "Global External Object",
-      "matches": {
-        "@bs": true,
-        "external": true
-      }
-    },
-    {
-      "content": "let ${1:x} = ${2:\"hello\"}",
-      "doc": "",
-      "label": "variable",
-      "matches": {
-        "l": true,
-        "let": true,
-        "var": true
-      }
-    },
-    {
-      "content": "@genType",
-      "doc": "",
-      "label": "@genType",
-      "matches": {
-        "gt": true
-      }
-    },
-    {
-      "content": "@scope(\"${1:Math}\") @val external ${2:random}: ${3:unit => float} = \"${4:random}\"",
-      "doc": "",
-      "label": "Global External Module",
-      "matches": {
-        "@bs": true,
-        "external": true
-      }
-    },
-    {
-      "content": "type ${1:x} = ${2:int}",
-      "doc": "",
-      "label": "type",
-      "matches": {
-        "t": true,
-        "tp": true,
-        "type": true
-      }
-    },
-    {
-      "content": "@module(\"${1:path}\") external ${2:dirname}: ${3:string => string} = \"${4:dirname}\"",
-      "doc": "",
-      "label": "JS Module External",
-      "matches": {
-        "@bs": true,
-        "external": true
-      }
-    },
-    {
-      "content": "@genType.as(\"${1:CB}\")",
-      "doc": "",
-      "label": "@genType alias",
-      "matches": {
-        "gta": true
-      }
-    },
-    {
-      "content": "@module external ${1:leftPad}: ${2:(string, int) => string} = \"${3:leftPad}\"",
-      "doc": "",
-      "label": "JS Module Default External",
-      "matches": {
-        "@bs": true,
-        "external": true
+        "@dw": true
       }
     },
     {
@@ -324,11 +238,97 @@
       }
     },
     {
-      "content": "module ${1:Name} = {\n\t${2:// Module contents}\n}",
+      "content": "@as(\"${1:aria-label}\")",
       "doc": "",
-      "label": "Module",
+      "label": "alias",
       "matches": {
-        "module": true
+        "@a": true
+      }
+    },
+    {
+      "content": "@genType.import(\"${1:./MyMath}\")",
+      "doc": "",
+      "label": "@genType import",
+      "matches": {
+        "gti": true
+      }
+    },
+    {
+      "content": "Belt.Int.fromString(${1:10})",
+      "doc": "",
+      "label": "Belt. fromString",
+      "matches": {
+        "bfs": true,
+        "bfstr": true
+      }
+    },
+    {
+      "content": "Js.error(${1:something})",
+      "doc": "",
+      "label": "console.error",
+      "matches": {
+        "ce": true,
+        "cer": true
+      }
+    },
+    {
+      "content": "type ${1:x}<'${2:a}> = ${3:int}",
+      "doc": "",
+      "label": "type with generic",
+      "matches": {
+        "tpg": true,
+        "typeg": true
+      }
+    },
+    {
+      "content": "@scope(\"${1:Math}\") @val external ${2:random}: ${3:unit => float} = \"${4:random}\"",
+      "doc": "",
+      "label": "Global External Module",
+      "matches": {
+        "@bs": true,
+        "external": true
+      }
+    },
+    {
+      "content": "Js.trace(${1:something})",
+      "doc": "",
+      "label": "console.trace",
+      "matches": {
+        "ct": true,
+        "ctr": true
+      }
+    },
+    {
+      "content": "@module(\"${1:path}\") external ${2:dirname}: ${3:string => string} = \"${4:dirname}\"",
+      "doc": "",
+      "label": "JS Module External",
+      "matches": {
+        "@bs": true,
+        "external": true
+      }
+    },
+    {
+      "content": "Js.timeEnd(${1:something})",
+      "doc": "",
+      "label": "console.timeEnd",
+      "matches": {
+        "cte": true
+      }
+    },
+    {
+      "content": "${1:a} ? ${2:b} : ${3:c}",
+      "doc": "",
+      "label": "Ternary operator",
+      "matches": {
+        "to": true
+      }
+    },
+    {
+      "content": "Js.timeStart(${1:something})",
+      "doc": "",
+      "label": "console.timeStart",
+      "matches": {
+        "cts": true
       }
     }
   ]
